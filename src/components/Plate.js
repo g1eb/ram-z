@@ -1,9 +1,38 @@
 import React from 'react'
 
 class Plate extends React.Component {
+
+  componentDidMount() {
+    this.props.timeline.fromTo('.plate', 0.1, {
+      alpha: 0,
+    }, {
+      alpha: 1,
+    })
+  }
+
   render() {
     return (
       <g className="plate">
+        <ellipse
+          ry="92.964159"
+          rx="92.964159"
+          id="svg_19"
+          cy="952.840834"
+          cx="1393.832713"
+          stroke="#555"
+          strokeWidth="5"
+          fill="#DDDDDD"
+        />
+        <ellipse
+          ry="78.455261"
+          rx="77.078853"
+          id="svg_25"
+          cy="952.349287"
+          cx="1393.675769"
+          stroke="#555"
+          strokeWidth="5"
+          fill="#DDDDDD"
+      />
       </g>
     )
   }
