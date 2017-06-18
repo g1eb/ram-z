@@ -2,6 +2,7 @@ import React from 'react'
 
 import BodyShape from './BodyShape'
 import Apron from './Apron'
+import LeftHand from './LeftHand'
 
 class Body extends React.Component {
 
@@ -18,6 +19,7 @@ class Body extends React.Component {
       <g className="body">
         <BodyShape timeline={this.props.timeline} />
         <Apron timeline={this.props.timeline} />
+        <LeftHand timeline={this.props.timeline} />
       </g>
     )
   }
