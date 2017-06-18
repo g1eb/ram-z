@@ -12,7 +12,7 @@ class RightEye extends React.Component {
 
   render() {
     return (
-      <g class="right-eye">
+      <g className="right-eye">
         <path
           fill="#ccc"
           stroke="#555"
