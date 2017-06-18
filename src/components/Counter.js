@@ -63,4 +63,8 @@ class Counter extends React.Component {
   }
 }
 
+Counter.defaultProps = {
+  timeline: undefined,
+}
+
 export default Counter

@@ -45,4 +45,8 @@ class Window extends React.Component {
   }
 }
 
+Window.defaultProps = {
+  timeline: undefined,
+}
+
 export default Window

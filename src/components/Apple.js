@@ -36,4 +36,8 @@ class Apple extends React.Component {
   }
 }
 
+Apple.defaultProps = {
+  timeline: undefined,
+}
+
 export default Apple

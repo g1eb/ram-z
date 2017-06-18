@@ -38,4 +38,8 @@ class Plate extends React.Component {
   }
 }
 
+Plate.defaultProps = {
+  timeline: undefined,
+}
+
 export default Plate

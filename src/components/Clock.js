@@ -44,4 +44,8 @@ class Clock extends React.Component {
   }
 }
 
+Clock.defaultProps = {
+  timeline: undefined,
+}
+
 export default Clock

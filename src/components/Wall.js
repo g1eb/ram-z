@@ -38,4 +38,8 @@ class Wall extends React.Component {
   }
 }
 
+Wall.defaultProps = {
+  timeline: undefined,
+}
+
 export default Wall

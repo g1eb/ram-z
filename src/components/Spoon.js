@@ -24,4 +24,8 @@ class Spoon extends React.Component {
   }
 }
 
+Spoon.defaultProps = {
+  timeline: undefined,
+}
+
 export default Spoon

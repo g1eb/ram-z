@@ -24,4 +24,8 @@ class Knife extends React.Component {
   }
 }
 
+Knife.defaultProps = {
+  timeline: undefined,
+}
+
 export default Knife
