@@ -1,6 +1,6 @@
 import React from 'react'
 
-import Kitchen from './components/Kitchen'
+import Kitchen from './kitchen-components/Kitchen'
 
 import './styles/app.css'
 
