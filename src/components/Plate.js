@@ -21,7 +21,7 @@ class Plate extends React.Component {
           cx="1393.832713"
           stroke="#555"
           strokeWidth="5"
-          fill="#DDDDDD"
+          fill="#ffffff"
         />
         <ellipse
           ry="78.455261"
@@ -31,7 +31,7 @@ class Plate extends React.Component {
           cx="1393.675769"
           stroke="#555"
           strokeWidth="5"
-          fill="#DDDDDD"
+          fill="#ffffff"
       />
       </g>
     )
