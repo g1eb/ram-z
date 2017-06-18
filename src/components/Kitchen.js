@@ -5,6 +5,7 @@ import Wall from './Wall'
 import Window from './Window'
 import Clock from './Clock'
 import Counter from './Counter'
+import Plate from './Plate'
 
 class Kitchen extends React.Component {
 
@@ -21,6 +22,7 @@ class Kitchen extends React.Component {
         <Window timeline={this.timeline} />
         <Clock timeline={this.timeline} />
         <Counter timeline={this.timeline} />
+        <Plate timeline={this.timeline} />
       </g>
     )
   }
