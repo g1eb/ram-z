@@ -1,14 +1,16 @@
 import React from 'react'
-import {TweenMax} from 'gsap'
 
 class Wall extends React.Component {
 
   componentDidMount() {
-    TweenMax.staggerFromTo(['#wall-1', '#wall-2'], 0.5, {
+    this.props.timeline.staggerFromTo([
+      '#wall-1',
+      '#wall-2',
+    ], 0.1, {
       alpha: 0,
     }, {
       alpha: 1,
-    }, 0.25)
+    }, 0.1, '-=0.1')
   }
 
   render() {

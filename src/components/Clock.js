@@ -1,15 +1,13 @@
 import React from 'react'
-import {TweenMax} from 'gsap'
 
 class Clock extends React.Component {
 
   componentDidMount() {
-    TweenMax.fromTo('.clock', 0.5, {
+    this.props.timeline.fromTo('.clock', 0.1, {
       alpha: 0,
     }, {
       alpha: 1,
-      delay: 1,
-    }, 0.25)
+    })
   }
 
   render() {

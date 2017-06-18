@@ -1,20 +1,19 @@
 import React from 'react'
-import {TweenMax} from 'gsap'
 
 class Counter extends React.Component {
 
   componentDidMount() {
-    TweenMax.staggerFromTo([
+    this.props.timeline.staggerFromTo([
       '#counter-1',
       '#counter-2',
       '#counter-3',
       '#counter-4',
       '#counter-5',
-    ], 0.5, {
+    ], 0.1, {
       alpha: 0,
     }, {
       alpha: 1,
-    }, 0.25)
+    }, 0.1, '-=0.1')
   }
 
   render() {

@@ -1,14 +1,12 @@
 import React from 'react'
-import {TweenMax} from 'gsap'
 
 class Window extends React.Component {
 
   componentDidMount() {
-    TweenMax.fromTo('.window', 0.5, {
+    this.props.timeline.fromTo('.window', 0.1, {
       alpha: 0,
     }, {
       alpha: 1,
-      delay: .5,
     })
   }
 
