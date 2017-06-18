@@ -1,6 +1,7 @@
 import React from 'react'
 import {TimelineMax} from 'gsap'
 
+import Head from './Head'
 import Body from './Body'
 
 class Chef extends React.Component {
@@ -14,6 +15,7 @@ class Chef extends React.Component {
   render() {
     return (
       <g className="chef">
+        <Head timeline={this.timeline} />
         <Body timeline={this.timeline} />
       </g>
     )
