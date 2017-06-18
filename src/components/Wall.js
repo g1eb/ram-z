@@ -6,9 +6,9 @@ class Wall extends React.Component {
 
   getTiles() {
     let tiles = []
-    let size = window.innerWidth / 12
-    let rows = window.innerHeight / size
-    let columns = window.innerWidth / size
+    let size = 192
+    let rows = 1080 / size
+    let columns = 1920 / size
 
     let i = 0
     while ( i <= rows ) {
