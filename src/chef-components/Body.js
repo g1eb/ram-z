@@ -8,10 +8,8 @@ import RightHand from './RightHand'
 class Body extends React.Component {
 
   componentDidMount() {
-    this.props.timeline.fromTo('.body', 0.25, {
+    this.props.timeline.from('.body', 0.1, {
       alpha: 0,
-    }, {
-      alpha: 1,
     })
   }
 

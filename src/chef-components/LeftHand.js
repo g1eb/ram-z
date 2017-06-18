@@ -3,10 +3,8 @@ import React from 'react'
 class LeftHand extends React.Component {
 
   componentDidMount() {
-    this.props.timeline.fromTo('.left-hand', 0.25, {
+    this.props.timeline.from('.left-hand', 0.1, {
       alpha: 0,
-    }, {
-      alpha: 1,
     })
   }
 

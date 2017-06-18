@@ -3,10 +3,8 @@ import React from 'react'
 class BodyShape extends React.Component {
 
   componentDidMount() {
-    this.props.timeline.fromTo('.body-shape', 0.25, {
+    this.props.timeline.from('.body-shape', 0.1, {
       alpha: 0,
-    }, {
-      alpha: 1,
     })
   }
 

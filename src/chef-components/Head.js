@@ -9,10 +9,8 @@ import Hat from './Hat'
 class Head extends React.Component {
 
   componentDidMount() {
-    this.props.timeline.fromTo('.head', 0.25, {
+    this.props.timeline.from('.head', 0.1, {
       alpha: 0,
-    }, {
-      alpha: 1,
     })
   }
 

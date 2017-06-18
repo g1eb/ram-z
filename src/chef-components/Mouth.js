@@ -3,10 +3,8 @@ import React from 'react'
 class Mouth extends React.Component {
 
   componentDidMount() {
-    this.props.timeline.fromTo('.mouth', 0.25, {
+    this.props.timeline.from('.mouth', 0.1, {
       alpha: 0,
-    }, {
-      alpha: 1,
     })
   }
 

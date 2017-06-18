@@ -3,10 +3,8 @@ import React from 'react'
 class Hat extends React.Component {
 
   componentDidMount() {
-    this.props.timeline.fromTo('.hat', 0.25, {
+    this.props.timeline.from('.hat', 0.1, {
       alpha: 0,
-    }, {
-      alpha: 1,
     })
   }
 

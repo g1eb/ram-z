@@ -3,10 +3,8 @@ import React from 'react'
 class Apron extends React.Component {
 
   componentDidMount() {
-    this.props.timeline.fromTo('.apron', 0.25, {
+    this.props.timeline.from('.apron', 0.1, {
       alpha: 0,
-    }, {
-      alpha: 1,
     })
   }
 
