@@ -1,13 +1,22 @@
 import React from 'react'
+import {Back, Bounce} from 'gsap'
 
 class Apple extends React.Component {
 
   componentDidMount() {
-    this.props.timeline.fromTo('.apple', 0.1, {
-      alpha: 0,
-    }, {
-      alpha: 1,
-    })
+    this.props.timeline.fromTo('.apple', 0.5, {
+        alpha: 0,
+        y: -150,
+      }, {
+        alpha: 1,
+        y: 0,
+        ease: Bounce.easeOut,
+      }, 'enter-food+=0.25')
+    .to('.apple', 0.3, {
+      rotation: -15,
+      transformOrigin: '50% 50%',
+      ease: Back.easeOut,
+    }, 'enter-food+=0.5')
   }
 
   render() {
