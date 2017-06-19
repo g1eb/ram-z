@@ -2,6 +2,7 @@ import React from 'react'
 import {TimelineMax} from 'gsap'
 
 import Apple from './Apple'
+import Chicken from './Chicken'
 
 class Food extends React.Component {
 
@@ -16,6 +17,7 @@ class Food extends React.Component {
     return (
       <g className="food">
         <Apple timeline={this.timeline} />
+        <Chicken timeline={this.timeline} />
       </g>
     )
   }
