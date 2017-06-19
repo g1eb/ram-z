@@ -1,6 +1,15 @@
 import React from 'react'
+import {TweenMax, Back} from 'gsap'
 
 class Disclaimer extends React.Component {
+
+  componentDidMount() {
+    TweenMax.from('.disclaimer', 0.5, {
+      alpha: 0,
+      y: -500,
+      ease: Back.easeOut,
+    })
+  }
 
   render() {
     return (
