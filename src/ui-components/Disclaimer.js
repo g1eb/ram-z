@@ -1,0 +1,35 @@
+import React from 'react'
+
+class Disclaimer extends React.Component {
+
+  render() {
+    return (
+      <g className="disclaimer">
+        <rect
+          id="disclaimer-body"
+          x="1000"
+          y="150"
+          width="700"
+          height="700"
+          stroke="#555"
+          strokeWidth="5"
+          fill="#ffffff"
+          fillOpacity="0.75"
+        />
+        <rect
+          id="disclaimer-btn"
+          y="900"
+          x="1000"
+          width="700"
+          height="100"
+          stroke="#555"
+          strokeWidth="5"
+          fill="#ffffff"
+          fillOpacity="0.75"
+        />
+      </g>
+    )
+  }
+}
+
+export default Disclaimer
