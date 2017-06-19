@@ -10,14 +10,31 @@ import './styles/app.css'
 
 class App extends React.Component {
 
+  constructor(props) {
+    super(props)
+
+    this.state = {
+      init: false,
+    }
+  }
+
+  init() {
+    this.setState({
+      init: true,
+    })
+  }
+
   render() {
     return (
       <g>
         <Kitchen />
-        <Tools />
-        <Food />
-        <Chef />
-        <Disclaimer />
+        { !!this.state.init ? (
+          <g>
+            <Chef />
+            <Tools />
+            <Food />
+          </g>
+        ) : <Disclaimer onAgree={this.init.bind(this)} /> }
       </g>
     )
   }
