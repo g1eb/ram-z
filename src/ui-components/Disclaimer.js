@@ -11,6 +11,10 @@ class Disclaimer extends React.Component {
     })
   }
 
+  handleOnClick() {
+    this.props.onAgree();
+  }
+
   handleOnMouseEnter(event) {
     TweenMax.to(event.target, 0.5, {
       attr: {
@@ -54,12 +58,17 @@ class Disclaimer extends React.Component {
           strokeWidth="5"
           fill="#ffffff"
           fillOpacity="0.75"
+          onClick={this.handleOnClick.bind(this)}
           onMouseEnter={this.handleOnMouseEnter}
           onMouseLeave={this.handleOnMouseLeave}
         />
       </g>
     )
   }
+}
+
+Disclaimer.defaultProps = {
+  onAgree: undefined,
 }
 
 export default Disclaimer
