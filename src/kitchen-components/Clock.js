@@ -1,13 +1,14 @@
 import React from 'react'
+import {Back} from 'gsap'
 
 class Clock extends React.Component {
 
   componentDidMount() {
-    this.props.timeline.fromTo('.clock', 0.1, {
+    this.props.timeline.from('.clock', 0.1, {
       alpha: 0,
-    }, {
-      alpha: 1,
-    })
+      y: -50,
+      ease: Back.easeOut,
+    }, 'enter-kitchen+=0.25')
   }
 
   render() {

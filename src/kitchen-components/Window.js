@@ -1,13 +1,14 @@
 import React from 'react'
+import {Back} from 'gsap'
 
 class Window extends React.Component {
 
   componentDidMount() {
-    this.props.timeline.fromTo('.window', 0.1, {
+    this.props.timeline.from('.window', 0.1, {
       alpha: 0,
-    }, {
-      alpha: 1,
-    })
+      y: -50,
+      ease: Back.easeOut,
+    }, 'enter-kitchen+=0.15')
   }
 
   render() {

@@ -10,7 +10,7 @@ class Wall extends React.Component {
       alpha: 0,
     }, {
       alpha: 1,
-    }, 0.1, '-=0.1')
+    }, 0.1, 'enter-kitchen-=0.1')
   }
 
   render() {

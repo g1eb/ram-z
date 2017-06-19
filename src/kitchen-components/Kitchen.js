@@ -16,6 +16,7 @@ class Kitchen extends React.Component {
     super(props)
 
     this.timeline = new TimelineMax()
+    this.timeline.add('enter-kitchen')
   }
 
   render() {
