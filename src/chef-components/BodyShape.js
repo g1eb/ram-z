@@ -5,7 +5,7 @@ class BodyShape extends React.Component {
   componentDidMount() {
     this.props.timeline.from('.body-shape', 0.1, {
       alpha: 0,
-    })
+    }, 'enter-chef-body')
   }
 
   render() {

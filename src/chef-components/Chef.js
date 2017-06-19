@@ -3,6 +3,8 @@ import {TimelineMax} from 'gsap'
 
 import Head from './Head'
 import Body from './Body'
+import LeftHand from './LeftHand'
+import RightHand from './RightHand'
 
 class Chef extends React.Component {
 
@@ -10,13 +12,16 @@ class Chef extends React.Component {
     super(props)
 
     this.timeline = new TimelineMax()
+    this.timeline.add('enter-chef')
   }
 
   render() {
     return (
       <g className="chef">
-        <Head timeline={this.timeline} />
         <Body timeline={this.timeline} />
+        <Head timeline={this.timeline} />
+        <LeftHand timeline={this.timeline} />
+        <RightHand timeline={this.timeline} />
       </g>
     )
   }

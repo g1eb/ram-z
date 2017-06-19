@@ -1,11 +1,15 @@
 import React from 'react'
+import {Back} from 'gsap'
 
 class RightEye extends React.Component {
 
   componentDidMount() {
-    this.props.timeline.from('.right-eye', 0.1, {
+    this.props.timeline.from('.right-eye', 0.5, {
       alpha: 0,
-    })
+      scale: 0,
+      transformOrigin: '50% 50%',
+      ease: Back.easeOut,
+    }, 'enter-chef-head+=0.1')
   }
 
   render() {

@@ -5,7 +5,7 @@ class HeadShape extends React.Component {
   componentDidMount() {
     this.props.timeline.from('.head-shape', 0.1, {
       alpha: 0,
-    })
+    }, 'enter-chef-head')
   }
 
   render() {

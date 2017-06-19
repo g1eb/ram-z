@@ -1,11 +1,14 @@
 import React from 'react'
+import {Back} from 'gsap'
 
 class Apron extends React.Component {
 
   componentDidMount() {
-    this.props.timeline.from('.apron', 0.1, {
+    this.props.timeline.from('.apron', 0.15, {
       alpha: 0,
-    })
+      y: 50,
+      ease: Back.easeOut,
+    }, 'enter-chef-body+=0.25')
   }
 
   render() {

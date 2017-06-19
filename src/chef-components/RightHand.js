@@ -1,11 +1,16 @@
 import React from 'react'
+import {Back} from 'gsap'
 
 class RightHand extends React.Component {
 
   componentDidMount() {
-    this.props.timeline.from('.right-hand', 0.1, {
+    this.props.timeline.from('.right-hand', 0.25, {
       alpha: 0,
-    })
+      x: -50,
+      rotation: 50,
+      transformOrigin: '0% 100%',
+      ease: Back.easeOut,
+    }, 'enter-chef+=0.25')
   }
 
   render() {

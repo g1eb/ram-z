@@ -1,11 +1,15 @@
 import React from 'react'
+import {Elastic} from 'gsap'
 
 class Mouth extends React.Component {
 
   componentDidMount() {
-    this.props.timeline.from('.mouth', 0.1, {
+    this.props.timeline.from('.mouth', 0.5, {
       alpha: 0,
-    })
+      scaleY: 0,
+      transformOrigin: '0% 50%',
+      ease: Elastic.easeOut.config(1.5, 0.5),
+    }, 'enter-chef-head+=0.25')
   }
 
   render() {
