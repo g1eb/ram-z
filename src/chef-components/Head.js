@@ -23,7 +23,7 @@ class Head extends React.Component {
       rotation: 15,
       transformOrigin: '50% 50%',
       ease: Elastic.easeOut.config(1.5, 1),
-    }, 'enter-chef+=0.1')
+    }, 'enter-chef+=0.15')
   }
 
   render() {
