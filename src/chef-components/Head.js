@@ -1,5 +1,5 @@
 import React from 'react'
-import {TimelineMax, Back} from 'gsap'
+import {TimelineMax, Elastic} from 'gsap'
 
 import HeadShape from './HeadShape'
 import LeftEye from './LeftEye'
@@ -17,11 +17,13 @@ class Head extends React.Component {
   }
 
   componentDidMount() {
-    this.props.timeline.from('.head', 0.25, {
+    this.props.timeline.from('.head', 0.5, {
       alpha: 0,
       x: 250,
-      ease: Back.easeOut,
-    }, 'enter-chef+=0.1')
+      rotation: 15,
+      transformOrigin: '50% 50%',
+      ease: Elastic.easeOut.config(1.5, 1),
+    }, 'enter-chef+=0.15')
   }
 
   render() {

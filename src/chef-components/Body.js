@@ -14,7 +14,7 @@ class Body extends React.Component {
   }
 
   componentDidMount() {
-    this.props.timeline.from('.body', 0.25, {
+    this.props.timeline.from('.body', 0.5, {
       alpha: 0,
       x: 250,
       ease: Back.easeOut,
