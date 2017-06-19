@@ -1,13 +1,14 @@
 import React from 'react'
+import {Back} from 'gsap'
 
 class Spoon extends React.Component {
 
   componentDidMount() {
-    this.props.timeline.fromTo('.spoon', 0.1, {
+    this.props.timeline.from('.spoon', 0.25, {
       alpha: 0,
-    }, {
-      alpha: 1,
-    })
+      y: -150,
+      ease: Back.easeOut,
+    }, 'enter-tools+=0.2')
   }
 
   render() {
