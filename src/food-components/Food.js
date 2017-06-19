@@ -1,6 +1,8 @@
 import React from 'react'
 import {TimelineMax} from 'gsap'
 
+import Apple from './Apple'
+
 class Food extends React.Component {
 
   constructor(props) {
@@ -13,6 +15,7 @@ class Food extends React.Component {
   render() {
     return (
       <g className="food">
+        <Apple timeline={this.timeline} />
       </g>
     )
   }
