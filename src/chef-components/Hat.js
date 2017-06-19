@@ -4,12 +4,12 @@ import {Elastic} from 'gsap'
 class Hat extends React.Component {
 
   componentDidMount() {
-    this.props.timeline.from('.hat', 0.25, {
+    this.props.timeline.from('.hat', 0.5, {
       alpha: 0,
       x: 50,
       rotation: 15,
       transformOrigin: '50% 50%',
-      ease: Elastic.easeOut.config(2, 1),
+      ease: Elastic.easeOut.config(1.5, 1),
     }, 'enter-chef-head+=0.25')
   }
 
