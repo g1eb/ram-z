@@ -1,5 +1,5 @@
 import React from 'react'
-import {TweenMax, Back} from 'gsap'
+import {TweenMax, Back, Power2} from 'gsap'
 
 class Disclaimer extends React.Component {
 
@@ -8,6 +8,24 @@ class Disclaimer extends React.Component {
       alpha: 0,
       y: -500,
       ease: Back.easeOut,
+    })
+  }
+
+  handleOnMouseEnter(event) {
+    TweenMax.to(event.target, 0.5, {
+      attr: {
+        fill: '#90ee90',
+      },
+      ease: Power2.easeOut,
+    })
+  }
+
+  handleOnMouseLeave(event) {
+    TweenMax.to(event.target, 0.5, {
+      attr: {
+        fill: '#ffffff',
+      },
+      ease: Power2.easeOut,
     })
   }
 
@@ -27,6 +45,7 @@ class Disclaimer extends React.Component {
         />
         <rect
           id="disclaimer-btn"
+          style={{'cursor': 'pointer'}}
           y="900"
           x="1000"
           width="700"
@@ -35,6 +54,8 @@ class Disclaimer extends React.Component {
           strokeWidth="5"
           fill="#ffffff"
           fillOpacity="0.75"
+          onMouseEnter={this.handleOnMouseEnter}
+          onMouseLeave={this.handleOnMouseLeave}
         />
       </g>
     )
