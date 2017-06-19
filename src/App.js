@@ -1,6 +1,7 @@
 import React from 'react'
 
 import Chef from './chef-components/Chef'
+import Food from './food-components/Food'
 import Tools from './tool-components/Tools'
 import Kitchen from './kitchen-components/Kitchen'
 
@@ -13,6 +14,7 @@ class App extends React.Component {
       <g>
         <Kitchen />
         <Tools />
+        <Food />
         <Chef />
       </g>
     )
