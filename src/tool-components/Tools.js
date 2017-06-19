@@ -3,7 +3,7 @@ import {TimelineMax} from 'gsap'
 
 import Plate from './Plate'
 import Knife from './Knife'
-import Spoon from './Spoon'
+import Fork from './Fork'
 
 class Tools extends React.Component {
 
@@ -19,7 +19,7 @@ class Tools extends React.Component {
       <g className="tools">
         <Plate timeline={this.timeline} />
         <Knife timeline={this.timeline} />
-        <Spoon timeline={this.timeline} />
+        <Fork timeline={this.timeline} />
       </g>
     )
   }
