@@ -17,12 +17,17 @@ class App extends React.Component {
 
     this.state = {
       init: false,
+      message: '',
     }
   }
 
   init() {
     this.setState({
       init: true,
+    })
+
+    this.setState({
+      message: 'hello.',
     })
   }
 
@@ -35,7 +40,7 @@ class App extends React.Component {
             <Chef />
             <Tools />
             <Food />
-            <Chat />
+            <Chat text={this.state.message} />
             <Input />
           </g>
         ) : <Disclaimer onAgree={this.init.bind(this)} /> }

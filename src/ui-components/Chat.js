@@ -26,11 +26,15 @@ class Chat extends React.Component {
           y="300"
           fill="#555"
           fontSize="100">
-          Hello.
+          {this.props.text}
         </text>
       </g>
     )
   }
+}
+
+Chat.defaultProps = {
+  text: '',
 }
 
 export default Chat
