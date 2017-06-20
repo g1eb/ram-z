@@ -12,7 +12,7 @@ class Disclaimer extends React.Component {
   }
 
   handleOnClick() {
-    this.props.onAgree();
+    this.props.onAgree()
   }
 
   handleOnMouseEnter(event) {
@@ -47,11 +47,18 @@ class Disclaimer extends React.Component {
           fill="#ffffff"
           fillOpacity="0.75"
         />
+        <text
+          x="1110"
+          y="300"
+          fill="#555"
+          fontSize="100">
+          Disclaimer
+        </text>
         <rect
           id="disclaimer-btn"
           style={{'cursor': 'pointer'}}
-          y="900"
           x="1000"
+          y="900"
           width="700"
           height="100"
           stroke="#555"
@@ -62,6 +69,14 @@ class Disclaimer extends React.Component {
           onMouseEnter={this.handleOnMouseEnter}
           onMouseLeave={this.handleOnMouseLeave}
         />
+        <text
+          style={{'pointer-events': 'none'}}
+          x="1250"
+          y="975"
+          fill="#555"
+          fontSize="75">
+          Agree
+        </text>
       </g>
     )
   }
