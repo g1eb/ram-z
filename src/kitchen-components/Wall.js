@@ -3,14 +3,12 @@ import React from 'react'
 class Wall extends React.Component {
 
   componentDidMount() {
-    this.props.timeline.staggerFromTo([
+    this.props.timeline.staggerFrom([
       '#wall-1',
       '#wall-2',
-    ], 0.1, {
+    ], 0.25, {
       alpha: 0,
-    }, {
-      alpha: 1,
-    }, 0.1, 'enter-kitchen-=0.1')
+    }, 0.15, 'enter-kitchen-=0.15')
   }
 
   render() {

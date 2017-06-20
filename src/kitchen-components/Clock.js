@@ -5,21 +5,21 @@ class Clock extends React.Component {
 
   componentDidMount() {
     this.props.timeline
-      .from('.clock', 0.1, {
+      .from('.clock', 0.25, {
         alpha: 0,
         y: -50,
         ease: Back.easeOut,
-      }, 'enter-kitchen+=0.25')
+      }, 'enter-kitchen+=0.5')
       .from('#clock-hours', 0.5, {
         rotation: -180,
         transformOrigin: '0% 100%',
         ease: Power2.easeOut,
-      }, 'enter-kitchen+=0.25')
-      .from('#clock-minutes', 0.3, {
-        rotation: -720,
+      }, 'enter-kitchen+=0.5')
+      .from('#clock-minutes', 0.5, {
+        rotation: -540,
         transformOrigin: '100% 0%',
         ease: Power2.easeOut,
-      }, 'enter-kitchen+=0.25')
+      }, 'enter-kitchen+=0.5')
   }
 
   render() {
