@@ -9,11 +9,11 @@ class Counter extends React.Component {
       '#counter-3',
       '#counter-4',
       '#counter-5',
-    ], 0.1, {
+    ], 0.25, {
       alpha: 0,
     }, {
       alpha: 1,
-    }, 0.1, 'enter-kitchen-=0.1')
+    }, 0.15, 'enter-kitchen-=0.15')
   }
 
   render() {

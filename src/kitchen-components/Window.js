@@ -4,11 +4,11 @@ import {Back} from 'gsap'
 class Window extends React.Component {
 
   componentDidMount() {
-    this.props.timeline.from('.window', 0.1, {
+    this.props.timeline.from('.window', 0.25, {
       alpha: 0,
       y: -50,
       ease: Back.easeOut,
-    }, 'enter-kitchen+=0.15')
+    }, 'enter-kitchen+=0.25')
   }
 
   render() {
