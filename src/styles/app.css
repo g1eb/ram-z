@@ -1,3 +1,5 @@
+@import url(https://fonts.googleapis.com/css?family=Ubuntu);
+
 *,
 *:before,
 *:after {
@@ -10,7 +12,7 @@ html, body {
   margin: 0;
   padding: 0;
   overflow: hidden;
-  font-family: sans-serif;
+  font-family: Ubuntu, sans-serif;
 }
 
 svg {
