@@ -4,6 +4,8 @@ import Chef from './chef-components/Chef'
 import Food from './food-components/Food'
 import Tools from './tool-components/Tools'
 import Kitchen from './kitchen-components/Kitchen'
+import Chat from './ui-components/Chat'
+import Input from './ui-components/Input'
 import Disclaimer from './ui-components/Disclaimer'
 
 import './styles/app.css'
@@ -33,6 +35,8 @@ class App extends React.Component {
             <Chef />
             <Tools />
             <Food />
+            <Chat />
+            <Input />
           </g>
         ) : <Disclaimer onAgree={this.init.bind(this)} /> }
       </g>
