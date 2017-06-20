@@ -23,6 +23,10 @@ class Input extends React.Component {
     }, 'enter-input+=0.5')
   }
 
+  handleOnClick() {
+    this.timeline.reverse()
+  }
+
   handleOnMouseEnter(event) {
     TweenMax.to(event.target, 0.5, {
       attr: {
@@ -66,6 +70,7 @@ class Input extends React.Component {
           strokeWidth="5"
           fill="#ffffff"
           fillOpacity="0.75"
+          onClick={this.handleOnClick.bind(this)}
           onMouseEnter={this.handleOnMouseEnter}
           onMouseLeave={this.handleOnMouseLeave}
         />
