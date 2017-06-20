@@ -70,7 +70,7 @@ class Disclaimer extends React.Component {
           onMouseLeave={this.handleOnMouseLeave}
         />
         <text
-          style={{'pointer-events': 'none'}}
+          style={{'pointerEvents': 'none'}}
           x="1250"
           y="975"
           fill="#555"

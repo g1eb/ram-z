@@ -84,7 +84,7 @@ class Input extends React.Component {
             onMouseLeave={this.handleOnMouseLeave}
           />
           <text
-            style={{'pointer-events': 'none'}}
+            style={{'pointerEvents': 'none'}}
             x="625"
             y="1025"
             fill="#555"
