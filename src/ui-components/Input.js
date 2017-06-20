@@ -1,5 +1,5 @@
 import React from 'react'
-import {TimelineMax, Back} from 'gsap'
+import {TimelineMax, TweenMax, Back, Power2} from 'gsap'
 
 class Input extends React.Component {
 
@@ -23,6 +23,24 @@ class Input extends React.Component {
     }, 'enter-input+=0.5')
   }
 
+  handleOnMouseEnter(event) {
+    TweenMax.to(event.target, 0.5, {
+      attr: {
+        fill: '#90ee90',
+      },
+      ease: Power2.easeOut,
+    })
+  }
+
+  handleOnMouseLeave(event) {
+    TweenMax.to(event.target, 0.5, {
+      attr: {
+        fill: '#ffffff',
+      },
+      ease: Power2.easeOut,
+    })
+  }
+
   render() {
     return (
       <g className="input">
@@ -39,6 +57,7 @@ class Input extends React.Component {
         />
         <rect
           id="input-btn"
+          style={{'cursor': 'pointer'}}
           x="525"
           y="950"
           width="350"
@@ -47,6 +66,8 @@ class Input extends React.Component {
           strokeWidth="5"
           fill="#ffffff"
           fillOpacity="0.75"
+          onMouseEnter={this.handleOnMouseEnter}
+          onMouseLeave={this.handleOnMouseLeave}
         />
       </g>
     )
