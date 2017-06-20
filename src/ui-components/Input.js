@@ -1,6 +1,27 @@
 import React from 'react'
+import {TimelineMax, Back} from 'gsap'
 
 class Input extends React.Component {
+
+  constructor(props) {
+    super(props)
+
+    this.timeline = new TimelineMax()
+    this.timeline.add('enter-input')
+  }
+
+  componentDidMount() {
+    this.timeline.from('#input-body', 0.5, {
+      alpha: 0,
+      x: -500,
+      ease: Back.easeOut,
+    }, 'enter-input+=0.25')
+    .from('#input-btn', 0.5, {
+      alpha: 0,
+      x: -250,
+      ease: Back.easeOut,
+    }, 'enter-input+=0.5')
+  }
 
   render() {
     return (

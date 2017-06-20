@@ -1,6 +1,15 @@
 import React from 'react'
+import {TweenMax, Back} from 'gsap'
 
 class Chat extends React.Component {
+
+  componentDidMount() {
+    TweenMax.from('.chat', 0.5, {
+      alpha: 0,
+      x: -500,
+      ease: Back.easeOut,
+    }, '+=0.25')
+  }
 
   render() {
     return (
