@@ -40,7 +40,7 @@ class Input extends React.Component {
       x: 0,
       ease: Back.easeOut,
       onComplete: () => {
-        this.textInput.focus();
+        this.textInput.focus()
       },
     })
   }
@@ -50,8 +50,6 @@ class Input extends React.Component {
       autoAlpha: 0,
       x: -500,
       ease: Back.easeOut,
-    }, 0.25, () => {
-      this.textInput.focus();
     })
   }
 
@@ -130,7 +128,7 @@ class Input extends React.Component {
                   'outline': 'none',
                   'border': 'none',
                 }}
-                ref={(input) => { this.textInput = input; }}
+                ref={(input) => { this.textInput = input }}
                 onKeyUp={this.handleOnKeyUp.bind(this)} />
             </div>
           </foreignObject>
