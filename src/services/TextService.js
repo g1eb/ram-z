@@ -1,8 +1,11 @@
  class TextService {
 
+   constructor() {
+     this.queue = []
+   }
+
    process(input) {
-     let lines = input.split(/\n/)
-     return lines[lines.length-2]
+     this.queue = input.split(/\n/)
    }
  }
 
