@@ -27,6 +27,7 @@ class App extends React.Component {
       message: '',
     }
 
+    this.player = ''
     this.ts = new TextService()
     this.animations = new Animations()
   }
@@ -37,11 +38,33 @@ class App extends React.Component {
       message: 'hello!',
     })
 
+    this.animations.play(['wave'])
+
+    window.setTimeout(() => {
+      this.setState({
+        message: 'what\'s your name?',
+      })
+    }, 2000)
+
+    window.setTimeout(() => {
+      this.setState({
+        input: true,
+      })
+    }, 3000)
+  }
+
+  greet() {
+    this.setState({
+      input: false,
+      message: `hello ${this.player}!`,
+    })
+    this.animations.play(['wave'])
+
     window.setTimeout(() => {
       this.setState({
         message: 'can you help me out?',
       })
-    }, 1500)
+    }, 2000)
 
     window.setTimeout(() => {
       this.setState({
@@ -69,7 +92,12 @@ class App extends React.Component {
   }
 
   process(input) {
-    this.ts.process(input)
+    if ( !this.player ) {
+      this.player = input
+      this.greet()
+    } else {
+      this.ts.process(input)
+    }
   }
 
   render() {
