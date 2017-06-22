@@ -6,6 +6,7 @@ class Input extends React.Component {
   constructor(props) {
     super(props)
 
+    this.value = ''
     this.timeline = new TimelineMax({paused: true})
   }
 
@@ -37,12 +38,14 @@ class Input extends React.Component {
   }
 
   handleOnKeyUp(event) {
+    this.value = event.target.value
     if ( event.keyCode === 13 ) {
-      this.props.process(event.target.value)
+      this.props.process(this.value)
     }
   }
 
   handleOnClick() {
+    this.props.process(this.value)
     this.props.play()
   }
 
