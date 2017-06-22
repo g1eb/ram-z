@@ -31,7 +31,7 @@ class Input extends React.Component {
   }
 
   handleOnClick() {
-    this.timeline.reverse()
+    this.props.play()
   }
 
   handleOnMouseEnter(event) {
@@ -113,6 +113,7 @@ class Input extends React.Component {
 
 Input.defaultProps = {
   process: undefined,
+  play: undefined,
 }
 
 export default Input

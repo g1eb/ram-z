@@ -37,6 +37,10 @@ class App extends React.Component {
     })
   }
 
+  play() {
+    this.animations.play(this.ts.queue)
+  }
+
   processInput(input) {
     this.setState({
       message: this.ts.process(input),
@@ -53,7 +57,7 @@ class App extends React.Component {
             <Tools />
             <Food />
             <Chat text={this.state.message} />
-            <Input process={this.processInput.bind(this)} />
+            <Input process={this.processInput.bind(this)} play={this.play.bind(this) }/>
           </g>
         ) : <Disclaimer onAgree={this.init.bind(this)} /> }
       </g>
