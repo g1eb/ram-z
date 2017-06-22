@@ -24,9 +24,6 @@ class App extends React.Component {
   init() {
     this.setState({
       init: true,
-    })
-
-    this.setState({
       message: 'hello.',
     })
   }
