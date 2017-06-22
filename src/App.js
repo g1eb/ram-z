@@ -62,7 +62,7 @@ class App extends React.Component {
             <Chat text={this.state.message} />
             <Input
               active={this.state.input}
-              process={this.processInput.bind(this)}
+              process={this.process.bind(this)}
               play={this.play.bind(this) } />
           </g>
         ) : <Disclaimer onAgree={this.init.bind(this)} /> }
