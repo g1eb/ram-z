@@ -23,6 +23,8 @@ class Input extends React.Component {
         x: -250,
         ease: Back.easeOut,
       }, 'enter-input+=0.5')
+
+    this.textInput.focus();
   }
 
   componentWillReceiveProps(nextProps) {
@@ -94,6 +96,7 @@ class Input extends React.Component {
                   'outline': 'none',
                   'border': 'none',
                 }}
+                ref={(input) => { this.textInput = input; }}
                 onKeyUp={this.handleOnKeyUp.bind(this)} />
             </div>
           </foreignObject>
