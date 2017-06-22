@@ -1,5 +1,9 @@
 import React from 'react'
 
+// Services
+import TextService from './services/TextService'
+
+// Components
 import Chef from './chef-components/Chef'
 import Food from './food-components/Food'
 import Tools from './tool-components/Tools'
@@ -8,6 +12,7 @@ import Chat from './ui-components/Chat'
 import Input from './ui-components/Input'
 import Disclaimer from './ui-components/Disclaimer'
 
+// Styles
 import './styles/app.css'
 
 class App extends React.Component {
@@ -19,6 +24,8 @@ class App extends React.Component {
       init: false,
       message: '',
     }
+
+    this.ts = new TextService()
   }
 
   init() {
@@ -30,7 +37,7 @@ class App extends React.Component {
 
   processInput(input) {
     this.setState({
-      message: input,
+      message: this.ts.process(input),
     })
   }
 
