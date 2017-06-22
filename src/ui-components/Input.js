@@ -27,9 +27,10 @@ class Input extends React.Component {
   }
 
   componentDidUpdate() {
-    if ( this.state.value.split(/\n/).length === 1 ) {
+    let inputLength = this.state.value.split(/\n/).length
+    if ( inputLength === 1 ) {
       this.hideInputBtn()
-    } else if ( this.state.value.split(/\n/).length === 2 ) {
+    } else if ( this.dirty && this.props.active && inputLength === 2 ) {
       this.showInputBtn()
     }
   }
@@ -75,6 +76,13 @@ class Input extends React.Component {
     })
     if ( event.keyCode === 13 ) {
       this.props.process(this.state.value)
+      if ( !this.dirty ) {
+        this.setState({
+          value: '',
+        })
+        event.target.value = ''
+        this.dirty = true
+      }
     }
   }
 
