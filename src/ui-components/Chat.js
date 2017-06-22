@@ -32,17 +32,24 @@ class Chat extends React.Component {
   }
 
   renderText() {
-    return this.props.text.split('').map((s, i) => {
+    return this.props.text.split('').map((s, i, arr) => {
       return <text
         key={i}
         x={275 + 30 * (i - (27 * Math.floor(i / 27))) }
-        y={200 + 75 * Math.floor(i / 27)}
+        y={200 + (55 * (3 - Math.ceil(arr.length / 27))) + 75 * Math.floor(i / 27)}
         fill="#555"
         fontSize="50"
         fontFamily="monospace">
         {s}
       </text>
     })
+  }
+
+  getDimensions() {
+    let arr = this.props.text.split('')
+    let yPos = 135 + (50 * (3 - Math.ceil(arr.length / 27)))
+    let height = 150 + (70 * Math.ceil(arr.length / 27))
+    return `M225 ${yPos}h900v${height}l-${height-50}-100H225V${yPos}z`
   }
 
   render() {
@@ -53,7 +60,7 @@ class Chat extends React.Component {
           fillOpacity="0.75"
           stroke="#555"
           strokeWidth="5"
-          d="M218.097423 137.316293h907.707642v349.18249l-221.4702-100.165354H218.097423V137.316293z"
+          d={this.getDimensions()}
         />
         {this.renderText()}
       </g>
