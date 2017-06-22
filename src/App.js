@@ -28,6 +28,12 @@ class App extends React.Component {
     })
   }
 
+  processInput(input) {
+    this.setState({
+      message: input,
+    })
+  }
+
   render() {
     return (
       <g>
@@ -38,7 +44,7 @@ class App extends React.Component {
             <Tools />
             <Food />
             <Chat text={this.state.message} />
-            <Input />
+            <Input process={this.processInput.bind(this)} />
           </g>
         ) : <Disclaimer onAgree={this.init.bind(this)} /> }
       </g>
