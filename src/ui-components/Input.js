@@ -59,13 +59,19 @@ class Input extends React.Component {
             fill="#ffffff"
             fillOpacity="0.75"
           />
-          <text
-            x="150"
-            y="550"
-            fill="#555"
-            fontSize="100">
-            Input
-          </text>
+          <foreignObject x="100" y="450" width="750" height="450">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+              <textarea type="text"
+                style={{
+                  'width': '750px',
+                  'height': '450px',
+                  'fontSize': '50px',
+                  'background': 'transparent',
+                  'outline': 'none',
+                  'border': 'none',
+                }} />
+            </div>
+          </foreignObject>
         </g>
         <g className="input-btn">
           <rect
