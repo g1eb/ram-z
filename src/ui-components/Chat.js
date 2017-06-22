@@ -10,10 +10,7 @@ class Chat extends React.Component {
       ease: Back.easeOut,
     }, '+=0.25')
 
-    TweenMax.staggerFrom('.chat text', 0.25, {
-      autoAlpha: 0,
-      ease: SteppedEase.config(0.1),
-    }, 0.1)
+    this.animate()
   }
 
   componentWillReceiveProps(nextProps) {
@@ -22,12 +19,16 @@ class Chat extends React.Component {
 
   componentDidUpdate() {
     if ( this.update ) {
-      TweenMax.staggerFrom('.chat text', 0.25, {
-        autoAlpha: 0,
-        ease: SteppedEase.config(0.1),
-      }, 0.1)
       this.update = false
+      this.animate()
     }
+  }
+
+  animate() {
+    TweenMax.staggerFrom('.chat text', 0.5, {
+      autoAlpha: 0,
+      ease: SteppedEase.config(0.05),
+    }, 0.05)
   }
 
   renderText() {
