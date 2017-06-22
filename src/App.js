@@ -34,9 +34,27 @@ class App extends React.Component {
   init() {
     this.setState({
       init: true,
-      input: true,
       message: 'hello.',
     })
+
+    window.setTimeout(() => {
+      this.setState({
+        message: 'can you help me please?',
+      })
+    }, 1000)
+
+    window.setTimeout(() => {
+      this.setState({
+        message: 'i want a sandwich',
+      })
+    }, 3000)
+
+    window.setTimeout(() => {
+      this.setState({
+        message: 'where do i start?',
+        input: true,
+      })
+    }, 5000)
   }
 
   play() {
