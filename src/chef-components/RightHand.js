@@ -16,12 +16,30 @@ class RightHand extends React.Component {
   render() {
     return (
       <g className="right-hand">
-        <path
-          fill="#ccc"
+        <rect
+          className="arm1"
+          transform="rotate(-13 1645.0648193359368,605.2102050781245)"
+          height="18.588874"
+          width="87.227596"
+          y="595.915775"
+          x="1601.451107"
           stroke="#555"
           strokeWidth="10"
-          d="M1600.4781318 605.9649412l84.9919583-19.6219397 4.181587 18.1124424-84.9919584 19.6219396zM1695.3458847 583.1760466l53.2954678-43.1578188 11.6983575 14.4462683-53.2954678 43.157819z"/>
+          fill="#cccccc"
+        />
+        <rect
+          className="arm2"
+          transform="rotate(-39 1727.8427734375002,568.8202514648439) "
+          height="18.588874"
+          width="68.578453"
+          y="559.525845"
+          x="1693.553553"
+          stroke="#555"
+          strokeWidth="10"
+          fill="#cccccc"
+        />
         <ellipse
+          className="bolt"
           cx="1696.350721"
           cy="593.037714"
           fill="#ccc"
@@ -31,6 +49,7 @@ class RightHand extends React.Component {
           rx="11.739079"
         />
         <path
+          className="claw"
           fill="#ccc"
           stroke="#555"
           strokeWidth="10"
