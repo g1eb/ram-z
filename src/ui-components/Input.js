@@ -47,6 +47,22 @@ class Input extends React.Component {
     })
   }
 
+  showInputBtn() {
+    TweenMax.to('.input-btn', 0.5, {
+      autoAlpha: 1,
+      x: 0,
+      ease: Back.easeOut,
+    })
+  }
+
+  hideInputBtn() {
+    TweenMax.to('.input-btn', 0.5, {
+      autoAlpha: 0,
+      x: -250,
+      ease: Back.easeOut,
+    })
+  }
+
   handleOnKeyUp(event) {
     this.setState({
       value: event.target.value,
