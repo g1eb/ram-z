@@ -84,7 +84,9 @@ class Input extends React.Component {
                 style={{
                   'width': '750px',
                   'height': '450px',
+                  'color': '#555',
                   'fontSize': '50px',
+                  'fontFamily': 'Ubuntu',
                   'background': 'transparent',
                   'outline': 'none',
                   'border': 'none',
