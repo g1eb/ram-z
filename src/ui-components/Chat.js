@@ -16,11 +16,18 @@ class Chat extends React.Component {
     }, 0.1)
   }
 
+  componentWillReceiveProps(nextProps) {
+    this.update = nextProps.text !== this.props.text
+  }
+
   componentDidUpdate() {
-    TweenMax.staggerFrom('.chat text', 0.25, {
-      autoAlpha: 0,
-      ease: SteppedEase.config(0.1),
-    }, 0.1)
+    if ( this.update ) {
+      TweenMax.staggerFrom('.chat text', 0.25, {
+        autoAlpha: 0,
+        ease: SteppedEase.config(0.1),
+      }, 0.1)
+      this.update = false
+    }
   }
 
   renderText() {
