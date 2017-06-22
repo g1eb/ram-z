@@ -1,12 +1,10 @@
 import React from 'react'
-import {TimelineMax, TweenMax, Back, Power2} from 'gsap'
+import {TweenMax, Back, Power2} from 'gsap'
 
 class Input extends React.Component {
 
   constructor(props) {
     super(props)
-
-    this.timeline = new TimelineMax({paused: true})
 
     this.state = {
       value: '',
@@ -14,20 +12,14 @@ class Input extends React.Component {
   }
 
   componentDidMount() {
-    this.timeline
-      .add('enter-input')
-      .from('.input-body', 0.5, {
-        alpha: 0,
-        x: -500,
-        ease: Back.easeOut,
-      }, 'enter-input+=0.25')
-      .from('.input-btn', 0.5, {
-        alpha: 0,
-        x: -250,
-        ease: Back.easeOut,
-      }, 'enter-input+=0.5')
-
-    this.textInput.focus();
+    TweenMax.set('.input-body', {
+      autoAlpha: 0,
+      x: -500,
+    })
+    TweenMax.set('.input-btn', {
+      autoAlpha: 0,
+      x: -250,
+    })
   }
 
   componentWillReceiveProps(nextProps) {
@@ -35,11 +27,24 @@ class Input extends React.Component {
   }
 
   showInput() {
-    this.timeline.play()
+    TweenMax.to('.input-body', 0.5, {
+      autoAlpha: 1,
+      x: 0,
+      ease: Back.easeOut,
+      onComplete: () => {
+        this.textInput.focus();
+      },
+    })
   }
 
   hideInput() {
-    this.timeline.reverse()
+    TweenMax.to('.input-body', 0.5, {
+      autoAlpha: 0,
+      x: -500,
+      ease: Back.easeOut,
+    }, 0.25, () => {
+      this.textInput.focus();
+    })
   }
 
   handleOnKeyUp(event) {
