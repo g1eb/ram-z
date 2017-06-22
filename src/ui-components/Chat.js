@@ -35,10 +35,10 @@ class Chat extends React.Component {
     return this.props.text.split('').map((s, i) => {
       return <text
         key={i}
-        x={275 + 55*i}
-        y="300"
+        x={275 + 30 * (i - (27 * Math.floor(i / 27))) }
+        y={200 + 75 * Math.floor(i / 27)}
         fill="#555"
-        fontSize="100"
+        fontSize="50"
         fontFamily="monospace">
         {s}
       </text>
