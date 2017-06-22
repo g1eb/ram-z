@@ -82,7 +82,7 @@ class Input extends React.Component {
             x="75"
             y="425"
             width="800"
-            height="500"
+            height={55 + (55 * this.state.value.split(/\n/).length)}
             stroke="#555"
             strokeWidth="5"
             fill="#ffffff"
@@ -93,7 +93,7 @@ class Input extends React.Component {
               <textarea type="text"
                 style={{
                   'width': '750px',
-                  'height': '450px',
+                  'height': 61 * this.state.value.split(/\n/).length + 'px',
                   'color': '#555',
                   'fontSize': '50px',
                   'fontFamily': 'Ubuntu',
