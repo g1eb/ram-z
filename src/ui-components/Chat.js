@@ -1,5 +1,5 @@
 import React from 'react'
-import {TweenMax, Back} from 'gsap'
+import {TweenMax, Back, SteppedEase} from 'gsap'
 
 class Chat extends React.Component {
 
@@ -9,6 +9,24 @@ class Chat extends React.Component {
       x: -500,
       ease: Back.easeOut,
     }, '+=0.25')
+
+    TweenMax.staggerFrom('.chat text', 0.25, {
+      autoAlpha: 0,
+      ease: SteppedEase.config(0.1),
+    }, 0.1)
+  }
+
+  renderText() {
+    return this.props.text.split('').map((s, i) => {
+      return <text
+        x={275 + 55*i}
+        y="300"
+        fill="#555"
+        fontSize="100"
+        fontFamily="monospace">
+        {s}
+      </text>
+    })
   }
 
   render() {
@@ -21,13 +39,7 @@ class Chat extends React.Component {
           strokeWidth="5"
           d="M218.097423 137.316293h907.707642v349.18249l-221.4702-100.165354H218.097423V137.316293z"
         />
-        <text
-          x="300"
-          y="300"
-          fill="#555"
-          fontSize="100">
-          {this.props.text}
-        </text>
+        {this.renderText()}
       </g>
     )
   }
