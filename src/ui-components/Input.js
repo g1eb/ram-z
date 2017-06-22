@@ -24,6 +24,10 @@ class Input extends React.Component {
       }, 'enter-input+=0.5')
   }
 
+  componentWillReceiveProps(nextProps) {
+    nextProps.active ? this.showInput() : this.hideInput()
+  }
+
   showInput() {
     this.timeline.play()
   }
@@ -120,6 +124,7 @@ class Input extends React.Component {
 }
 
 Input.defaultProps = {
+  active: false,
   process: undefined,
   play: undefined,
 }
