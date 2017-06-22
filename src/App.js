@@ -1,6 +1,7 @@
 import React from 'react'
 
 // Services
+import Animations from './services/Animations'
 import TextService from './services/TextService'
 
 // Components
@@ -26,6 +27,7 @@ class App extends React.Component {
     }
 
     this.ts = new TextService()
+    this.animations = new Animations()
   }
 
   init() {
