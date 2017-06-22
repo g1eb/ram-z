@@ -23,6 +23,13 @@ class Input extends React.Component {
     }, 'enter-input+=0.5')
   }
 
+
+  handleOnKeyUp(event) {
+    if ( event.keyCode === 13 ) {
+      this.props.process(event.target.value)
+    }
+  }
+
   handleOnClick() {
     this.timeline.reverse()
   }
@@ -69,7 +76,8 @@ class Input extends React.Component {
                   'background': 'transparent',
                   'outline': 'none',
                   'border': 'none',
-                }} />
+                }}
+                onKeyUp={this.handleOnKeyUp.bind(this)} />
             </div>
           </foreignObject>
         </g>
@@ -101,6 +109,10 @@ class Input extends React.Component {
       </g>
     )
   }
+}
+
+Input.defaultProps = {
+  process: undefined,
 }
 
 export default Input
