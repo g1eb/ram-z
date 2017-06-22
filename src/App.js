@@ -23,6 +23,7 @@ class App extends React.Component {
 
     this.state = {
       init: false,
+      input: false,
       message: '',
     }
 
@@ -33,12 +34,16 @@ class App extends React.Component {
   init() {
     this.setState({
       init: true,
+      input: true,
       message: 'hello.',
     })
   }
 
   play() {
     this.animations.play(this.ts.queue)
+    this.setState({
+      input: false,
+    })
   }
 
   process(input) {
@@ -55,7 +60,10 @@ class App extends React.Component {
             <Tools />
             <Food />
             <Chat text={this.state.message} />
-            <Input process={this.process.bind(this)} play={this.play.bind(this) }/>
+            <Input
+              active={this.state.input}
+              process={this.processInput.bind(this)}
+              play={this.play.bind(this) } />
           </g>
         ) : <Disclaimer onAgree={this.init.bind(this)} /> }
       </g>
