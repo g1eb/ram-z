@@ -26,6 +26,14 @@ class Input extends React.Component {
     nextProps.active ? this.showInput() : this.hideInput()
   }
 
+  componentDidUpdate() {
+    if ( this.state.value.split(/\n/).length === 1 ) {
+      this.hideInputBtn()
+    } else if ( this.state.value.split(/\n/).length === 2 ) {
+      this.showInputBtn()
+    }
+  }
+
   showInput() {
     TweenMax.to('.input-body', 0.5, {
       autoAlpha: 1,
