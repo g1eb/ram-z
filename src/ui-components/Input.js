@@ -140,7 +140,7 @@ class Input extends React.Component {
             id="input-btn"
             style={{'cursor': 'pointer'}}
             x="525"
-            y="950"
+            y={525 + (55 * this.state.value.split(/\n/).length)}
             width="350"
             height="100"
             stroke="#555"
@@ -154,7 +154,7 @@ class Input extends React.Component {
           <text
             style={{'pointerEvents': 'none'}}
             x="625"
-            y="1025"
+            y={600 + (55 * this.state.value.split(/\n/).length)}
             fill="#555"
             fontSize="75">
             Play
