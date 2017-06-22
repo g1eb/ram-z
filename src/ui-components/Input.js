@@ -6,23 +6,31 @@ class Input extends React.Component {
   constructor(props) {
     super(props)
 
-    this.timeline = new TimelineMax()
-    this.timeline.add('enter-input')
+    this.timeline = new TimelineMax({paused: true})
   }
 
   componentDidMount() {
-    this.timeline.from('.input-body', 0.5, {
-      alpha: 0,
-      x: -500,
-      ease: Back.easeOut,
-    }, 'enter-input+=0.25')
-    .from('.input-btn', 0.5, {
-      alpha: 0,
-      x: -250,
-      ease: Back.easeOut,
-    }, 'enter-input+=0.5')
+    this.timeline
+      .add('enter-input')
+      .from('.input-body', 0.5, {
+        alpha: 0,
+        x: -500,
+        ease: Back.easeOut,
+      }, 'enter-input+=0.25')
+      .from('.input-btn', 0.5, {
+        alpha: 0,
+        x: -250,
+        ease: Back.easeOut,
+      }, 'enter-input+=0.5')
   }
 
+  showInput() {
+    this.timeline.play()
+  }
+
+  hideInput() {
+    this.timeline.reverse()
+  }
 
   handleOnKeyUp(event) {
     if ( event.keyCode === 13 ) {
