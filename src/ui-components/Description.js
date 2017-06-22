@@ -1,7 +1,7 @@
 import React from 'react'
 import {TweenMax, Back, Power2} from 'gsap'
 
-class Disclaimer extends React.Component {
+class Description extends React.Component {
 
   componentDidMount() {
     TweenMax.from('.disclaimer', 0.5, {
@@ -12,7 +12,7 @@ class Disclaimer extends React.Component {
   }
 
   handleOnClick() {
-    this.props.onAgree()
+    this.props.onSubmit()
   }
 
   handleOnMouseEnter(event) {
@@ -48,11 +48,11 @@ class Disclaimer extends React.Component {
           fillOpacity="0.75"
         />
         <text
-          x="1110"
+          x="1090"
           y="300"
           fill="#555"
           fontSize="100">
-          Disclaimer
+          Description
         </text>
         <rect
           id="disclaimer-btn"
@@ -71,19 +71,19 @@ class Disclaimer extends React.Component {
         />
         <text
           style={{'pointerEvents': 'none'}}
-          x="1250"
+          x="1265"
           y="975"
           fill="#555"
           fontSize="75">
-          Agree
+          Okay
         </text>
       </g>
     )
   }
 }
 
-Disclaimer.defaultProps = {
-  onAgree: undefined,
+Description.defaultProps = {
+  onSubmit: undefined,
 }
 
-export default Disclaimer
+export default Description

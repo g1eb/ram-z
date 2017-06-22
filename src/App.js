@@ -11,7 +11,7 @@ import Tools from './tool-components/Tools'
 import Kitchen from './kitchen-components/Kitchen'
 import Chat from './ui-components/Chat'
 import Input from './ui-components/Input'
-import Disclaimer from './ui-components/Disclaimer'
+import Description from './ui-components/Description'
 
 // Styles
 import './styles/app.css'
@@ -115,7 +115,7 @@ class App extends React.Component {
               process={this.process.bind(this)}
               play={this.play.bind(this) } />
           </g>
-        ) : <Disclaimer onAgree={this.init.bind(this)} /> }
+        ) : <Description onSubmit={this.init.bind(this)} /> }
       </g>
     )
   }
