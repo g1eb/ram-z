@@ -19,8 +19,8 @@ class Chat extends React.Component {
 
   componentDidUpdate() {
     if ( this.update ) {
-      this.update = false
       this.animate()
+      this.update = false
     }
   }
 
