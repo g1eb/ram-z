@@ -58,9 +58,13 @@ class App extends React.Component {
   }
 
   play() {
-    this.animations.play(this.ts.queue)
     this.setState({
       input: false,
+    })
+    this.animations.play(this.ts.queue).then(() => {
+      this.setState({
+        input: true,
+      })
     })
   }
 
