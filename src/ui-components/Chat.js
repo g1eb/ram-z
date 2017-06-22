@@ -26,6 +26,7 @@ class Chat extends React.Component {
   renderText() {
     return this.props.text.split('').map((s, i) => {
       return <text
+        key={i}
         x={275 + 55*i}
         y="300"
         fill="#555"
