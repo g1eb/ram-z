@@ -10,46 +10,45 @@ class Clock extends React.Component {
         y: -50,
         ease: Back.easeOut,
       }, 'enter-kitchen+=0.5')
-      .from('#clock-hours', 0.5, {
-        rotation: -180,
+      .from('#clock-hours', 2, {
+        rotation: -360,
         transformOrigin: '0% 100%',
-        ease: Power2.easeOut,
-      }, 'enter-kitchen+=0.5')
-      .from('#clock-minutes', 0.5, {
-        rotation: -540,
-        transformOrigin: '100% 0%',
-        ease: Power2.easeOut,
-      }, 'enter-kitchen+=0.5')
+        ease: Power2.easeIn,
+      }, 'enter-kitchen+=1')
+      .from('#clock-minutes', 2, {
+        rotation: -720,
+        transformOrigin: '0% 100%',
+        ease: Power2.easeIn,
+      }, 'enter-kitchen+=1')
   }
 
   render() {
     return (
       <g className="clock">
         <ellipse
-          ry="75"
-          rx="75"
-          cy="123.80149"
-          cx="672.110969"
+          ry="90"
+          rx="90"
+          cy="135"
+          cx="665"
           stroke="#555"
           strokeWidth="10"
           fill="#eaeaea"
         />
         <line
           id="clock-hours"
-          y2="88.174202"
-          x2="667.112889"
-          y1="144.152611"
-          x1="667.112889"
+          y2="85"
+          x2="660"
+          y1="150"
+          x1="660"
           stroke="#555"
           strokeWidth="10"
         />
         <line
           id="clock-minutes"
-          transform="rotate(-131.9232940673828 694.3749389648439,118.32678222656246)"
-          y2="84.790083"
-          x2="694.374932"
-          y1="151.86348"
-          x1="694.374932"
+          y2="85"
+          x2="700"
+          y1="150"
+          x1="660"
           stroke="#555"
           strokeWidth="10"
         />
