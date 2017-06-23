@@ -23,7 +23,13 @@ class Input extends React.Component {
   }
 
   componentWillReceiveProps(nextProps) {
-    nextProps.active ? this.showInput() : this.hideInput()
+    if ( nextProps.active ) {
+      this.showInput()
+      this.showInputBtn()
+    } else {
+      this.hideInput()
+      this.hideInputBtn()
+    }
   }
 
   componentDidUpdate() {
