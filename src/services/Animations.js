@@ -13,6 +13,12 @@ class Animations {
       actions.map((action) => {
         if ( action.indexOf('wave') >= 0 ) {
           this.animations.push(this.wave())
+        } else if ( action.indexOf('move') >= 0 && action.indexOf('left') >= 0 ) {
+          this.animations.push(this.moveLeft())
+        } else if ( action.indexOf('move') >= 0 && action.indexOf('right') >= 0 ) {
+          this.animations.push(this.moveRight())
+        } else if ( action.indexOf('jump') ) {
+          this.animations.push(this.jump())
         }
       })
 
@@ -86,6 +92,109 @@ class Animations {
       })
     })
   }
+
+  moveLeft() {
+    return new Promise((resolve, reject) => {
+      Promise.all(this.animations).then(() => {
+        const tl = new TimelineMax({
+          onComplete: resolve,
+        })
+        tl
+          .add('action-move-left')
+          .to('.body', 0.25, {
+            x: -100,
+            ease: Back.easeOut,
+          }, 'action-move-left')
+          .to('.left-hand', 0.25, {
+            x: -100,
+            ease: Back.easeOut,
+          }, 'action-move-left')
+          .to('.right-hand', 0.25, {
+            x: -100,
+            ease: Back.easeOut,
+          }, 'action-move-left')
+          .to('.head', 0.25, {
+            x: -100,
+            ease: Back.easeOut,
+          }, 'action-move-left')
+      })
+    })
+  }
+
+  moveRight() {
+    return new Promise((resolve, reject) => {
+      Promise.all(this.animations).then(() => {
+        const tl = new TimelineMax({
+          onComplete: resolve,
+        })
+        tl
+          .add('action-move-right')
+          .to('.body', 0.25, {
+            x: 100,
+            ease: Back.easeOut,
+          }, 'action-move-right')
+          .to('.left-hand', 0.25, {
+            x: 100,
+            ease: Back.easeOut,
+          }, 'action-move-right')
+          .to('.right-hand', 0.25, {
+            x: 100,
+            ease: Back.easeOut,
+          }, 'action-move-right')
+          .to('.head', 0.25, {
+            x: 100,
+            ease: Back.easeOut,
+          }, 'action-move-right')
+      })
+    })
+  }
+
+  jump() {
+    return new Promise((resolve, reject) => {
+      Promise.all(this.animations).then(() => {
+        const tl = new TimelineMax({
+          repeat: 1,
+          yoyo: true,
+          onComplete: resolve,
+        })
+        tl
+          .add('action-jump')
+          .to('.body', 0.25, {
+            y: -100,
+            ease: Back.easeOut,
+          }, 'action-jump')
+          .to('.left-hand', 0.25, {
+            y: -100,
+            ease: Back.easeOut,
+          }, 'action-jump')
+          .to('.right-hand', 0.25, {
+            y: -100,
+            ease: Back.easeOut,
+          }, 'action-jump')
+          .to('.head', 0.25, {
+            y: -100,
+            ease: Back.easeOut,
+          }, 'action-jump')
+          .to('.body', 0.25, {
+            y: 0,
+            ease: Back.easeOut,
+          }, 'action-jump+=0.25')
+          .to('.left-hand', 0.25, {
+            y: 0,
+            ease: Back.easeOut,
+          }, 'action-jump+=0.25')
+          .to('.right-hand', 0.25, {
+            y: 0,
+            ease: Back.easeOut,
+          }, 'action-jump+=0.25')
+          .to('.head', 0.25, {
+            y: 0,
+            ease: Back.easeOut,
+          }, 'action-jump+=0.25')
+      })
+    })
+  }
+
 }
 
 export default Animations
