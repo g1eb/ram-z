@@ -32,7 +32,7 @@ class Clock extends React.Component {
           cx="672.110969"
           stroke="#555"
           strokeWidth="10"
-          fill="#FFDCEC"
+          fill="#eaeaea"
         />
         <line
           id="clock-hours"

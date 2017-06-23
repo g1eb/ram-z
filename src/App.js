@@ -38,7 +38,9 @@ class App extends React.Component {
       message: 'hello!',
     })
 
-    this.animations.play(['wave'])
+    window.setTimeout(() => {
+      this.animations.play(['wave'])
+    }, 1000)
 
     window.setTimeout(() => {
       this.setState({
@@ -58,7 +60,10 @@ class App extends React.Component {
       input: false,
       message: `hello ${this.player}!`,
     })
-    this.animations.play(['wave'])
+
+    window.setTimeout(() => {
+      this.animations.play(['wave'])
+    }, 1000)
 
     window.setTimeout(() => {
       this.setState({
