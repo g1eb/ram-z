@@ -1,20 +1,26 @@
 import React from 'react'
-import {Back} from 'gsap'
+import {Back, Power2} from 'gsap'
 
 class Window extends React.Component {
 
   componentDidMount() {
-    this.props.timeline.from('.window', 0.25, {
-      alpha: 0,
-      y: -50,
-      ease: Back.easeOut,
-    }, 'enter-kitchen+=0.25')
+    this.props.timeline
+      .from('.window', 0.25, {
+        alpha: 0,
+        y: -50,
+        ease: Back.easeOut,
+      }, 'enter-kitchen+=0.25')
+      .from('.window .glass', 3, {
+        fill: '#070063',
+        ease: Power2.easeIn,
+      }, 'enter-kitchen+=0.5')
   }
 
   render() {
     return (
       <g className="window">
         <rect
+          className="frame"
           height="350"
           width="495.808846"
           y="0"
@@ -24,6 +30,7 @@ class Window extends React.Component {
           fill="#482816"
         />
         <rect
+          className="glass"
           height="315"
           width="187.927547"
           y="0"
@@ -33,6 +40,7 @@ class Window extends React.Component {
           fill="#84D3DB"
         />
         <rect
+          className="glass"
           height="315"
           width="187.927547"
           y="0"
