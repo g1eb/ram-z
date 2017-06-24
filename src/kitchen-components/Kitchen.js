@@ -18,7 +18,7 @@ class Kitchen extends React.Component {
   render() {
     return (
       <g className="kitchen">
-        <Wall timeline={this.timeline} />
+        <Wall />
         <Window timeline={this.timeline} />
         <Clock timeline={this.timeline} />
         <Counter timeline={this.timeline} />
