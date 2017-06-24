@@ -5,9 +5,9 @@ class Window extends React.Component {
 
   componentDidMount() {
     this.props.timeline
-      .from('.window', 0.25, {
+      .from('.window', 0.5, {
         alpha: 0,
-        y: -50,
+        y: -100,
         ease: Back.easeOut,
       }, 'enter-kitchen+=0.25')
       .from('.window .glass', 3, {
@@ -18,37 +18,11 @@ class Window extends React.Component {
 
   render() {
     return (
-      <g className="window">
-        <rect
-          className="frame"
-          height="350"
-          width="495.808846"
-          y="0"
-          x="1158.923277"
-          stroke="#555"
-          strokeWidth="10"
-          fill="#482816"
-        />
-        <rect
-          className="glass"
-          height="315"
-          width="187.927547"
-          y="0"
-          x="1194.909403"
-          stroke="#555"
-          strokeWidth="10"
-          fill="#84D3DB"
-        />
-        <rect
-          className="glass"
-          height="315"
-          width="187.927547"
-          y="0"
-          x="1432.817682"
-          stroke="#555"
-          strokeWidth="10"
-          fill="#84D3DB"
-        />
+      <g className="window" transform="translate(1170 0)">
+        <rect className="frame" fill="#8B572A" x="0" y="0" width="250" height="250"></rect>
+        <rect className="frame" fill="#8B572A" x="250" y="0" width="250" height="250"></rect>
+        <rect className="glass" fill="#AFEBFF" x="25" y="0" width="200" height="225"></rect>
+        <rect className="glass" fill="#AFEBFF" x="275" y="0" width="200" height="225"></rect>
       </g>
     )
   }
