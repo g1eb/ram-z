@@ -22,13 +22,18 @@ class Window extends React.Component {
 
   render() {
     return (
-      <g className="window" transform="translate(1170 0)">
-        <rect className="frame" fill="#8B572A" x="0" y="0" width="250" height="250"></rect>
-        <rect className="frame" fill="#8B572A" x="250" y="0" width="250" height="250"></rect>
-        <rect className="glass" fill="#AFEBFF" x="25" y="0" width="200" height="225"></rect>
-        <rect className="glass" fill="#AFEBFF" x="275" y="0" width="200" height="225"></rect>
-        <rect className="highlight" fill="#FFFFFF" opacity="0.5" x="180" y="25" width="25" height="100"></rect>
-        <rect className="highlight" fill="#FFFFFF" opacity="0.5" x="430" y="25" width="25" height="100"></rect>
+      <g className="window" transform="translate(1125 0)">
+        <linearGradient x1="50%" y1="33.5280338%" x2="50%" y2="79.6565666%" id="windowSillGradient">
+          <stop stopColor="#EAEAEA" offset="0%"></stop>
+          <stop stopColor="#CCCCCC" offset="100%"></stop>
+        </linearGradient>
+        <rect className="frame" stroke="#979797" fill="#8B572A" x="13" y="0" width="250" height="250"></rect>
+        <rect className="frame" stroke="#979797" fill="#8B572A" x="263" y="0" width="250" height="250"></rect>
+        <path className="sill" d="M15.5,250.000819 L510.5,250.000819 L510.5,250.000819 C518.784271,250.000819 525.5,256.716547 525.5,265.000819 L525.5,279.999181 L0.5,279.999181 L0.5,265.000819 L0.5,265.000819 C0.5,256.716547 7.21572875,250.000819 15.5,250.000819 Z" fill="url(#windowSillGradient)"></path>
+        <rect className="glass" stroke="#979797" fill="#AFEBFF" x="38" y="0" width="200" height="225"></rect>
+        <rect className="glass" stroke="#979797" fill="#AFEBFF" x="288" y="0" width="200" height="225"></rect>
+        <rect className="highlight" fill="#FFFFFF" opacity="0.5" x="193" y="25" width="25" height="100"></rect>
+        <rect className="highlight" fill="#FFFFFF" opacity="0.5" x="443" y="25" width="25" height="100"></rect>
       </g>
     )
   }
