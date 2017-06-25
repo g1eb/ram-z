@@ -6,7 +6,7 @@ class Mixer extends React.Component {
   componentDidMount() {
     TweenMax.from('.mixer', 1, {
       alpha: 0,
-      x: 300,
+      x: 350,
       delay: 1,
       ease: Back.easeOut,
     })
@@ -14,7 +14,7 @@ class Mixer extends React.Component {
 
   render() {
     return (
-      <g className="mixer" transform="translate(442 230)">
+      <g className="mixer" transform="translate(512 230)">
         <linearGradient x1="57.7510626%" y1="47.3762437%" x2="55.2716709%" y2="67.9624418%" id="mixer-linearGradient-1">
           <stop stopColor="#8A1D1D" offset="0%"></stop>
           <stop stopColor="#B71A1A" offset="100%"></stop>
