@@ -10,6 +10,7 @@ import Sink from './Sink'
 import Stove from './Stove'
 import Board from './Board'
 import Plant from './Plant'
+import Mixer from './Mixer'
 import Cabinets from './Cabinets'
 
 class Kitchen extends React.Component {
@@ -33,6 +34,7 @@ class Kitchen extends React.Component {
         <Stove />
         <Board />
         <Plant />
+        <Mixer />
         <Cabinets />
       </g>
     )
