@@ -2,6 +2,7 @@ import React from 'react'
 import {TimelineMax} from 'gsap'
 
 import Wall from './Wall'
+import Floor from './Floor'
 import Window from './Window'
 import Clock from './Clock'
 import Counter from './Counter'
@@ -19,9 +20,10 @@ class Kitchen extends React.Component {
     return (
       <g className="kitchen">
         <Wall />
+        <Floor />
         <Window timeline={this.timeline} />
         <Clock timeline={this.timeline} />
-        <Counter timeline={this.timeline} />
+        <Counter />
       </g>
     )
   }
