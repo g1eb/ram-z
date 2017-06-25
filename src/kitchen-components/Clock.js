@@ -29,28 +29,28 @@ class Clock extends React.Component {
           ry="90"
           rx="90"
           cy="135"
-          cx="665"
+          cx="865"
           stroke="#555"
-          strokeWidth="10"
+          strokeWidth="5"
           fill="#eaeaea"
         />
         <line
           id="clock-hours"
           y2="85"
-          x2="660"
+          x2="860"
           y1="150"
-          x1="660"
+          x1="860"
           stroke="#555"
           strokeWidth="10"
         />
         <line
           id="clock-minutes"
           y2="85"
-          x2="700"
+          x2="900"
           y1="150"
-          x1="660"
+          x1="860"
           stroke="#555"
-          strokeWidth="10"
+          strokeWidth="8"
         />
       </g>
     )
