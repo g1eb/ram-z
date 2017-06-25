@@ -4,7 +4,7 @@ import {TweenMax, Back} from 'gsap'
 class Wall extends React.Component {
 
   componentDidMount() {
-    document.querySelectorAll('.tile').forEach((tile) => {
+    document.querySelectorAll('.wall .tile').forEach((tile) => {
       TweenMax.fromTo(tile, 2, {
         alpha: 0,
       }, {
