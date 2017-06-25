@@ -21,7 +21,7 @@ class Kitchen extends React.Component {
         <Wall />
         <Window timeline={this.timeline} />
         <Clock timeline={this.timeline} />
-        <Counter timeline={this.timeline} />
+        <Counter />
       </g>
     )
   }
