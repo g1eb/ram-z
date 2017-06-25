@@ -4,9 +4,12 @@ import {TweenMax, Power2} from 'gsap'
 class Floor extends React.Component {
 
   componentDidMount() {
-    TweenMax.from('.floor', 1, {
-      alpha: 0,
-      ease: Power2.easeIn,
+    document.querySelectorAll('.floor .tile').forEach((tile) => {
+      TweenMax.from(tile, 1, {
+        alpha: 0,
+        ease: Power2.easeOut,
+        delay: Math.random() * 1,
+      })
     })
   }
 
