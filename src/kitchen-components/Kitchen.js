@@ -8,6 +8,7 @@ import Clock from './Clock'
 import Counter from './Counter'
 import Sink from './Sink'
 import Stove from './Stove'
+import Hood from './Hood'
 import Board from './Board'
 import Plant from './Plant'
 import Knives from './Knives'
@@ -37,6 +38,7 @@ class Kitchen extends React.Component {
         <Counter />
         <Sink />
         <Stove />
+        <Hood />
         <Board />
         <Plant />
         <Knives />
