@@ -14,6 +14,8 @@ import Jar from './Jar'
 import Plant from './Plant'
 import Knives from './Knives'
 import FruitBowl from './FruitBowl'
+import SaltShaker from './SaltShaker'
+import PepperShaker from './PepperShaker'
 import Mixer from './Mixer'
 import Pestle from './Pestle'
 import Pepper from './Pepper'
@@ -47,6 +49,8 @@ class Kitchen extends React.Component {
         <Plant />
         <Knives />
         <FruitBowl />
+        <SaltShaker />
+        <PepperShaker />
         <Mixer />
         <Pestle />
         <Pepper />
