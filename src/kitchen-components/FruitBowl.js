@@ -1,10 +1,10 @@
 import React from 'react'
 import {TweenMax, Bounce} from 'gsap'
 
-class Bowl extends React.Component {
+class FruitBowl extends React.Component {
 
   componentDidMount() {
-    TweenMax.from('.bowl', 0.5, {
+    TweenMax.from('.fruit-bowl', 0.5, {
       alpha: 0,
       y: 100,
       delay: 1,
@@ -14,7 +14,7 @@ class Bowl extends React.Component {
 
   render() {
     return (
-      <g className="bowl" transform="translate(940 260)">
+      <g className="fruit-bowl" transform="translate(940 260)">
         <linearGradient x1="0%" y1="50%" x2="100%" y2="50%" id="bowl-linearGradient-1">
           <stop stopColor="#EDD29F" offset="0%"></stop>
           <stop stopColor="#FFECC9" offset="100%"></stop>
@@ -64,4 +64,4 @@ class Bowl extends React.Component {
   }
 }
 
-export default Bowl
+export default FruitBowl
