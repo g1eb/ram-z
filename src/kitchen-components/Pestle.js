@@ -14,7 +14,7 @@ class Pestle extends React.Component {
 
   render() {
     return (
-      <g className="pestle" transform="translate(382.000000, 311.000000)">
+      <g className="pestle" transform="translate(412 291)">
         <linearGradient x1="88.7604167%" y1="50%" x2="14.4114583%" y2="50%" id="pestle-linearGradient-1">
           <stop stopColor="#CCCCCC" offset="0%"></stop>
           <stop stopColor="#C1C1C1" offset="32.9894921%"></stop>
