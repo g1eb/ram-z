@@ -8,7 +8,7 @@ class Knives extends React.Component {
       alpha: 0,
       delay: 0.75,
     })
-    TweenMax.staggerFrom('.knife', 1, {
+    TweenMax.staggerFrom('.knives .knife', 1, {
       alpha: 0,
       y: -150,
       ease: Back.easeOut,
