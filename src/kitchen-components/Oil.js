@@ -6,7 +6,7 @@ class Oil extends React.Component {
   componentDidMount() {
     TweenMax.from('.oil', 1, {
       alpha: 0,
-      x: 100,
+      x: 200,
       delay: 2.25,
       ease: Back.easeOut,
     })

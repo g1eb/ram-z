@@ -1,14 +1,14 @@
 import React from 'react'
-import {TweenMax, Back} from 'gsap'
+import {TweenMax, Power2} from 'gsap'
 
 class Hood extends React.Component {
 
   componentDidMount() {
-    TweenMax.from('.hood', 0.5, {
+    TweenMax.from('.hood', 2, {
       alpha: 0,
       y: -500,
-      delay: 2.5,
-      ease: Back.easeOut,
+      delay: 2,
+      ease: Power2.easeOut,
     })
   }
 

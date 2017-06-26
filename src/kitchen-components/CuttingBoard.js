@@ -1,5 +1,5 @@
 import React from 'react'
-import {TweenMax, Back} from 'gsap'
+import {TweenMax, Back, Bounce} from 'gsap'
 
 class CuttingBoard extends React.Component {
 
@@ -7,25 +7,25 @@ class CuttingBoard extends React.Component {
     TweenMax.from('.cutting-board .board', 0.5, {
       alpha: 0,
       x: 0,
-      delay: 1,
+      delay: 2,
       ease: Back.easeOut,
     })
     TweenMax.from('.cutting-board .sausage', 0.5, {
       alpha: 0,
-      delay: 1.5,
+      delay: 2.5,
       ease: Back.easeOut,
     })
     TweenMax.from('.cutting-board .knife', 0.5, {
       alpha: 0,
       x: 100,
-      delay: 2,
+      delay: 3,
       ease: Back.easeOut,
     })
     TweenMax.staggerFrom('.cutting-board .slice', 1, {
       alpha: 0,
       y: -100,
       delay: 2.5,
-      ease: Back.easeOut,
+      ease: Bounce.easeOut,
     }, 0.2)
   }
 

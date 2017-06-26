@@ -6,7 +6,7 @@ class Bottle extends React.Component {
   componentDidMount() {
     TweenMax.from('.bottle', 1, {
       alpha: 0,
-      x: 100,
+      x: 250,
       delay: 2,
       ease: Back.easeOut,
     })

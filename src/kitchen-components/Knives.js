@@ -4,15 +4,16 @@ import {TweenMax, Back} from 'gsap'
 class Knives extends React.Component {
 
   componentDidMount() {
-    TweenMax.from('.knives', 0.5, {
+    TweenMax.from('.knives', 1, {
       alpha: 0,
       delay: 0.75,
     })
     TweenMax.staggerFrom('.knives .knife', 1, {
       alpha: 0,
-      y: -150,
+      y: -100,
+      delay: 1,
       ease: Back.easeOut,
-    }, 0.25)
+    }, 0.20)
   }
 
   render() {

@@ -6,7 +6,7 @@ class Pepper extends React.Component {
   componentDidMount() {
     TweenMax.from('.pepper', 1, {
       alpha: 0,
-      x: 100,
+      x: 300,
       delay: 1.75,
       ease: Back.easeOut,
     })

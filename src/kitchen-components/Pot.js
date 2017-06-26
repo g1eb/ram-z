@@ -4,7 +4,7 @@ import {TweenMax, Power2} from 'gsap'
 class Pot extends React.Component {
 
   componentDidMount() {
-    TweenMax.from('.pot', 0.25, {
+    TweenMax.from('.pot', 1, {
       alpha: 0,
       x: -150,
       delay: 1.5,

@@ -6,7 +6,7 @@ class Jar extends React.Component {
   componentDidMount() {
     TweenMax.from('.jar', 0.5, {
       alpha: 0,
-      x: 950,
+      x: 1000,
       delay: 0.75,
       ease: Power2.easeOut,
     })

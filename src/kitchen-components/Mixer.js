@@ -6,7 +6,7 @@ class Mixer extends React.Component {
   componentDidMount() {
     TweenMax.from('.mixer', 1, {
       alpha: 0,
-      x: 350,
+      x: 400,
       delay: 1,
       ease: Back.easeOut,
     })
