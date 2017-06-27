@@ -28,6 +28,7 @@ import EspressoMaker from './EspressoMaker'
 import CuttingBoard from './CuttingBoard'
 import Placemat from './Placemat'
 import Cheese from './Cheese'
+import Ham from './Ham'
 
 class Kitchen extends React.Component {
 
@@ -68,6 +69,7 @@ class Kitchen extends React.Component {
         <CuttingBoard />
         <Placemat />
         <Cheese />
+        <Ham />
       </g>
     )
   }
