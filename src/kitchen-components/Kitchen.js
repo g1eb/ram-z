@@ -43,9 +43,10 @@ class Kitchen extends React.Component {
         <Floor />
         <Window timeline={this.timeline} />
         <Clock timeline={this.timeline} />
+        <Cabinets />
+        <Oven />
         <Counter />
         <Sink />
-        <Oven />
         <Stove />
         <Hood />
         <Board />
@@ -63,7 +64,6 @@ class Kitchen extends React.Component {
         <Pot />
         <EspressoMaker />
         <CuttingBoard />
-        <Cabinets />
       </g>
     )
   }
