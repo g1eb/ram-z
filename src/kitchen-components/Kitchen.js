@@ -5,8 +5,9 @@ import Wall from './Wall'
 import Floor from './Floor'
 import Window from './Window'
 import Clock from './Clock'
-import Counter from './Counter'
+import Cabinets from './Cabinets'
 import Oven from './Oven'
+import Counter from './Counter'
 import Sink from './Sink'
 import Stove from './Stove'
 import Hood from './Hood'
@@ -25,7 +26,6 @@ import Oil from './Oil'
 import Pot from './Pot'
 import EspressoMaker from './EspressoMaker'
 import CuttingBoard from './CuttingBoard'
-import Cabinets from './Cabinets'
 
 class Kitchen extends React.Component {
 
