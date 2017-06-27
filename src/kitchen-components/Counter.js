@@ -19,10 +19,10 @@ class Counter extends React.Component {
           <stop stopColor="#979797" offset="100%"></stop>
         </linearGradient>
         <polygon fill="#EAEAEA" points="482 0 1932 0 1932 200 682 200"></polygon>
-        <polygon fill="#EAEAEA" points="12 300 482 0 682 200 12 675"></polygon>
+        <polygon fill="#EAEAEA" points="12 300 482 0 682 200 12 700"></polygon>
         <polygon fill="#EAEAEA" points="862 581 1932 580 1932 780 662 780"></polygon>
         <polygon fill="url(#counter-linearGradient-1)" points="682 180 1932 180 1932 200 682 200 676.591883 181.098985"></polygon>
-        <polygon fill="url(#counter-linearGradient-1)" transform="translate(343.874681, 428.210007) rotate(-35.400002) translate(-343.874681, -428.210007) " points="-56.1666793 418.215112 753.280526 418.210009 758.124095 420.486039 752.06281 438.210006 -70.3747349 438.207787"></polygon>
+        <polygon fill="url(#counter-linearGradient-1)" transform="translate(343.814112, 440.503968) rotate(-36.720000) translate(-343.814112, -440.503968) " points="-62.6859725 430.503968 759.685639 430.503968 765.22938 432.8164 759.685639 450.503968 -77.6011569 450.503968"></polygon>
       </g>
     )
   }
