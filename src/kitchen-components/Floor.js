@@ -15,7 +15,7 @@ class Floor extends React.Component {
 
   render() {
     return (
-      <g className="floor" transform="translate(298 718)" stroke="#eaeaea">
+      <g className="floor" transform="translate(298 718)" stroke="#eaeaea" opacity="0.25">
         <polygon className="tile" fill="#fefefe" transform="translate(1568.046167, 32.002820) rotate(45.000000) translate(-1568.046167, -32.002820) " points="1590.01648 10.028518 1590.00186 53.977122 1546.07585 53.977122"></polygon>
         <polygon className="tile" fill="#fefefe" transform="translate(720.043500, 31.981758) rotate(45.000000) translate(-720.043500, -31.981758) " points="742.015972 9.99444811 742.015972 53.9690672 698.071029 53.9393918"></polygon>
         <polygon className="tile" fill="#fefefe" transform="translate(1144.077777, 32.037177) rotate(45.000000) translate(-1144.077777, -32.037177) " points="1165.99756 10.0648167 1165.98682 54.0095365 1122.15799 53.9043852"></polygon>
