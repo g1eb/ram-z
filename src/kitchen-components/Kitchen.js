@@ -6,6 +6,7 @@ import Floor from './Floor'
 import Window from './Window'
 import Clock from './Clock'
 import Counter from './Counter'
+import Oven from './Oven'
 import Sink from './Sink'
 import Stove from './Stove'
 import Hood from './Hood'
@@ -44,6 +45,7 @@ class Kitchen extends React.Component {
         <Clock timeline={this.timeline} />
         <Counter />
         <Sink />
+        <Oven />
         <Stove />
         <Hood />
         <Board />
