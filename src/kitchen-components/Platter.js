@@ -1,5 +1,5 @@
 import React from 'react'
-import {TweenMax, Back, Bounce} from 'gsap'
+import {TweenMax, Back} from 'gsap'
 
 class Platter extends React.Component {
 
