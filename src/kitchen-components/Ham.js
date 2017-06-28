@@ -7,7 +7,7 @@ class Ham extends React.Component {
     TweenMax.from('.ham', 1, {
       alpha: 0,
       y: 700,
-      delay: 2.5,
+      delay: 2,
       ease: Bounce.easeOut,
     })
   }

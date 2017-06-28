@@ -6,7 +6,7 @@ class CheeseSlicer extends React.Component {
   componentDidMount() {
     TweenMax.from('.cheese-slicer', 1, {
       alpha: 0,
-      y: 800,
+      y: 600,
       delay: 2.25,
       ease: Bounce.easeOut,
     })
