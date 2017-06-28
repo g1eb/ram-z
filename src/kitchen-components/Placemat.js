@@ -6,7 +6,7 @@ class Placemat extends React.Component {
   componentDidMount() {
     TweenMax.from('.placemat', 1, {
       alpha: 0,
-      delay: 3,
+      delay: 0.5,
       ease: Back.easeOut,
     })
   }

@@ -1,14 +1,14 @@
 import React from 'react'
-import {TweenMax, Back} from 'gsap'
+import {TweenMax, Bounce} from 'gsap'
 
 class Ham extends React.Component {
 
   componentDidMount() {
     TweenMax.from('.ham', 1, {
       alpha: 0,
-      y: 1080,
-      delay: 4,
-      ease: Back.easeOut,
+      y: 700,
+      delay: 2.5,
+      ease: Bounce.easeOut,
     })
   }
 
