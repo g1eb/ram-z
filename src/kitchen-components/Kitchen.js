@@ -31,6 +31,7 @@ import Plate from './Plate'
 import Knife from './Knife'
 import Fork from './Fork'
 import CheeseSlicer from './CheeseSlicer'
+import CheeseWedge from './CheeseWedge'
 import Cheese from './Cheese'
 import Ham from './Ham'
 
@@ -76,6 +77,7 @@ class Kitchen extends React.Component {
         <Knife />
         <Fork />
         <CheeseSlicer />
+        <CheeseWedge />
         <Cheese />
         <Ham />
       </g>
