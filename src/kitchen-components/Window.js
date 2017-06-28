@@ -1,28 +1,33 @@
 import React from 'react'
-import {TweenMax, Back, Power2} from 'gsap'
+import {Back, Bounce, Power2} from 'gsap'
 
 class Window extends React.Component {
 
   componentDidMount() {
     this.props.timeline
-      .from('.window', 0.5, {
+      .from('.window', 1, {
         alpha: 0,
-        y: -50,
+        y: -150,
         ease: Back.easeOut,
       }, 'enter-kitchen+=0.25')
+      .to('.window .moon', 1, {
+        alpha: 0,
+        y: -100,
+        ease: Back.easeIn,
+      }, 'enter-kitchen+=1')
       .from('.window .pane', 3, {
         fill: '#312CCF',
         ease: Power2.easeIn,
       }, 'enter-kitchen+=0.5')
+      .from('.cactus', 1, {
+        alpha: 0,
+        y: 50,
+        ease: Bounce.easeOut,
+      }, 'enter-kitchen+=2.5')
       .from('.window .highlight', 1, {
         opacity: 0,
         ease: Power2.easeIn,
-      }, 'enter-kitchen+=2.5')
-    TweenMax.from('.cactus', 1, {
-      alpha: 0,
-      y: 0,
-      ease: Back.easeOut,
-    })
+      }, 'enter-kitchen+=2')
   }
 
   render() {
@@ -78,6 +83,7 @@ class Window extends React.Component {
           <rect fill="#FFFFFF" opacity="0.5" x="36" y="9" width="5" height="1"></rect>
           <rect fill="#FFFFFF" opacity="0.5" x="31" y="26" width="10" height="1"></rect>
         </g>
+        <path className="moon" d="M106.005741,22.2872085 C85.7172417,28.6567539 71,47.609679 71,70 C71,97.6142375 93.3857625,120 121,120 C134.624376,120 146.976004,114.550722 155.994259,105.712791 C151.260721,107.198879 146.223916,108 141,108 C113.385763,108 91,85.6142375 91,58 C91,44.010138 96.7455636,31.3622244 106.005741,22.2872085 Z" fill="#FFE61D"></path>
       </g>
     )
   }
