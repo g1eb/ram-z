@@ -35,6 +35,7 @@ import CheeseSlicer from './CheeseSlicer'
 import CheeseWedge from './CheeseWedge'
 import Cheese from './Cheese'
 import Ham from './Ham'
+import Bread from './Bread'
 
 class Kitchen extends React.Component {
 
@@ -82,6 +83,7 @@ class Kitchen extends React.Component {
         <CheeseWedge />
         <Cheese />
         <Ham />
+        <Bread />
       </g>
     )
   }
