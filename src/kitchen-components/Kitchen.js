@@ -5,8 +5,9 @@ import Wall from './Wall'
 import Floor from './Floor'
 import Window from './Window'
 import Clock from './Clock'
-import Counter from './Counter'
+import Cabinets from './Cabinets'
 import Oven from './Oven'
+import Counter from './Counter'
 import Sink from './Sink'
 import Stove from './Stove'
 import Hood from './Hood'
@@ -25,7 +26,17 @@ import Oil from './Oil'
 import Pot from './Pot'
 import EspressoMaker from './EspressoMaker'
 import CuttingBoard from './CuttingBoard'
-import Cabinets from './Cabinets'
+import Placemat from './Placemat'
+import Plate from './Plate'
+import Knife from './Knife'
+import Fork from './Fork'
+import Platter from './Platter'
+import CheeseSlicer from './CheeseSlicer'
+import CheeseWedge from './CheeseWedge'
+import Cheese from './Cheese'
+import Ham from './Ham'
+import Bread from './Bread'
+import Grill from './Grill'
 
 class Kitchen extends React.Component {
 
@@ -43,9 +54,10 @@ class Kitchen extends React.Component {
         <Floor />
         <Window timeline={this.timeline} />
         <Clock timeline={this.timeline} />
+        <Cabinets />
+        <Oven />
         <Counter />
         <Sink />
-        <Oven />
         <Stove />
         <Hood />
         <Board />
@@ -63,7 +75,17 @@ class Kitchen extends React.Component {
         <Pot />
         <EspressoMaker />
         <CuttingBoard />
-        <Cabinets />
+        <Placemat />
+        <Plate />
+        <Knife />
+        <Fork />
+        <Platter />
+        <CheeseSlicer />
+        <CheeseWedge />
+        <Cheese />
+        <Ham />
+        <Grill />
+        <Bread />
       </g>
     )
   }
