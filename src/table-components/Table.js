@@ -26,18 +26,18 @@ class Table extends React.Component {
   render() {
     return (
       <g className="table">
-        <TableTop />
-        <Placemat />
-        <Plate />
-        <Knife />
-        <Fork />
-        <Platter />
-        <CheeseSlicer />
-        <CheeseWedge />
-        <Cheese />
-        <Ham />
-        <Grill />
-        <Bread />
+        <TableTop timeline={this.timeline} />
+        <Placemat timeline={this.timeline} />
+        <Plate timeline={this.timeline} />
+        <Knife timeline={this.timeline} />
+        <Fork timeline={this.timeline} />
+        <CheeseSlicer timeline={this.timeline} />
+        <CheeseWedge timeline={this.timeline} />
+        <Cheese timeline={this.timeline} />
+        <Ham timeline={this.timeline} />
+        <Platter timeline={this.timeline} />
+        <Grill timeline={this.timeline} />
+        <Bread timeline={this.timeline} />
       </g>
     )
   }

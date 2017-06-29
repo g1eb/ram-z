@@ -1,15 +1,15 @@
 import React from 'react'
-import {TweenMax, Bounce} from 'gsap'
+import {Bounce} from 'gsap'
 
 class Plate extends React.Component {
 
   componentDidMount() {
-    TweenMax.from('.plate', 1, {
-      alpha: 0,
-      y: 800,
-      delay: 1,
-      ease: Bounce.easeOut,
-    })
+    this.props.timeline
+      .from('.plate', 1, {
+        alpha: 0,
+        y: 800,
+        ease: Bounce.easeOut,
+      }, 'enter-table+=1')
   }
 
   render() {
@@ -21,6 +21,10 @@ class Plate extends React.Component {
       </g>
     )
   }
+}
+
+Plate.defaultProps = {
+  timeline: undefined,
 }
 
 export default Plate

@@ -1,8 +1,15 @@
 import React from 'react'
+import {Power2} from 'gsap'
 
 class TableTop extends React.Component {
 
   componentDidMount() {
+    this.props.timeline
+      .from('.table-top', 1, {
+        alpha: 0,
+        y: 1080,
+        ease: Power2.easeOut,
+      }, 'enter-table')
   }
 
   render() {
@@ -13,6 +20,10 @@ class TableTop extends React.Component {
       </g>
     )
   }
+}
+
+TableTop.defaultProps = {
+  timeline: undefined,
 }
 
 export default TableTop

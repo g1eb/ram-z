@@ -1,15 +1,15 @@
 import React from 'react'
-import {TweenMax, Bounce} from 'gsap'
+import {Bounce} from 'gsap'
 
 class Knife extends React.Component {
 
   componentDidMount() {
-    TweenMax.from('.knife', 1, {
-      alpha: 0,
-      y: 800,
-      delay: 1.1,
-      ease: Bounce.easeOut,
-    })
+    this.props.timeline
+      .from('.knife', 1, {
+        alpha: 0,
+        y: 800,
+        ease: Bounce.easeOut,
+      }, 'enter-table+=1.25')
   }
 
   render() {
@@ -20,6 +20,10 @@ class Knife extends React.Component {
       </g>
     )
   }
+}
+
+Knife.defaultProps = {
+  timeline: undefined,
 }
 
 export default Knife

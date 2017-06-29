@@ -1,15 +1,15 @@
 import React from 'react'
-import {TweenMax, Bounce} from 'gsap'
+import {Back} from 'gsap'
 
 class Ham extends React.Component {
 
   componentDidMount() {
-    TweenMax.from('.ham', 1, {
-      alpha: 0,
-      y: 700,
-      delay: 2,
-      ease: Bounce.easeOut,
-    })
+    this.props.timeline
+      .from('.table .ham', 1, {
+        alpha: 0,
+        y: 1080,
+        ease: Back.easeOut,
+      }, 'enter-table+=2.5')
   }
 
   render() {
@@ -27,6 +27,10 @@ class Ham extends React.Component {
       </g>
     )
   }
+}
+
+Ham.defaultProps = {
+  timeline: undefined,
 }
 
 export default Ham
