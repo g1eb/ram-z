@@ -15,34 +15,34 @@ class LeftHand extends React.Component {
 
   render() {
     return (
-      <g className="left-hand" transform="translate(1100 636)">
-        <g className="left-armpit" transform="translate(142.000000, 0.000000)">
-          <ellipse fill="#BBBBBB" cx="22.5" cy="15.5" rx="10.5" ry="15.5"></ellipse>
-          <rect fill="#BBBBBB" x="11" y="0" width="12" height="31"></rect>
-          <ellipse fill="#BBBBBB" cx="10.5" cy="15.5" rx="10.5" ry="15.5"></ellipse>
-          <ellipse fill="#AAAAAA" cx="11" cy="15.5" rx="10" ry="14.5"></ellipse>
+      <g className="left-hand" transform="translate(1100 617)">
+        <g className="left-armpit" transform="translate(159.251680, 26.911973) rotate(25.000000) translate(-159.251680, -26.911973) translate(142.751680, 4.911973)">
+          <ellipse fill="#BBBBBB" cx="22.5" cy="22" rx="10.5" ry="22"></ellipse>
+          <rect fill="#BBBBBB" x="11" y="0" width="12" height="44"></rect>
+          <ellipse fill="#BBBBBB" cx="10.5" cy="22" rx="10.5" ry="22"></ellipse>
+          <ellipse fill="#AAAAAA" cx="11" cy="21.5" rx="10" ry="20.5"></ellipse>
         </g>
-        <g className="left-arm-1" transform="translate(55.000000, 9.000000)">
-          <polygon fill="#BBBBBB" points="0 0 100 0 100 10 0 10"></polygon>
-          <polygon fill="#AAAAAA" points="0 1 100 1 100 10 0 10"></polygon>
+        <g className="left-arm-1" transform="translate(56.000000, 12.000000)">
+          <polygon fill="#BBBBBB" points="0 0 100 0 100 20 0 20"></polygon>
+          <polygon fill="#AAAAAA" points="0 2 100 2 100 20 0 20"></polygon>
         </g>
-        <g className="left-arm-2" transform="translate(39.115606, 56.639790) rotate(25.000000) translate(-39.115606, -56.639790) translate(33.615606, 6.639790)">
-          <rect fill="#BBBBBB" x="0" y="0" width="10" height="100"></rect>
-          <rect fill="#AAAAAA" x="1" y="0" width="10" height="100"></rect>
+        <g className="left-arm-2" transform="translate(47.193991, 61.541572) rotate(25.000000) translate(-47.193991, -61.541572) translate(37.193991, 11.541572)">
+          <rect fill="#BBBBBB" x="0" y="0" width="20" height="100"></rect>
+          <rect fill="#AAAAAA" x="2" y="0" width="18" height="100"></rect>
         </g>
-        <g className="left-arm-bolt" transform="translate(46.000000, 3.000000)">
-          <circle fill="#BBBBBB" cx="12.5" cy="12.5" r="12.5"></circle>
-          <circle fill="#AAAAAA" cx="13" cy="13" r="12"></circle>
-          <circle fill="#CCCCCC" cx="12.5" cy="12.5" r="7.5"></circle>
-          <rect fill="#AAAAAA" transform="translate(12.500000, 12.500000) rotate(45.000000) translate(-12.500000, -12.500000) " x="11" y="5" width="3" height="15"></rect>
+        <g className="left-arm-bolt" transform="translate(47.000000, 7.000000)">
+          <circle fill="#BBBBBB" cx="17.5" cy="17.5" r="17.5"></circle>
+          <circle fill="#AAAAAA" cx="18.2" cy="18.2" r="16.8"></circle>
+          <circle fill="#CCCCCC" cx="17.5" cy="17.5" r="10.5"></circle>
+          <rect fill="#AAAAAA" transform="translate(17.500000, 17.500000) rotate(45.000000) translate(-17.500000, -17.500000) " x="15.4" y="7" width="4.2" height="21"></rect>
         </g>
-        <g className="left-claw" transform="translate(16.500000, 104.500000) rotate(20.000000) translate(-16.500000, -104.500000) translate(4.000000, 92.000000)">
-           <path d="M12.5,20 C20.8333333,19.6023729 25,17.1023729 25,12.5 C25,5.59644063 19.4035594,0 12.5,0 C5.59644063,0 0,5.59644063 0,12.5 C0,17.1023729 4.16666667,19.6023729 12.5,20 Z" fill="#BBBBBB"></path>
-           <path d="M13,19.8881746 C21,19.5118568 25,17.145835 25,12.7901091 C25,6.25652026 19.627417,0.96 13,0.96 C6.372583,0.96 1,6.25652026 1,12.7901091 C1,17.145835 5,19.5118568 13,19.8881746 Z" fill="#AAAAAA" opacity="0.5"></path>
-          <ellipse fill="#888888" cx="13" cy="15" rx="11" ry="4"></ellipse>
-          <rect fill="#999999" x="3" y="15" width="5" height="9"></rect>
-          <rect fill="#999999" x="17" y="15" width="5" height="9"></rect>
-          <rect fill="#999999" x="10" y="12" width="5" height="9"></rect>
+        <g className="left-claw" transform="translate(22.429973, 115.429973) rotate(20.000000) translate(-22.429973, -115.429973) translate(4.929973, 97.929973)">
+          <path d="M17.5,29.1666667 C29.1666667,28.5867938 35,24.9409605 35,18.2291667 C35,8.16147592 27.1649831,0 17.5,0 C7.83501688,0 0,8.16147592 0,18.2291667 C0,24.9409605 5.83333333,28.5867938 17.5,29.1666667 Z" fill="#BBBBBB"></path>
+          <path d="M18.2,29.0035879 C29.4,28.4547912 35,25.0043427 35,18.6522424 C35,9.12409204 27.4783838,1.4 18.2,1.4 C8.9216162,1.4 1.4,9.12409204 1.4,18.6522424 C1.4,25.0043427 7,28.4547912 18.2,29.0035879 Z" fill="#AAAAAA" opacity="0.5"></path>
+          <ellipse fill="#888888" cx="18.2" cy="21.875" rx="15.4" ry="5.83333333"></ellipse>
+          <rect fill="#999999" x="4.2" y="21.875" width="7" height="13.125"></rect>
+          <rect fill="#999999" x="23.8" y="21.875" width="7" height="13.125"></rect>
+          <rect fill="#999999" x="14" y="17.5" width="7" height="13.125"></rect>
         </g>
       </g>
     )
