@@ -1,0 +1,45 @@
+import React from 'react'
+import {TimelineMax} from 'gsap'
+
+import Placemat from './Placemat'
+import Plate from './Plate'
+import Knife from './Knife'
+import Fork from './Fork'
+import Platter from './Platter'
+import CheeseSlicer from './CheeseSlicer'
+import CheeseWedge from './CheeseWedge'
+import Cheese from './Cheese'
+import Ham from './Ham'
+import Bread from './Bread'
+import Grill from './Grill'
+
+class Table extends React.Component {
+
+  constructor(props) {
+    super(props)
+
+    this.timeline = new TimelineMax()
+    this.timeline.add('enter-table')
+  }
+
+  render() {
+    return (
+      <g className="table">
+
+        <Placemat />
+        <Plate />
+        <Knife />
+        <Fork />
+        <Platter />
+        <CheeseSlicer />
+        <CheeseWedge />
+        <Cheese />
+        <Ham />
+        <Grill />
+        <Bread />
+      </g>
+    )
+  }
+}
+
+export default Table
