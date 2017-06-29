@@ -1,6 +1,7 @@
 import React from 'react'
 import {TimelineMax} from 'gsap'
 
+import TableTop from './TableTop'
 import Placemat from './Placemat'
 import Plate from './Plate'
 import Knife from './Knife'
@@ -25,7 +26,7 @@ class Table extends React.Component {
   render() {
     return (
       <g className="table">
-
+        <TableTop />
         <Placemat />
         <Plate />
         <Knife />
