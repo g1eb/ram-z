@@ -1,15 +1,15 @@
 import React from 'react'
-import {TweenMax, Bounce} from 'gsap'
+import {Bounce} from 'gsap'
 
 class CheeseSlicer extends React.Component {
 
   componentDidMount() {
-    TweenMax.from('.cheese-slicer', 1, {
-      alpha: 0,
-      y: 600,
-      delay: 2.25,
-      ease: Bounce.easeOut,
-    })
+    this.props.timeline
+      .from('.cheese-slicer', 1, {
+        alpha: 0,
+        y: 600,
+        ease: Bounce.easeOut,
+      }, 'enter-table+=1.75')
   }
 
   render() {
@@ -26,6 +26,10 @@ class CheeseSlicer extends React.Component {
       </g>
     )
   }
+}
+
+CheeseSlicer.defaultProps = {
+  timeline: undefined,
 }
 
 export default CheeseSlicer

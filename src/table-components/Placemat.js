@@ -1,14 +1,15 @@
 import React from 'react'
-import {TweenMax, Back} from 'gsap'
+import {Back} from 'gsap'
 
 class Placemat extends React.Component {
 
   componentDidMount() {
-    TweenMax.from('.placemat', 1, {
-      alpha: 0,
-      delay: 0.5,
-      ease: Back.easeOut,
-    })
+    this.props.timeline
+      .from('.placemat', 1, {
+        alpha: 0,
+        y: 1080,
+        ease: Back.easeOut,
+      }, 'enter-table+=0.5')
   }
 
   render() {
@@ -572,6 +573,10 @@ class Placemat extends React.Component {
       </g>
     )
   }
+}
+
+Placemat.defaultProps = {
+  timeline: undefined,
 }
 
 export default Placemat

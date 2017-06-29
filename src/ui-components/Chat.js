@@ -59,7 +59,7 @@ class Chat extends React.Component {
           fill="#fff"
           fillOpacity="0.75"
           stroke="#555"
-          strokeWidth="5"
+          strokeWidth="2"
           d={this.getDimensions()}
         />
         {this.renderText()}

@@ -1,15 +1,15 @@
 import React from 'react'
-import {TweenMax, Bounce} from 'gsap'
+import {Bounce} from 'gsap'
 
 class Fork extends React.Component {
 
   componentDidMount() {
-    TweenMax.from('.fork', 1, {
-      alpha: 0,
-      y: 800,
-      delay: 1.2,
-      ease: Bounce.easeOut,
-    })
+    this.props.timeline
+      .from('.fork', 1, {
+        alpha: 0,
+        y: 800,
+        ease: Bounce.easeOut,
+      }, 'enter-table+=1.5')
   }
 
   render() {
@@ -20,6 +20,10 @@ class Fork extends React.Component {
       </g>
     )
   }
+}
+
+Fork.defaultProps = {
+  timeline: undefined,
 }
 
 export default Fork

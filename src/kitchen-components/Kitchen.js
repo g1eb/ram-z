@@ -26,17 +26,6 @@ import Oil from './Oil'
 import Pot from './Pot'
 import EspressoMaker from './EspressoMaker'
 import CuttingBoard from './CuttingBoard'
-import Placemat from './Placemat'
-import Plate from './Plate'
-import Knife from './Knife'
-import Fork from './Fork'
-import Platter from './Platter'
-import CheeseSlicer from './CheeseSlicer'
-import CheeseWedge from './CheeseWedge'
-import Cheese from './Cheese'
-import Ham from './Ham'
-import Bread from './Bread'
-import Grill from './Grill'
 
 class Kitchen extends React.Component {
 
@@ -75,17 +64,6 @@ class Kitchen extends React.Component {
         <Pot />
         <EspressoMaker />
         <CuttingBoard />
-        <Placemat />
-        <Plate />
-        <Knife />
-        <Fork />
-        <Platter />
-        <CheeseSlicer />
-        <CheeseWedge />
-        <Cheese />
-        <Ham />
-        <Grill />
-        <Bread />
       </g>
     )
   }

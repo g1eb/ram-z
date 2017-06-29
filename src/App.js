@@ -5,9 +5,8 @@ import Animations from './services/Animations'
 import TextService from './services/TextService'
 
 // Components
+import Table from './table-components/Table'
 import Chef from './chef-components/Chef'
-import Food from './food-components/Food'
-import Tools from './tool-components/Tools'
 import Kitchen from './kitchen-components/Kitchen'
 import Chat from './ui-components/Chat'
 import Input from './ui-components/Input'
@@ -111,9 +110,8 @@ class App extends React.Component {
         <Kitchen />
         { !!this.state.init ? (
           <g>
+            <Table />
             <Chef />
-            <Tools />
-            <Food />
             <Chat text={this.state.message} />
             <Input
               active={this.state.input}

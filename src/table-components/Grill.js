@@ -1,15 +1,15 @@
 import React from 'react'
-import {TweenMax, Power2} from 'gsap'
+import {Power2} from 'gsap'
 
 class Grill extends React.Component {
 
   componentDidMount() {
-    TweenMax.from('.grill', 1, {
-      alpha: 0,
-      x: 1920,
-      delay: 3.5,
-      ease: Power2.easeOut,
-    })
+    this.props.timeline
+      .from('.grill', 1, {
+        alpha: 0,
+        x: 1920,
+        ease: Power2.easeOut,
+      }, 'enter-table+=2.5')
   }
 
   render() {
@@ -32,6 +32,10 @@ class Grill extends React.Component {
       </g>
     )
   }
+}
+
+Grill.defaultProps = {
+  timeline: undefined,
 }
 
 export default Grill

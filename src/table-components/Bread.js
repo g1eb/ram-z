@@ -1,15 +1,15 @@
 import React from 'react'
-import {TweenMax, Back} from 'gsap'
+import {Back} from 'gsap'
 
 class Bread extends React.Component {
 
   componentDidMount() {
-    TweenMax.staggerFrom('.bread .slice', 1, {
-      alpha: 0,
-      y: 1080,
-      delay: 3,
-      ease: Back.easeOut,
-    }, 0.1)
+    this.props.timeline
+      .staggerFrom('.bread .slice', 1, {
+        alpha: 0,
+        y: 1080,
+        ease: Back.easeOut,
+      }, 0.1, 'enter-table+=2.5')
   }
 
   render() {
@@ -54,6 +54,10 @@ class Bread extends React.Component {
       </g>
     )
   }
+}
+
+Bread.defaultProps = {
+  timeline: undefined,
 }
 
 export default Bread

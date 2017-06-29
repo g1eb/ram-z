@@ -43,7 +43,7 @@ class Description extends React.Component {
           width="700"
           height="700"
           stroke="#555"
-          strokeWidth="5"
+          strokeWidth="2"
           fill="#ffffff"
           fillOpacity="0.75"
         />
@@ -62,7 +62,7 @@ class Description extends React.Component {
           width="700"
           height="100"
           stroke="#555"
-          strokeWidth="5"
+          strokeWidth="2"
           fill="#ffffff"
           fillOpacity="0.75"
           onClick={this.handleOnClick.bind(this)}
