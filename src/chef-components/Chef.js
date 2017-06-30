@@ -20,6 +20,7 @@ class Chef extends React.Component {
       <g className="chef">
         <Body timeline={this.timeline} />
         <Head timeline={this.timeline} />
+        {this.props.children}
         <LeftHand timeline={this.timeline} />
         <RightHand timeline={this.timeline} />
       </g>
