@@ -8,6 +8,15 @@ class RightHand extends React.Component {
       rotation: 50,
       transformOrigin: '0% 0%',
     })
+    TweenMax.set('.right-hand .right-arm-2', {
+      y: 10,
+      rotation: 60,
+      transformOrigin: '0% 50%',
+    })
+    TweenMax.set('.right-hand .right-claw', {
+      x: 130,
+      y: 95,
+    })
     this.props.timeline
       .from('.right-hand', 0.5, {
         alpha: 0,
@@ -23,22 +32,22 @@ class RightHand extends React.Component {
 
   render() {
     return (
-      <g className="right-hand" transform="translate(1509 624)">
-        <g className="right-arm-1" transform="translate(0.000000, 5.000000)">
+      <g className="right-hand" transform="translate(1509 621)">
+        <g className="right-arm-1" transform="translate(0.000000, 8.000000)">
           <polygon fill="#BBBBBB" points="0 0 100 0 100 20 0 20"></polygon>
           <polygon fill="#AAAAAA" points="0 2 100 2 100 20 0 20"></polygon>
         </g>
-        <g className="right-arm-2" transform="translate(121.193991, 54.541572) scale(-1, 1) rotate(25.000000) translate(-121.193991, -54.541572) translate(111.193991, 4.541572)">
-          <rect fill="#BBBBBB" x="0" y="0" width="20" height="100"></rect>
-          <rect fill="#AAAAAA" x="2" y="0" width="18" height="100"></rect>
+        <g className="right-arm-2" transform="translate(100.000000, 8.000000)">
+          <polygon fill="#BBBBBB" points="0 0 100 0 100 20 0 20"></polygon>
+          <polygon fill="#AAAAAA" points="0 2 100 2 100 20 0 20"></polygon>
         </g>
-        <g className="right-arm-bolt" transform="translate(86.000000, 0.000000)">
-          <circle fill="#BBBBBB" cx="17.5" cy="17.5" r="17.5"></circle>
-          <circle fill="#AAAAAA" cx="16.8" cy="18.2" r="16.8"></circle>
-          <circle fill="#CCCCCC" cx="16.1" cy="17.5" r="10.5"></circle>
-          <rect fill="#AAAAAA" transform="translate(16.100000, 17.500000) rotate(-45.000000) translate(-16.100000, -17.500000) " x="14" y="7" width="4.2" height="21"></rect>
+        <g className="right-arm-bolt" transform="translate(82.000000, 0.000000)">
+          <circle fill="#BBBBBB" cx="18" cy="18" r="18"></circle>
+          <circle fill="#AAAAAA" cx="17.28" cy="18.72" r="17.28"></circle>
+          <circle fill="#CCCCCC" cx="16.56" cy="18" r="10.8"></circle>
+          <rect fill="#AAAAAA" transform="translate(16.560000, 18.000000) rotate(-45.000000) translate(-16.560000, -18.000000) " x="14.4" y="7.2" width="4.32" height="21.6"></rect>
         </g>
-        <g className="right-claw" transform="translate(147.915968, 111.915968) rotate(-20.000000) translate(-147.915968, -111.915968) translate(126.915968, 90.915968)">
+        <g className="right-claw" transform="translate(179.000000, 8.000000)">
           <path d="M21,35 C35,34.3041526 42,29.9291526 42,21.875 C42,9.7937711 32.5979797,0 21,0 C9.40202025,0 0,9.7937711 0,21.875 C0,29.9291526 7,34.3041526 21,35 Z" fill="#BBBBBB"></path>
           <path d="M20.16,34.9464656 C33.6,34.2850832 40.32,30.126775 40.32,22.471541 C40.32,10.98869 31.2940606,1.68 20.16,1.68 C9.02593944,1.68 0,10.98869 0,22.471541 C0,30.126775 6.72,34.2850832 20.16,34.9464656 Z" fill="#AAAAAA" opacity="0.5"></path>
           <ellipse fill="#888888" cx="20.16" cy="26.25" rx="18.48" ry="7"></ellipse>
