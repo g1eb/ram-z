@@ -3,12 +3,11 @@ import {TimelineMax, Back} from 'gsap'
 class MoveDown {
 
   constructor() {
-    this.timeline = new TimelineMax()
-    this.timeline.add('action-move-down')
-  }
-
-  play() {
+    this.timeline = new TimelineMax({
+      paused: true,
+    })
     this.timeline
+      .add('action-move-down')
       .to('.chef .body', 0.5, {
         y: '+=100',
         ease: Back.easeOut,
@@ -25,6 +24,13 @@ class MoveDown {
         y: '+=100',
         ease: Back.easeOut,
       }, 'action-move-down+=0.07')
+  }
+
+  play() {
+    return new Promise((resolve, reject) => {
+      this.timeline.eventCallback('onComplete', resolve)
+      this.timeline.play()
+    })
   }
 }
 

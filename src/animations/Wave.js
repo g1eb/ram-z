@@ -6,13 +6,11 @@ class Wave {
     this.timeline = new TimelineMax({
       repeat: 1,
       yoyo: true,
+      paused: true,
       repeatDelay: 0.25,
     })
-    this.timeline.add('action-wave')
-  }
-
-  play() {
     this.timeline
+      .add('action-wave')
       .to('.chef .right-hand .right-arm-1', 0.2, {
         rotation: -45,
         transformOrigin: '0% 50%',
@@ -37,6 +35,13 @@ class Wave {
         transformOrigin: '50% 50%',
         ease: Circ.easeOut,
       }, 'action-wave')
+  }
+
+  play() {
+    return new Promise((resolve, reject) => {
+      this.timeline.eventCallback('onComplete', resolve)
+      this.timeline.play()
+    })
   }
 }
 

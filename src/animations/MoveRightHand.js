@@ -7,11 +7,8 @@ class MoveRightHand {
       repeat: 1,
       yoyo: true,
     })
-    this.timeline.add('action-move-right-hand')
-  }
-
-  play() {
     this.timeline
+      .add('action-move-right-hand')
       .to('.chef .right-hand .right-arm-1', 0.5, {
         rotation: 45,
         transformOrigin: '0% 50%',
@@ -36,6 +33,13 @@ class MoveRightHand {
         transformOrigin: '50% 50%',
         ease: Back.easeOut,
       }, 'action-move-right-hand')
+  }
+
+  play() {
+    return new Promise((resolve, reject) => {
+      this.timeline.eventCallback('onComplete', resolve)
+      this.timeline.play()
+    })
   }
 }
 
