@@ -4,6 +4,8 @@ import MoveUp from '../animations/MoveUp'
 import MoveDown from '../animations/MoveDown'
 
 import Wave from '../animations/Wave'
+import MoveLeftHand from '../animations/MoveLeftHand'
+import MoveRightHand from '../animations/MoveRightHand'
 
 class Animations {
 
@@ -26,6 +28,14 @@ class Animations {
 
     if ( action.indexOf('wave') >= 0 ) {
       new Wave().play()
+    }
+
+    if ( action.indexOf('move-left-hand-down') >= 0 ) {
+      new MoveLeftHand().play()
+    }
+
+    if ( action.indexOf('move-right-hand-down') >= 0 ) {
+      new MoveRightHand().play()
     }
   }
 }
