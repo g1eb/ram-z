@@ -1,16 +1,24 @@
 import React from 'react'
-import {Back} from 'gsap'
+import {TweenMax, Back} from 'gsap'
 
 class RightHand extends React.Component {
 
   componentDidMount() {
-    this.props.timeline.from('.right-hand', 0.5, {
-      alpha: 0,
-      x: 850,
+    TweenMax.set('.right-hand', {
       rotation: 50,
-      transformOrigin: '0% 100%',
-      ease: Back.easeOut,
-    }, 'enter-chef+=1.15')
+      transformOrigin: '0% 0%',
+    })
+    this.props.timeline
+      .from('.right-hand', 0.5, {
+        alpha: 0,
+        x: 1920,
+        ease: Back.easeOut,
+      }, 'enter-chef+=0.7')
+      .to('.right-hand', 0.5, {
+        rotation: 0,
+        transformOrigin: '0% 0%',
+        ease: Back.easeOut,
+      }, 'enter-chef+=1.25')
   }
 
   render() {

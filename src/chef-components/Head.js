@@ -7,12 +7,13 @@ class Head extends React.Component {
     this.props.timeline
       .from('.head', 1, {
         alpha: 0,
+        y: 300,
         x: 1920,
-        rotation: 25,
+        rotation: -15,
         transformOrigin: '50% 50%',
-        ease: Elastic.easeOut.config(1.5, 1),
-      }, 'enter-chef+=0.75')
-      .from('.head .left-eye', 0.5, {
+        ease: Elastic.easeOut.config(1, 1),
+      }, 'enter-chef+=0.6')
+      .from('.head .left-eye', 0.75, {
         alpha: 0,
         scale: 0,
         transformOrigin: '50% 50%',
