@@ -10,7 +10,7 @@ class MoveRight {
   play() {
     this.timeline
       .to('.chef', 0.5, {
-        x: '+=100',
+        x: '+=250',
         ease: Back.easeOut,
       }, 'action-move-right')
   }

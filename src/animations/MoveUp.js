@@ -10,7 +10,7 @@ class MoveUp {
   play() {
     this.timeline
       .to('.chef', 0.5, {
-        y: '-=100',
+        y: '-=250',
         ease: Back.easeOut,
       }, 'action-move-up')
   }
