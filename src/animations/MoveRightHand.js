@@ -3,7 +3,10 @@ import {TimelineMax, Back} from 'gsap'
 class MoveRightHand {
 
   constructor() {
-    this.timeline = new TimelineMax()
+    this.timeline = new TimelineMax({
+      repeat: 1,
+      yoyo: true,
+    })
     this.timeline.add('action-move-right-hand')
   }
 
