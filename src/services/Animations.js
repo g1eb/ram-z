@@ -3,6 +3,8 @@ import MoveRight from '../animations/MoveRight'
 import MoveUp from '../animations/MoveUp'
 import MoveDown from '../animations/MoveDown'
 
+import Wave from '../animations/Wave'
+
 class Animations {
 
   play(action) {
@@ -21,8 +23,11 @@ class Animations {
     if ( action.indexOf('move') >= 0 && action.indexOf('down') >= 0 ) {
       new MoveDown().play()
     }
-  }
 
+    if ( action.indexOf('wave') >= 0 ) {
+      new Wave().play()
+    }
+  }
 }
 
 export default Animations
