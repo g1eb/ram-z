@@ -16,7 +16,7 @@ class RightHand extends React.Component {
         ease: Back.easeOut,
       }, 'enter-chef+=6.25')
       .to('.chef .right-hand .arm-1 .bolt', 0.5, {
-        rotation: 180,
+        rotation: '+=180',
         transformOrigin: '50% 50%',
         ease: Back.easeOut,
       }, 'enter-chef+=6.5')
