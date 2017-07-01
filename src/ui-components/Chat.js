@@ -60,6 +60,7 @@ class Chat extends React.Component {
           fillOpacity="0.75"
           stroke="#555"
           strokeWidth="2"
+          opacity={!!this.props.text ? 1 : 0}
           d={this.getDimensions()}
         />
         {this.renderText()}
