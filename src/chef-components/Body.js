@@ -5,16 +5,31 @@ class Body extends React.Component {
 
   componentDidMount() {
     this.props.timeline
-      .from('.body', 1, {
+      .fromTo('.chef .body', 1, {
         alpha: 0,
         x: 1920,
         ease: Back.easeOut,
-      }, 'enter-chef+=0.5')
+      }, {
+        alpha: 1,
+        x: 1700,
+        ease: Back.easeOut,
+      }, 'enter-chef')
+      .to('.chef .body', 1, {
+        x: 1920,
+        ease: Back.easeOut,
+      }, 'enter-chef+=1.5')
+      .to('.chef .body', 3, {
+        x: 1232,
+        ease: Back.easeOut,
+      }, 'enter-chef+=3')
       .from('.apron', 0.5, {
         alpha: 0,
         y: -50,
         ease: Back.easeOut,
-      }, 'enter-chef+=0.75')
+      }, '-=2')
+      .from('.left-armpit, .right-armpit', 0.5, {
+        alpha: 0,
+      }, '-=0.5')
   }
 
   render() {

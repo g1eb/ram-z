@@ -5,32 +5,77 @@ class Head extends React.Component {
 
   componentDidMount() {
     this.props.timeline
-      .from('.head', 1, {
+      .fromTo('.chef .head', 1, {
         alpha: 0,
-        y: 300,
         x: 1920,
-        rotation: -15,
-        transformOrigin: '50% 50%',
-        ease: Elastic.easeOut.config(1, 1),
-      }, 'enter-chef+=0.6')
+        ease: Back.easeOut,
+      }, {
+        alpha: 1,
+        x: 1750,
+        ease: Back.easeOut,
+      }, 'enter-chef')
       .from('.head .left-eye', 0.75, {
         alpha: 0,
         scale: 0,
         transformOrigin: '50% 50%',
         ease: Back.easeOut,
-      }, 'enter-chef+=1')
-      .from('.head .right-eye', 0.5, {
+      }, 'enter-chef+=0.5')
+      .from('.head .right-eye', 0.75, {
         alpha: 0,
         scale: 0,
         transformOrigin: '50% 50%',
         ease: Back.easeOut,
-      }, 'enter-chef+=1')
+      }, 'enter-chef+=0.5')
       .from('.head .mouth', 0.5, {
         alpha: 0,
         scaleY: 0,
         transformOrigin: '50% 50%',
         ease: Elastic.easeOut.config(1.5, 0.5),
-      }, 'enter-chef+=1')
+      }, 'enter-chef+=0.5')
+      .to('.head .left-eye', 0.75, {
+        alpha: 0,
+        scale: 0,
+        transformOrigin: '50% 50%',
+        ease: Back.easeOut,
+      }, 'enter-chef+=1.5')
+      .to('.head .right-eye', 0.75, {
+        alpha: 0,
+        scale: 0,
+        transformOrigin: '50% 50%',
+        ease: Back.easeOut,
+      }, 'enter-chef+=1.5')
+      .to('.head .mouth', 0.5, {
+        alpha: 0,
+        scaleY: 0,
+        transformOrigin: '50% 50%',
+        ease: Elastic.easeOut.config(1.5, 0.5),
+      }, 'enter-chef+=1.5')
+      .to('.chef .head', 1, {
+        x: 1920,
+        ease: Back.easeOut,
+      }, 'enter-chef+=1.5')
+      .to('.chef .head', 3, {
+        x: 1282,
+        ease: Back.easeOut,
+      }, 'enter-chef+=3')
+      .to('.head .left-eye', 0.75, {
+        alpha: 1,
+        scale: 1,
+        transformOrigin: '50% 50%',
+        ease: Back.easeOut,
+      }, '-=2.75')
+      .to('.head .right-eye', 0.75, {
+        alpha: 1,
+        scale: 1,
+        transformOrigin: '50% 50%',
+        ease: Back.easeOut,
+      }, '-=2.75')
+      .to('.head .mouth', 0.5, {
+        alpha: 1,
+        scaleY: 1,
+        transformOrigin: '50% 50%',
+        ease: Elastic.easeOut.config(1.5, 0.5),
+      }, '-=2.75')
   }
 
   render() {
