@@ -5,34 +5,34 @@ class RightHand extends React.Component {
 
   componentDidMount() {
     this.props.timeline
-      .from('.right-hand', 0.5, {
+      .from('.chef .right-hand', 0.5, {
         alpha: 0,
         x: '+=250',
         ease: Back.easeOut,
       }, 'enter-chef+=5.7')
-      .to('.right-hand .arm-1', 0.5, {
+      .to('.chef .right-hand .arm-1', 0.5, {
         rotation: 35,
         transformOrigin: '0% 50%',
         ease: Back.easeOut,
       }, 'enter-chef+=6.25')
-      .to('.right-hand .arm-1 .bolt', 0.5, {
+      .to('.chef .right-hand .arm-1 .bolt', 0.5, {
         rotation: 180,
         transformOrigin: '50% 50%',
         ease: Back.easeOut,
       }, 'enter-chef+=6.5')
-      .to('.right-hand .arm-2', 0.5, {
+      .to('.chef .right-hand .arm-2', 0.5, {
         x: 80,
         y: 60,
         rotation: 115,
         transformOrigin: '0% 50%',
         ease: Back.easeOut,
       }, 'enter-chef+=6.25')
-      .to('.right-hand .arm-2 .claw', 0.5, {
+      .to('.chef .right-hand .arm-2 .claw', 0.5, {
         rotation: -30,
         transformOrigin: '50% 50%',
         ease: Back.easeOut,
       }, 'enter-chef+=6.5')
-      .staggerFromTo('.right-hand .arm-2 .claw .finger', 0.5, {
+      .staggerFromTo('.chef .right-hand .arm-2 .claw .finger', 0.5, {
         rotation: 15,
         transformOrigin: '0% 50%',
         ease: Back.easeOut,
