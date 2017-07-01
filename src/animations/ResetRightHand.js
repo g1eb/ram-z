@@ -25,11 +25,17 @@ class ResetRightHand {
         transformOrigin: '0% 50%',
         ease: Back.easeOut,
       }, 'action-reset-right-hand')
+      .to('.chef .right-hand .arm-2 .right-arm-2', 0.5, {
+        scaleX: 1,
+        transformOrigin: '100% 50%',
+        ease: Back.easeOut,
+      }, 'action-reset-right-hand')
       .to('.chef .right-hand .arm-2 .claw', 0.3, {
+        x: 79,
         rotation: -30,
         transformOrigin: '50% 50%',
         ease: Back.easeOut,
-      }, 'action-reset-right-hand+=0.25')
+      }, 'action-reset-right-hand')
       .staggerFromTo('.chef .right-hand .arm-2 .claw .finger', 0.5, {
         rotation: -15,
         transformOrigin: '0% 50%',
