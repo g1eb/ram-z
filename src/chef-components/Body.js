@@ -11,7 +11,7 @@ class Body extends React.Component {
         ease: Back.easeOut,
       }, {
         alpha: 1,
-        x: 1700,
+        x: 1800,
         ease: Back.easeOut,
       }, 'enter-chef')
       .to('.chef .body', 1, {
@@ -26,7 +26,7 @@ class Body extends React.Component {
         alpha: 0,
         y: -50,
         ease: Back.easeOut,
-      }, '-=2')
+      }, '-=5.75')
       .from('.left-armpit, .right-armpit', 0.5, {
         alpha: 0,
       }, '-=0.5')

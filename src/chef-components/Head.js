@@ -7,11 +7,15 @@ class Head extends React.Component {
     this.props.timeline
       .fromTo('.chef .head', 1, {
         alpha: 0,
+        rotation: 0,
+        transformOrigin: '50% 50%',
         x: 1920,
         ease: Back.easeOut,
       }, {
         alpha: 1,
         x: 1750,
+        rotation: -25,
+        transformOrigin: '50% 50%',
         ease: Back.easeOut,
       }, 'enter-chef')
       .from('.head .left-eye', 0.75, {
@@ -52,6 +56,8 @@ class Head extends React.Component {
       }, 'enter-chef+=1.5')
       .to('.chef .head', 1, {
         x: 1920,
+        rotation: 0,
+        transformOrigin: '50% 50%',
         ease: Back.easeOut,
       }, 'enter-chef+=1.5')
       .to('.chef .head', 3, {
