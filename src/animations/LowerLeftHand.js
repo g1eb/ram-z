@@ -14,7 +14,7 @@ class LowerLeftHand {
         ease: Back.easeOut,
       }, 'action-lower-left-hand')
       .to('.chef .left-hand .arm-1 .bolt', 0.4, {
-        rotation: -180,
+        rotation: '-=180',
         transformOrigin: '50% 50%',
         ease: Back.easeOut,
       }, 'action-lower-left-hand+=0.25')
