@@ -2,6 +2,7 @@ import React from 'react'
 import {TimelineMax} from 'gsap'
 
 import TableTop from './TableTop'
+import Grill from './Grill'
 import Placemat from './Placemat'
 import Plate from './Plate'
 import Knife from './Knife'
@@ -12,7 +13,6 @@ import CheeseWedge from './CheeseWedge'
 import Cheese from './Cheese'
 import Ham from './Ham'
 import Bread from './Bread'
-import Grill from './Grill'
 
 class Table extends React.Component {
 
@@ -27,6 +27,7 @@ class Table extends React.Component {
     return (
       <g className="table">
         <TableTop timeline={this.timeline} />
+        <Grill timeline={this.timeline} />
         <Placemat timeline={this.timeline} />
         <Plate timeline={this.timeline} />
         <Knife timeline={this.timeline} />
@@ -36,7 +37,6 @@ class Table extends React.Component {
         <Cheese timeline={this.timeline} />
         <Ham timeline={this.timeline} />
         <Platter timeline={this.timeline} />
-        <Grill timeline={this.timeline} />
         <Bread timeline={this.timeline} />
       </g>
     )
