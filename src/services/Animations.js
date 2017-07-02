@@ -33,6 +33,11 @@ import Blink from '../animations/Blink'
 import LookLeft from '../animations/LookLeft'
 import LookRight from '../animations/LookRight'
 
+// Cheese movements
+import MoveCheeseUp from '../animations/MoveCheeseUp'
+import MoveCheeseDown from '../animations/MoveCheeseDown'
+import MoveCheeseRight from '../animations/MoveCheeseRight'
+
 class Animations {
 
   play(action) {
@@ -231,9 +236,13 @@ class Animations {
     tl.add(new GrowLeftHand().timeline.play())
     tl.add(new ShakeLeftHand().timeline.play())
     tl.add(new ShrinkLeftHand().timeline.play())
+    tl.add(new MoveCheeseUp().timeline.play(), '-=0.5')
     tl.add(new ShrinkLeftHand().timeline.play())
+    tl.add(new MoveCheeseUp().timeline.play(), '-=0.5')
     tl.add(new MoveUp().timeline.play())
+    tl.add(new MoveCheeseUp(100).timeline.play(), '-=0.5')
     tl.add(new MoveRight().timeline.play())
+    tl.add(new MoveCheeseRight(100).timeline.play(), '-=0.5')
     tl.play()
   }
 
@@ -259,9 +268,24 @@ class Animations {
       paused: true,
     })
     tl.add(new MoveDown().timeline.play())
+    tl.add(new MoveCheeseDown(100).timeline.play(), '-=0.5')
     tl.add(new PullLeftHand().timeline.play())
-    tl.add(new GrowLeftHand().timeline.play(), '-=0.5')
+    tl.add(new MoveCheeseRight(120).timeline.play(), '-=1.1')
     tl.add(new GrowLeftHand().timeline.play())
+    tl.to('.slice-of-cheese', 0.5, {
+      x: '+=35',
+      y: '+=35',
+    }, '-=0.5')
+    tl.add(new GrowLeftHand().timeline.play())
+    tl.to('.slice-of-cheese', 0.5, {
+      x: '+=35',
+      y: '+=35',
+    }, '-=0.5')
+    tl.set('.slice-of-cheese', {
+      alpha: 0,
+      x: 1068.5,
+      y: 1020.3,
+    })
     tl.add(new ShakeLeftHand().timeline.play())
     tl.add(new ShrinkLeftHand().timeline.play())
     tl.add(new ShrinkLeftHand().timeline.play())
