@@ -1,4 +1,4 @@
-import {TimelineMax, Back} from 'gsap'
+import {TimelineMax} from 'gsap'
 
 class ResetCheesePosition {
 
