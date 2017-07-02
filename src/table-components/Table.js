@@ -13,6 +13,7 @@ import CheeseWedge from './CheeseWedge'
 import Cheese from './Cheese'
 import Ham from './Ham'
 import Bread from './Bread'
+import Sandwich from './Sandwich'
 
 class Table extends React.Component {
 
@@ -38,6 +39,11 @@ class Table extends React.Component {
         <Ham timeline={this.timeline} />
         <Platter timeline={this.timeline} />
         <Bread timeline={this.timeline} />
+        <Sandwich
+          timeline={this.timeline}
+          breadSlices={this.props.breadSlices}
+          cheeseSlices={this.props.cheeseSlices}
+          hamSlices={this.props.hamSlices} />
       </g>
     )
   }
