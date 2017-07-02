@@ -11,15 +11,15 @@ class MoveRight {
       .to('.chef .body', 0.5, {
         x: '+=100',
         ease: Back.easeOut,
-      }, 'action-move-right+=0.03')
+      }, 'action-move-right')
       .to('.chef .head', 0.5, {
         x: '+=100',
         ease: Back.easeOut,
-      }, 'action-move-right+=0.05')
+      }, 'action-move-right')
       .to('.chef .left-hand', 0.5, {
         x: '+=100',
         ease: Back.easeOut,
-      }, 'action-move-right+=0.07')
+      }, 'action-move-right')
       .to('.chef .right-hand', 0.5, {
         x: '+=100',
         ease: Back.easeOut,

@@ -11,7 +11,7 @@ class MoveUp {
       .to('.chef .body', 0.5, {
         y: '-=100',
         ease: Back.easeOut,
-      }, 'action-move-up+=0.03')
+      }, 'action-move-up')
       .to('.chef .head', 0.5, {
         y: '-=100',
         ease: Back.easeOut,
@@ -19,11 +19,11 @@ class MoveUp {
       .to('.chef .left-hand', 0.5, {
         y: '-=100',
         ease: Back.easeOut,
-      }, 'action-move-up+=0.05')
+      }, 'action-move-up')
       .to('.chef .right-hand', 0.5, {
         y: '-=100',
         ease: Back.easeOut,
-      }, 'action-move-up+=0.07')
+      }, 'action-move-up')
   }
 
   play() {

@@ -15,15 +15,15 @@ class MoveDown {
       .to('.chef .head', 0.5, {
         y: '+=100',
         ease: Back.easeOut,
-      }, 'action-move-down+=0.03')
+      }, 'action-move-down')
       .to('.chef .left-hand', 0.5, {
         y: '+=100',
         ease: Back.easeOut,
-      }, 'action-move-down+=0.05')
+      }, 'action-move-down')
       .to('.chef .right-hand', 0.5, {
         y: '+=100',
         ease: Back.easeOut,
-      }, 'action-move-down+=0.07')
+      }, 'action-move-down')
   }
 
   play() {
