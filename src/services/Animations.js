@@ -40,6 +40,13 @@ import MoveCheeseRight from '../animations/MoveCheeseRight'
 import MoveCheeseDiagonally from '../animations/MoveCheeseDiagonally'
 import ResetCheesePosition from '../animations/ResetCheesePosition'
 
+// Ham movements
+import MoveHamUp from '../animations/MoveHamUp'
+import MoveHamDown from '../animations/MoveHamDown'
+import MoveHamRight from '../animations/MoveHamRight'
+import MoveHamDiagonally from '../animations/MoveHamDiagonally'
+import ResetHamPosition from '../animations/ResetHamPosition'
+
 class Animations {
 
   play(action) {
@@ -156,14 +163,14 @@ class Animations {
     }
 
     // Drop stuff on the plate
-    if ( action === 'drop-bread' ) {
-      this.dropRight()
-    }
     if ( action === 'drop-cheese' ) {
-      this.dropLeft()
+      this.dropCheese()
     }
     if ( action === 'drop-ham' ) {
-      this.dropLeft()
+      this.dropHam()
+    }
+    if ( action === 'drop-bread' ) {
+      this.dropBread()
     }
   }
 
@@ -220,10 +227,15 @@ class Animations {
     tl.add(new GrowLeftHand().timeline.play())
     tl.add(new ShakeLeftHand().timeline.play())
     tl.add(new ShrinkLeftHand().timeline.play())
+    tl.add(new MoveHamUp().timeline.play(), '-=0.5')
     tl.add(new ShrinkLeftHand().timeline.play())
+    tl.add(new MoveHamUp().timeline.play(), '-=0.5')
     tl.add(new MoveUp().timeline.play())
+    tl.add(new MoveHamUp(100).timeline.play(), '-=0.5')
     tl.add(new MoveRight().timeline.play())
+    tl.add(new MoveHamRight(100).timeline.play(), '-=0.5')
     tl.add(new MoveRight().timeline.play())
+    tl.add(new MoveHamRight(100).timeline.play(), '-=0.5')
     tl.play()
   }
 
@@ -265,7 +277,7 @@ class Animations {
     tl.play()
   }
 
-  dropLeft() {
+  dropCheese() {
     let tl = new TimelineMax({
       paused: true,
     })
@@ -286,7 +298,28 @@ class Animations {
     tl.play()
   }
 
-  dropRight() {
+  dropHam() {
+    let tl = new TimelineMax({
+      paused: true,
+    })
+    tl.add(new MoveDown().timeline.play())
+    tl.add(new MoveHamDown(90).timeline.play(), '-=0.5')
+    tl.add(new PullLeftHand().timeline.play())
+    tl.add(new MoveHamRight(90).timeline.play(), '-=1')
+    tl.add(new GrowLeftHand().timeline.play())
+    tl.add(new MoveHamDiagonally(35).timeline.play(), '-=0.5')
+    tl.add(new GrowLeftHand().timeline.play())
+    tl.add(new MoveHamDiagonally(35).timeline.play(), '-=0.5')
+    tl.add(new ResetHamPosition().timeline.play())
+    tl.add(new ShakeLeftHand().timeline.play())
+    tl.add(new ShrinkLeftHand().timeline.play())
+    tl.add(new ShrinkLeftHand().timeline.play())
+    tl.add(new MoveUp().timeline.play())
+    tl.add(new RestLeftHand().timeline.play(), '-=0.5')
+    tl.play()
+  }
+
+  dropBread() {
     let tl = new TimelineMax({
       paused: true,
     })
