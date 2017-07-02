@@ -41,6 +41,11 @@ class GrabRightHand {
         transformOrigin: '0% 50%',
         ease: Back.easeOut,
       }, 'action-grab-right-hand+=1')
+      .to('.chef .right-hand .arm-2 .claw', 0.25, {
+        rotation: '-=10',
+        transformOrigin: '0% 50%',
+        ease: Back.easeOut,
+      }, 'action-grab-right-hand+=1')
       .to('.chef .right-hand .arm-1 .bolt', 0.25, {
         rotation: '-=180',
         transformOrigin: '50% 50%',
@@ -51,6 +56,11 @@ class GrabRightHand {
         transformOrigin: '0% 50%',
         ease: Back.easeOut,
       }, 'action-grab-right-hand+=1.25')
+      .to('.chef .right-hand .arm-2 .claw', 0.25, {
+        rotation: '+=20',
+        transformOrigin: '0% 50%',
+        ease: Back.easeOut,
+      }, 'action-grab-right-hand+=1.25')
       .to('.chef .right-hand .arm-1 .bolt', 0.25, {
         rotation: '+=180',
         transformOrigin: '50% 50%',
@@ -58,6 +68,11 @@ class GrabRightHand {
       }, 'action-grab-right-hand+=1.25')
       .to('.chef .right-hand .arm-2', 0.25, {
         rotation: '-=3',
+        transformOrigin: '0% 50%',
+        ease: Back.easeOut,
+      }, 'action-grab-right-hand+=1.5')
+      .to('.chef .right-hand .arm-2 .claw', 0.25, {
+        rotation: '-=10',
         transformOrigin: '0% 50%',
         ease: Back.easeOut,
       }, 'action-grab-right-hand+=1.5')
