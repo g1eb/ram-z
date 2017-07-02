@@ -1,16 +1,13 @@
 import {TimelineMax} from 'gsap'
 
+// Body movements
 import MoveUp from '../animations/MoveUp'
 import MoveDown from '../animations/MoveDown'
 import MoveLeft from '../animations/MoveLeft'
 import MoveRight from '../animations/MoveRight'
 import MoveToStart from '../animations/MoveToStart'
 
-import Talk from '../animations/Talk'
-import Blink from '../animations/Blink'
-import LookLeft from '../animations/LookLeft'
-import LookRight from '../animations/LookRight'
-
+// Left hand movements
 import RaiseLeftHand from '../animations/RaiseLeftHand'
 import StretchLeftHand from '../animations/StretchLeftHand'
 import LowerLeftHand from '../animations/LowerLeftHand'
@@ -20,6 +17,7 @@ import GrowLeftHand from '../animations/GrowLeftHand'
 import ShrinkLeftHand from '../animations/ShrinkLeftHand'
 import ShakeLeftHand from '../animations/ShakeLeftHand'
 
+// Right hand movements
 import RaiseRightHand from '../animations/RaiseRightHand'
 import StretchRightHand from '../animations/StretchRightHand'
 import LowerRightHand from '../animations/LowerRightHand'
@@ -28,6 +26,12 @@ import PullRightHand from '../animations/PullRightHand'
 import GrowRightHand from '../animations/GrowRightHand'
 import ShrinkRightHand from '../animations/ShrinkRightHand'
 import ShakeRightHand from '../animations/ShakeRightHand'
+
+// Other chef movements
+import Talk from '../animations/Talk'
+import Blink from '../animations/Blink'
+import LookLeft from '../animations/LookLeft'
+import LookRight from '../animations/LookRight'
 
 class Animations {
 
