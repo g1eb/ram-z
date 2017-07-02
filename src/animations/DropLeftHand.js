@@ -25,11 +25,11 @@ class DropLeftHand {
         transformOrigin: '100% 50%',
         ease: Back.easeOut,
       }, 'action-drop-left-hand')
-      .to('.chef .left-hand .arm-2 .claw', 0.5, {
+      .to('.chef .left-hand .arm-2 .claw', 0.25, {
         rotation: -5,
         transformOrigin: '50% 50%',
         ease: Back.easeOut,
-      }, 'action-drop-left-hand')
+      }, 'action-drop-left-hand+=0.25')
       .to('.chef .left-hand .arm-2 .left-arm-2', 0.5, {
         scaleX: 1.5,
         transformOrigin: '100% 50%',

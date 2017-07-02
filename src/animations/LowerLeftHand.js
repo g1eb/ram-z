@@ -13,19 +13,19 @@ class LowerLeftHand {
         transformOrigin: '100% 50%',
         ease: Back.easeOut,
       }, 'action-lower-left-hand')
-      .to('.chef .left-hand .arm-1 .bolt', 0.4, {
+      .to('.chef .left-hand .arm-1 .bolt', 0.5, {
         rotation: '-=180',
         transformOrigin: '50% 50%',
         ease: Back.easeOut,
-      }, 'action-lower-left-hand+=0.25')
-      .to('.chef .left-hand .arm-2', 0.35, {
+      }, 'action-lower-left-hand')
+      .to('.chef .left-hand .arm-2', 0.5, {
         x: 30,
         y: 70,
         rotation: -90,
         transformOrigin: '100% 50%',
         ease: Back.easeOut,
       }, 'action-lower-left-hand')
-      .to('.chef .left-hand .arm-2 .claw', 0.3, {
+      .to('.chef .left-hand .arm-2 .claw', 0.25, {
         rotation: -5,
         transformOrigin: '50% 50%',
         ease: Back.easeOut,
