@@ -1,6 +1,6 @@
 import {TimelineMax, Back} from 'gsap'
 
-class ResetLeftHand {
+class RestLeftHand {
 
   constructor() {
     this.timeline = new TimelineMax({
@@ -55,4 +55,4 @@ class ResetLeftHand {
   }
 }
 
-export default ResetLeftHand
+export default RestLeftHand

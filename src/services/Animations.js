@@ -30,8 +30,8 @@ class Animations {
     // Reset to initial position
     if ( action === 'reset' ) {
       new MoveToStart().play()
-      new ResetLeftHand().play()
-      new ResetRightHand().play()
+      new RestLeftHand().play()
+      new RestRightHand().play()
     }
 
     // Body movements
@@ -58,8 +58,8 @@ class Animations {
     if ( action === 'lower-left-hand' ) {
       new LowerLeftHand().play()
     }
-    if ( action === 'reset-left-hand' ) {
-      new ResetLeftHand().play()
+    if ( action === 'rest-left-hand' ) {
+      new RestLeftHand().play()
     }
     if ( action === 'grab-left-hand' ) {
       new GrabLeftHand().play()
