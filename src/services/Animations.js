@@ -15,15 +15,19 @@ import RaiseLeftHand from '../animations/RaiseLeftHand'
 import StretchLeftHand from '../animations/StretchLeftHand'
 import LowerLeftHand from '../animations/LowerLeftHand'
 import RestLeftHand from '../animations/RestLeftHand'
-import GrabLeftHand from '../animations/GrabLeftHand'
-import DropLeftHand from '../animations/DropLeftHand'
+import PullLeftHand from '../animations/PullLeftHand'
+import GrowLeftHand from '../animations/GrowLeftHand'
+import ShrinkLeftHand from '../animations/ShrinkLeftHand'
+import ShakeLeftHand from '../animations/ShakeLeftHand'
 
 import RaiseRightHand from '../animations/RaiseRightHand'
 import StretchRightHand from '../animations/StretchRightHand'
 import LowerRightHand from '../animations/LowerRightHand'
 import RestRightHand from '../animations/RestRightHand'
-import GrabRightHand from '../animations/GrabRightHand'
-import DropRightHand from '../animations/DropRightHand'
+import PullRightHand from '../animations/PullRightHand'
+import GrowRightHand from '../animations/GrowRightHand'
+import ShrinkRightHand from '../animations/ShrinkRightHand'
+import ShakeRightHand from '../animations/ShakeRightHand'
 
 class Animations {
 
@@ -63,11 +67,17 @@ class Animations {
     if ( action === 'rest-left-hand' ) {
       new RestLeftHand().play()
     }
-    if ( action === 'grab-left-hand' ) {
-      new GrabLeftHand().play()
+    if ( action === 'pull-left-hand' ) {
+      new PullLeftHand().play()
     }
-    if ( action === 'drop-left-hand' ) {
-      new DropLeftHand().play()
+    if ( action === 'grow-left-hand' ) {
+      new GrowLeftHand().play()
+    }
+    if ( action === 'shrink-left-hand' ) {
+      new ShrinkLeftHand().play()
+    }
+    if ( action === 'shake-left-hand' ) {
+      new ShakeLeftHand().play()
     }
 
     // Right hand movements
@@ -80,14 +90,20 @@ class Animations {
      if ( action === 'lower-right-hand' ) {
       new LowerRightHand().play()
     }
-   if ( action === 'rest-right-hand' ) {
+    if ( action === 'rest-right-hand' ) {
       new RestRightHand().play()
     }
-    if ( action === 'grab-right-hand' ) {
-      new GrabRightHand().play()
+    if ( action === 'pull-right-hand' ) {
+      new PullRightHand().play()
     }
-    if ( action === 'drop-right-hand' ) {
-      new DropRightHand().play()
+    if ( action === 'grow-right-hand' ) {
+      new GrowRightHand().play()
+    }
+    if ( action === 'shrink-right-hand' ) {
+      new ShrinkRightHand().play()
+    }
+    if ( action === 'shake-right-hand' ) {
+      new ShakeRightHand().play()
     }
 
     // Eye movements
@@ -189,7 +205,11 @@ class Animations {
     tl.add(new MoveLeft().timeline.play())
     tl.add(new MoveDown().timeline.play())
     tl.add(new LowerLeftHand().timeline.play())
-    tl.add(new GrabLeftHand().timeline.play())
+    tl.add(new GrowLeftHand().timeline.play(), '-=0.5')
+    tl.add(new GrowLeftHand().timeline.play())
+    tl.add(new ShakeLeftHand().timeline.play())
+    tl.add(new ShrinkLeftHand().timeline.play())
+    tl.add(new ShrinkLeftHand().timeline.play())
     tl.add(new MoveUp().timeline.play())
     tl.add(new MoveRight().timeline.play())
     tl.add(new MoveRight().timeline.play())
@@ -203,7 +223,11 @@ class Animations {
     tl.add(new MoveLeft().timeline.play())
     tl.add(new MoveDown().timeline.play())
     tl.add(new LowerLeftHand().timeline.play())
-    tl.add(new GrabLeftHand().timeline.play())
+    tl.add(new GrowLeftHand().timeline.play(), '-=0.5')
+    tl.add(new GrowLeftHand().timeline.play())
+    tl.add(new ShakeLeftHand().timeline.play())
+    tl.add(new ShrinkLeftHand().timeline.play())
+    tl.add(new ShrinkLeftHand().timeline.play())
     tl.add(new MoveUp().timeline.play())
     tl.add(new MoveRight().timeline.play())
     tl.play()
@@ -216,7 +240,11 @@ class Animations {
     tl.add(new MoveRight().timeline.play())
     tl.add(new MoveDown().timeline.play())
     tl.add(new LowerRightHand().timeline.play())
-    tl.add(new GrabRightHand().timeline.play())
+    tl.add(new GrowRightHand().timeline.play(), '-=0.5')
+    tl.add(new GrowRightHand().timeline.play())
+    tl.add(new ShakeRightHand().timeline.play())
+    tl.add(new ShrinkRightHand().timeline.play())
+    tl.add(new ShrinkRightHand().timeline.play())
     tl.add(new MoveUp().timeline.play())
     tl.add(new MoveLeft().timeline.play())
     tl.play()
@@ -227,8 +255,14 @@ class Animations {
       paused: true,
     })
     tl.add(new MoveDown().timeline.play())
-    tl.add(new DropLeftHand().timeline.play())
+    tl.add(new PullLeftHand().timeline.play())
+    tl.add(new GrowLeftHand().timeline.play(), '-=0.5')
+    tl.add(new GrowLeftHand().timeline.play())
+    tl.add(new ShakeLeftHand().timeline.play())
+    tl.add(new ShrinkLeftHand().timeline.play())
+    tl.add(new ShrinkLeftHand().timeline.play())
     tl.add(new MoveUp().timeline.play())
+    tl.add(new RestLeftHand().timeline.play(), '-=0.5')
     tl.play()
   }
 
@@ -237,8 +271,14 @@ class Animations {
       paused: true,
     })
     tl.add(new MoveDown().timeline.play())
-    tl.add(new DropRightHand().timeline.play())
+    tl.add(new PullRightHand().timeline.play())
+    tl.add(new GrowRightHand().timeline.play(), '-=0.5')
+    tl.add(new GrowRightHand().timeline.play())
+    tl.add(new ShakeRightHand().timeline.play())
+    tl.add(new ShrinkRightHand().timeline.play())
+    tl.add(new ShrinkRightHand().timeline.play())
     tl.add(new MoveUp().timeline.play())
+    tl.add(new RestRightHand().timeline.play(), '-=0.5')
     tl.play()
   }
 
