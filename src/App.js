@@ -34,24 +34,29 @@ class App extends React.Component {
   init() {
     this.setState({
       init: true,
-      message: 'hello!',
     })
 
     window.setTimeout(() => {
-      this.animations.play(['wave'])
-    }, 1000)
+      this.setState({
+        message: 'hello!',
+      })
+    }, 6000)
+
+    window.setTimeout(() => {
+      this.animations.play('wave')
+    }, 9000)
 
     window.setTimeout(() => {
       this.setState({
         message: 'what\'s your name?',
       })
-    }, 2000)
+    }, 10000)
 
     window.setTimeout(() => {
       this.setState({
         input: true,
       })
-    }, 3000)
+    }, 11500)
   }
 
   greet() {
