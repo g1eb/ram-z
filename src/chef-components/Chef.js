@@ -11,7 +11,9 @@ class Chef extends React.Component {
   constructor(props) {
     super(props)
 
-    this.timeline = new TimelineMax()
+    this.timeline = new TimelineMax({
+      delay: 2,
+    })
     this.timeline.add('enter-chef')
   }
 
