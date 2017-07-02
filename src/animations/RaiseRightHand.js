@@ -14,7 +14,7 @@ class RaiseRightHand {
         ease: Back.easeOut,
       }, 'action-raise-right-hand')
       .to('.chef .right-hand .arm-1 .bolt', 0.5, {
-        rotation: '+=180',
+        rotation: '-=180',
         transformOrigin: '50% 50%',
         ease: Back.easeOut,
       }, 'action-raise-right-hand')
