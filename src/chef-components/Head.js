@@ -18,37 +18,37 @@ class Head extends React.Component {
         transformOrigin: '50% 50%',
         ease: Back.easeOut,
       }, 'enter-chef')
-      .from('.head .left-eye', 0.75, {
+      .from('.chef .head .left-eye', 0.75, {
         alpha: 0,
         scale: 0,
         transformOrigin: '50% 50%',
         ease: Back.easeOut,
       }, 'enter-chef+=0.5')
-      .from('.head .right-eye', 0.75, {
+      .from('.chef .head .right-eye', 0.75, {
         alpha: 0,
         scale: 0,
         transformOrigin: '50% 50%',
         ease: Back.easeOut,
       }, 'enter-chef+=0.5')
-      .from('.head .mouth', 0.5, {
+      .from('.chef .head .mouth', 0.5, {
         alpha: 0,
         scaleY: 0,
         transformOrigin: '50% 50%',
         ease: Elastic.easeOut.config(1.5, 0.5),
       }, 'enter-chef+=0.5')
-      .to('.head .left-eye', 0.75, {
+      .to('.chef .head .left-eye', 0.75, {
         alpha: 0,
         scale: 0,
         transformOrigin: '50% 50%',
         ease: Back.easeOut,
       }, 'enter-chef+=1.5')
-      .to('.head .right-eye', 0.75, {
+      .to('.chef .head .right-eye', 0.75, {
         alpha: 0,
         scale: 0,
         transformOrigin: '50% 50%',
         ease: Back.easeOut,
       }, 'enter-chef+=1.5')
-      .to('.head .mouth', 0.5, {
+      .to('.chef .head .mouth', 0.5, {
         alpha: 0,
         scaleY: 0,
         transformOrigin: '50% 50%',
@@ -64,19 +64,19 @@ class Head extends React.Component {
         x: 1282,
         ease: Back.easeOut,
       }, 'enter-chef+=3')
-      .to('.head .left-eye', 0.75, {
+      .to('.chef .head .left-eye', 0.75, {
         alpha: 1,
         scale: 1,
         transformOrigin: '50% 50%',
         ease: Back.easeOut,
       }, '-=2.75')
-      .to('.head .right-eye', 0.75, {
+      .to('.chef .head .right-eye', 0.75, {
         alpha: 1,
         scale: 1,
         transformOrigin: '50% 50%',
         ease: Back.easeOut,
       }, '-=2.75')
-      .to('.head .mouth', 0.5, {
+      .to('.chef .head .mouth', 0.5, {
         alpha: 1,
         scaleY: 1,
         transformOrigin: '50% 50%',

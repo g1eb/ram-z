@@ -22,12 +22,12 @@ class Body extends React.Component {
         x: 1232,
         ease: Back.easeOut,
       }, 'enter-chef+=3')
-      .from('.apron', 0.5, {
+      .from('.chef .body .apron', 0.5, {
         alpha: 0,
         y: -50,
         ease: Back.easeOut,
       }, '-=5.75')
-      .from('.left-armpit, .right-armpit', 0.5, {
+      .from('.chef .body .left-armpit, .chef .body .right-armpit', 0.5, {
         alpha: 0,
       }, '-=0.5')
   }
