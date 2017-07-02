@@ -1,14 +1,21 @@
 import React from 'react'
-import {TweenMax, Back, SteppedEase} from 'gsap'
+import {TimelineMax, TweenMax, Back, SteppedEase} from 'gsap'
 
 class Chat extends React.Component {
 
+  constructor(props) {
+    super(props)
+    this.timeline = new TimelineMax()
+    this.timeline.add('enter-chat')
+  }
+
   componentDidMount() {
-    TweenMax.from('.chat', 0.5, {
-      alpha: 0,
-      x: -500,
-      ease: Back.easeOut,
-    }, '+=0.25')
+    this.timeline
+      .from('.chat', 0.5, {
+        alpha: 0,
+        x: -500,
+        ease: Back.easeOut,
+      }, 'enter-chat+=5')
 
     this.animate()
   }
