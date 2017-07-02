@@ -66,76 +66,76 @@ class Animations {
     }
 
     // Body movements
-    if ( action === 'move-up' ) {
+    if ( action === 'move up' ) {
       new MoveUp().play()
     }
-    if ( action === 'move-down' ) {
+    if ( action === 'move down' ) {
       new MoveDown().play()
     }
-    if ( action === 'move-left' ) {
+    if ( action === 'move left' ) {
       new MoveLeft().play()
     }
-    if ( action === 'move-right' ) {
+    if ( action === 'move right' ) {
       new MoveRight().play()
     }
 
     // Left hand movements
-    if ( action === 'raise-left-hand' ) {
+    if ( action === 'raise left hand' ) {
       new RaiseLeftHand().play()
     }
-    if ( action === 'stretch-left-hand' ) {
+    if ( action === 'stretch left hand' ) {
       new StretchLeftHand().play()
     }
-    if ( action === 'lower-left-hand' ) {
+    if ( action === 'lower left hand' ) {
       new LowerLeftHand().play()
     }
-    if ( action === 'rest-left-hand' ) {
+    if ( action === 'rest left hand' ) {
       new RestLeftHand().play()
     }
-    if ( action === 'pull-left-hand' ) {
+    if ( action === 'pull left hand' ) {
       new PullLeftHand().play()
     }
-    if ( action === 'grow-left-hand' ) {
+    if ( action === 'grow left hand' ) {
       new GrowLeftHand().play()
     }
-    if ( action === 'shrink-left-hand' ) {
+    if ( action === 'shrink left hand' ) {
       new ShrinkLeftHand().play()
     }
-    if ( action === 'shake-left-hand' ) {
+    if ( action === 'shake left hand' ) {
       new ShakeLeftHand().play()
     }
 
     // Right hand movements
-    if ( action === 'raise-right-hand' ) {
+    if ( action === 'raise right hand' ) {
       new RaiseRightHand().play()
     }
-    if ( action === 'stretch-right-hand' ) {
+    if ( action === 'stretch right hand' ) {
       new StretchRightHand().play()
     }
-     if ( action === 'lower-right-hand' ) {
+     if ( action === 'lower right hand' ) {
       new LowerRightHand().play()
     }
-    if ( action === 'rest-right-hand' ) {
+    if ( action === 'rest right hand' ) {
       new RestRightHand().play()
     }
-    if ( action === 'pull-right-hand' ) {
+    if ( action === 'pull right hand' ) {
       new PullRightHand().play()
     }
-    if ( action === 'grow-right-hand' ) {
+    if ( action === 'grow right hand' ) {
       new GrowRightHand().play()
     }
-    if ( action === 'shrink-right-hand' ) {
+    if ( action === 'shrink right hand' ) {
       new ShrinkRightHand().play()
     }
-    if ( action === 'shake-right-hand' ) {
+    if ( action === 'shake right hand' ) {
       new ShakeRightHand().play()
     }
 
     // Eye movements
-    if ( action === 'look-left' ) {
+    if ( action === 'look left' ) {
       new LookLeft().play()
     }
-    if ( action === 'look-right' ) {
+    if ( action === 'look right' ) {
       new LookRight().play()
     }
     if ( action === 'blink' ) {
@@ -157,26 +157,26 @@ class Animations {
 
 
     // Grab stuff from the table
-    if ( action === 'grab-bread' ) {
+    if ( action === 'grab bread' ) {
       this.grabBread()
     }
 
-    if ( action === 'grab-cheese' ) {
+    if ( action === 'grab cheese' ) {
       this.grabCheese()
     }
 
-    if ( action === 'grab-ham' ) {
+    if ( action === 'grab ham' ) {
       this.grabHam()
     }
 
     // Drop stuff on the plate
-    if ( action === 'drop-cheese' ) {
+    if ( action === 'drop cheese' ) {
       this.dropCheese()
     }
-    if ( action === 'drop-ham' ) {
+    if ( action === 'drop ham' ) {
       this.dropHam()
     }
-    if ( action === 'drop-bread' ) {
+    if ( action === 'drop bread' ) {
       this.dropBread()
     }
   }
