@@ -5,7 +5,7 @@ import MoveUp from '../animations/MoveUp'
 import MoveDown from '../animations/MoveDown'
 import MoveLeft from '../animations/MoveLeft'
 import MoveRight from '../animations/MoveRight'
-import MoveToStart from '../animations/MoveToStart'
+import ResetPosition from '../animations/ResetPosition'
 
 // Left hand movements
 import RaiseLeftHand from '../animations/RaiseLeftHand'
@@ -46,7 +46,7 @@ class Animations {
 
     // Reset to initial position
     if ( action === 'reset' ) {
-      new MoveToStart().play()
+      new ResetPosition().play()
       new RestLeftHand().play()
       new RestRightHand().play()
     }
