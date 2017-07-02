@@ -12,14 +12,14 @@ import LookLeft from '../animations/LookLeft'
 import LookRight from '../animations/LookRight'
 
 import RaiseLeftHand from '../animations/RaiseLeftHand'
-import ExtendLeftHand from '../animations/ExtendLeftHand'
+import StretchLeftHand from '../animations/StretchLeftHand'
 import LowerLeftHand from '../animations/LowerLeftHand'
 import RestLeftHand from '../animations/RestLeftHand'
 import GrabLeftHand from '../animations/GrabLeftHand'
 import DropLeftHand from '../animations/DropLeftHand'
 
 import RaiseRightHand from '../animations/RaiseRightHand'
-import ExtendRightHand from '../animations/ExtendRightHand'
+import StretchRightHand from '../animations/StretchRightHand'
 import LowerRightHand from '../animations/LowerRightHand'
 import RestRightHand from '../animations/RestRightHand'
 import GrabRightHand from '../animations/GrabRightHand'
@@ -54,8 +54,8 @@ class Animations {
     if ( action === 'raise-left-hand' ) {
       new RaiseLeftHand().play()
     }
-    if ( action === 'extend-left-hand' ) {
-      new ExtendLeftHand().play()
+    if ( action === 'stretch-left-hand' ) {
+      new StretchLeftHand().play()
     }
     if ( action === 'lower-left-hand' ) {
       new LowerLeftHand().play()
@@ -74,8 +74,8 @@ class Animations {
     if ( action === 'raise-right-hand' ) {
       new RaiseRightHand().play()
     }
-    if ( action === 'extend-right-hand' ) {
-      new ExtendRightHand().play()
+    if ( action === 'stretch-right-hand' ) {
+      new StretchRightHand().play()
     }
      if ( action === 'lower-right-hand' ) {
       new LowerRightHand().play()
@@ -146,7 +146,7 @@ class Animations {
     })
     tl.add(new MoveUp().timeline.timeScale(2).play())
     tl.add(new RaiseRightHand().timeline.timeScale(2).play(), '-=0.25')
-    tl.add(new ExtendRightHand().timeline.timeScale(2).play(), '-=0.35')
+    tl.add(new StretchRightHand().timeline.timeScale(2).play(), '-=0.35')
     tl.add(new RaiseRightHand().timeline.timeScale(2).play(), '-=0.35')
     tl.add(new LowerRightHand().timeline.timeScale(1).play(), '-=0.15')
     tl.add(new MoveDown().timeline.play(), '-=1.25')
