@@ -11,17 +11,19 @@ import Blink from '../animations/Blink'
 import LookLeft from '../animations/LookLeft'
 import LookRight from '../animations/LookRight'
 
-import GrabLeftHand from '../animations/GrabLeftHand'
-import LowerLeftHand from '../animations/LowerLeftHand'
-import ExtendLeftHand from '../animations/ExtendLeftHand'
 import RaiseLeftHand from '../animations/RaiseLeftHand'
-import ResetLeftHand from '../animations/ResetLeftHand'
+import ExtendLeftHand from '../animations/ExtendLeftHand'
+import LowerLeftHand from '../animations/LowerLeftHand'
+import RestLeftHand from '../animations/RestLeftHand'
+import GrabLeftHand from '../animations/GrabLeftHand'
+import DropLeftHand from '../animations/DropLeftHand'
 
-import GrabRightHand from '../animations/GrabRightHand'
-import LowerRightHand from '../animations/LowerRightHand'
-import ExtendRightHand from '../animations/ExtendRightHand'
 import RaiseRightHand from '../animations/RaiseRightHand'
-import ResetRightHand from '../animations/ResetRightHand'
+import ExtendRightHand from '../animations/ExtendRightHand'
+import LowerRightHand from '../animations/LowerRightHand'
+import RestRightHand from '../animations/RestRightHand'
+import GrabRightHand from '../animations/GrabRightHand'
+import DropRightHand from '../animations/DropRightHand'
 
 class Animations {
 
@@ -64,22 +66,28 @@ class Animations {
     if ( action === 'grab-left-hand' ) {
       new GrabLeftHand().play()
     }
+    if ( action === 'drop-left-hand' ) {
+      new DropLeftHand().play()
+    }
 
     // Right hand movements
-    if ( action === 'grab-right-hand' ) {
-      new GrabRightHand().play()
-    }
-    if ( action === 'reset-right-hand' ) {
-      new ResetRightHand().play()
-    }
-    if ( action === 'lower-right-hand' ) {
-      new LowerRightHand().play()
+    if ( action === 'raise-right-hand' ) {
+      new RaiseRightHand().play()
     }
     if ( action === 'extend-right-hand' ) {
       new ExtendRightHand().play()
     }
-    if ( action === 'raise-right-hand' ) {
-      new RaiseRightHand().play()
+     if ( action === 'lower-right-hand' ) {
+      new LowerRightHand().play()
+    }
+   if ( action === 'rest-right-hand' ) {
+      new RestRightHand().play()
+    }
+    if ( action === 'grab-right-hand' ) {
+      new GrabRightHand().play()
+    }
+    if ( action === 'drop-right-hand' ) {
+      new DropRightHand().play()
     }
 
     // Eye movements
@@ -118,6 +126,17 @@ class Animations {
 
     if ( action === 'grab-ham' ) {
       this.grabHam()
+    }
+
+    // Drop stuff on the plate
+    if ( action === 'drop-bread' ) {
+      this.dropRight()
+    }
+    if ( action === 'drop-cheese' ) {
+      this.dropLeft()
+    }
+    if ( action === 'drop-ham' ) {
+      this.dropLeft()
     }
   }
 
@@ -202,6 +221,27 @@ class Animations {
     tl.add(new MoveLeft().timeline.play())
     tl.play()
   }
+
+  dropLeft() {
+    let tl = new TimelineMax({
+      paused: true,
+    })
+    tl.add(new MoveDown().timeline.play())
+    tl.add(new DropLeftHand().timeline.play())
+    tl.add(new MoveUp().timeline.play())
+    tl.play()
+  }
+
+  dropRight() {
+    let tl = new TimelineMax({
+      paused: true,
+    })
+    tl.add(new MoveDown().timeline.play())
+    tl.add(new DropRightHand().timeline.play())
+    tl.add(new MoveUp().timeline.play())
+    tl.play()
+  }
+
 }
 
 export default Animations
