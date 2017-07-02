@@ -215,6 +215,27 @@ class Animations {
     tl.play()
   }
 
+  grabCheese() {
+    let tl = new TimelineMax({
+      paused: true,
+    })
+    tl.add(new MoveLeft().timeline.play())
+    tl.add(new MoveDown().timeline.play())
+    tl.add(new LowerLeftHand().timeline.play())
+    tl.add(new GrowLeftHand().timeline.play(), '-=0.5')
+    tl.add(new GrowLeftHand().timeline.play())
+    tl.add(new ShakeLeftHand().timeline.play())
+    tl.add(new ShrinkLeftHand().timeline.play())
+    tl.add(new MoveCheeseUp().timeline.play(), '-=0.5')
+    tl.add(new ShrinkLeftHand().timeline.play())
+    tl.add(new MoveCheeseUp().timeline.play(), '-=0.5')
+    tl.add(new MoveUp().timeline.play())
+    tl.add(new MoveCheeseUp(100).timeline.play(), '-=0.5')
+    tl.add(new MoveRight().timeline.play())
+    tl.add(new MoveCheeseRight(100).timeline.play(), '-=0.5')
+    tl.play()
+  }
+
   grabHam() {
     let tl = new TimelineMax({
       paused: true,
@@ -236,27 +257,6 @@ class Animations {
     tl.add(new MoveHamRight(100).timeline.play(), '-=0.5')
     tl.add(new MoveRight().timeline.play())
     tl.add(new MoveHamRight(100).timeline.play(), '-=0.5')
-    tl.play()
-  }
-
-  grabCheese() {
-    let tl = new TimelineMax({
-      paused: true,
-    })
-    tl.add(new MoveLeft().timeline.play())
-    tl.add(new MoveDown().timeline.play())
-    tl.add(new LowerLeftHand().timeline.play())
-    tl.add(new GrowLeftHand().timeline.play(), '-=0.5')
-    tl.add(new GrowLeftHand().timeline.play())
-    tl.add(new ShakeLeftHand().timeline.play())
-    tl.add(new ShrinkLeftHand().timeline.play())
-    tl.add(new MoveCheeseUp().timeline.play(), '-=0.5')
-    tl.add(new ShrinkLeftHand().timeline.play())
-    tl.add(new MoveCheeseUp().timeline.play(), '-=0.5')
-    tl.add(new MoveUp().timeline.play())
-    tl.add(new MoveCheeseUp(100).timeline.play(), '-=0.5')
-    tl.add(new MoveRight().timeline.play())
-    tl.add(new MoveCheeseRight(100).timeline.play(), '-=0.5')
     tl.play()
   }
 
