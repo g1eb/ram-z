@@ -37,6 +37,7 @@ import LookRight from '../animations/LookRight'
 import MoveCheeseUp from '../animations/MoveCheeseUp'
 import MoveCheeseDown from '../animations/MoveCheeseDown'
 import MoveCheeseRight from '../animations/MoveCheeseRight'
+import MoveCheeseDiagonally from '../animations/MoveCheeseDiagonally'
 
 class Animations {
 
@@ -272,15 +273,9 @@ class Animations {
     tl.add(new PullLeftHand().timeline.play())
     tl.add(new MoveCheeseRight(120).timeline.play(), '-=1.1')
     tl.add(new GrowLeftHand().timeline.play())
-    tl.to('.slice-of-cheese', 0.5, {
-      x: '+=35',
-      y: '+=35',
-    }, '-=0.5')
+    tl.add(new MoveCheeseDiagonally(35).timeline.play(), '-=0.5')
     tl.add(new GrowLeftHand().timeline.play())
-    tl.to('.slice-of-cheese', 0.5, {
-      x: '+=35',
-      y: '+=35',
-    }, '-=0.5')
+    tl.add(new MoveCheeseDiagonally(35).timeline.play(), '-=0.5')
     tl.set('.slice-of-cheese', {
       alpha: 0,
       x: 1068.5,
