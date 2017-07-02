@@ -47,6 +47,13 @@ import MoveHamRight from '../animations/MoveHamRight'
 import MoveHamDiagonally from '../animations/MoveHamDiagonally'
 import ResetHamPosition from '../animations/ResetHamPosition'
 
+// Bread movements
+import MoveBreadUp from '../animations/MoveBreadUp'
+import MoveBreadDown from '../animations/MoveBreadDown'
+import MoveBreadLeft from '../animations/MoveBreadLeft'
+import MoveBreadDiagonally from '../animations/MoveBreadDiagonally'
+import ResetBreadPosition from '../animations/ResetBreadPosition'
+
 class Animations {
 
   play(action) {
@@ -271,9 +278,13 @@ class Animations {
     tl.add(new GrowRightHand().timeline.play())
     tl.add(new ShakeRightHand().timeline.play())
     tl.add(new ShrinkRightHand().timeline.play())
+    tl.add(new MoveBreadUp().timeline.play(), '-=0.5')
     tl.add(new ShrinkRightHand().timeline.play())
+    tl.add(new MoveBreadUp().timeline.play(), '-=0.5')
     tl.add(new MoveUp().timeline.play())
+    tl.add(new MoveBreadUp(100).timeline.play(), '-=0.5')
     tl.add(new MoveLeft().timeline.play())
+    tl.add(new MoveBreadLeft(100).timeline.play(), '-=0.5')
     tl.play()
   }
 
@@ -324,9 +335,14 @@ class Animations {
       paused: true,
     })
     tl.add(new MoveDown().timeline.play())
+    tl.add(new MoveBreadDown(80).timeline.play(), '-=0.5')
     tl.add(new PullRightHand().timeline.play())
+    tl.add(new MoveBreadLeft(100).timeline.play(), '-=1.55')
     tl.add(new GrowRightHand().timeline.play(), '-=0.5')
+    tl.add(new MoveBreadDiagonally(35).timeline.play(), '-=0.5')
     tl.add(new GrowRightHand().timeline.play())
+    tl.add(new MoveBreadDiagonally(35).timeline.play(), '-=0.5')
+    tl.add(new ResetBreadPosition().timeline.play())
     tl.add(new ShakeRightHand().timeline.play())
     tl.add(new ShrinkRightHand().timeline.play())
     tl.add(new ShrinkRightHand().timeline.play())
