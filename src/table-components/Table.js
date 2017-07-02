@@ -14,6 +14,9 @@ import Cheese from './Cheese'
 import Ham from './Ham'
 import Bread from './Bread'
 import Sandwich from './Sandwich'
+import BreadSlice from './BreadSlice'
+import CheeseSlice from './CheeseSlice'
+import HamSlice from './HamSlice'
 
 class Table extends React.Component {
 
@@ -44,6 +47,9 @@ class Table extends React.Component {
           breadSlices={this.props.breadSlices}
           cheeseSlices={this.props.cheeseSlices}
           hamSlices={this.props.hamSlices} />
+        <BreadSlice />
+        <CheeseSlice />
+        <HamSlice />
       </g>
     )
   }
