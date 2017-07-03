@@ -40,23 +40,24 @@ class App extends React.Component {
       this.setState({
         message: 'hello!',
       })
-    }, 6000)
+    }, 8000)
 
     window.setTimeout(() => {
       this.animations.play('wave')
-    }, 9000)
+    }, 10000)
 
     window.setTimeout(() => {
       this.setState({
         message: 'what\'s your name?',
       })
-    }, 10000)
+    }, 11000)
 
     window.setTimeout(() => {
+      this.animations.play('start ambient chef')
       this.setState({
         input: true,
       })
-    }, 11500)
+    }, 12000)
   }
 
   greet() {
