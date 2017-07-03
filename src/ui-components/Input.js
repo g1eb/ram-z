@@ -3,33 +3,10 @@ import {TweenMax, Back} from 'gsap'
 
 class Input extends React.Component {
 
-  constructor(props) {
-    super(props)
-
-    this.state = {
-      value: '',
-    }
-  }
-
   componentDidMount() {
-    TweenMax.set('.input-body', {
-      autoAlpha: 0,
-      x: -500,
-    })
-  }
-
-  componentWillReceiveProps(nextProps) {
-    if ( nextProps.active ) {
-      this.showInput()
-    } else {
-      this.hideInput()
-    }
-  }
-
-  showInput() {
-    TweenMax.to('.input-body', 0.5, {
-      autoAlpha: 1,
-      x: 0,
+    TweenMax.from('.input-body', 0.5, {
+      alpha: 0,
+      x: -400,
       ease: Back.easeOut,
       onComplete: () => {
         this.textInput.focus()
@@ -37,27 +14,9 @@ class Input extends React.Component {
     })
   }
 
-  hideInput() {
-    TweenMax.to('.input-body', 0.5, {
-      autoAlpha: 0,
-      x: -500,
-      ease: Back.easeOut,
-    })
-  }
-
   handleOnKeyUp(event) {
-    this.setState({
-      value: event.target.value,
-    })
     if ( event.keyCode === 13 ) {
-      this.props.process(this.state.value)
-      if ( !this.dirty ) {
-        this.setState({
-          value: '',
-        })
-        event.target.value = ''
-        this.dirty = true
-      }
+      this.props.process(event.target.value)
     }
   }
 
@@ -69,7 +28,7 @@ class Input extends React.Component {
             x="75"
             y="425"
             width="800"
-            height={55 + (55 * this.state.value.split(/\n/).length)}
+            height="115"
             stroke="#555"
             strokeWidth="2"
             fill="#ffffff"
@@ -77,10 +36,10 @@ class Input extends React.Component {
           />
           <foreignObject x="100" y="450" width="750" height="450">
             <div xmlns="http://www.w3.org/1999/xhtml">
-              <textarea type="text"
+              <input type="text"
                 style={{
                   'width': '750px',
-                  'height': 61 * this.state.value.split(/\n/).length + 'px',
+                  'height': '61px',
                   'color': '#555',
                   'fontSize': '50px',
                   'fontFamily': 'Ubuntu',
@@ -99,7 +58,6 @@ class Input extends React.Component {
 }
 
 Input.defaultProps = {
-  active: false,
   process: undefined,
 }
 
