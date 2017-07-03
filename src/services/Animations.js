@@ -35,6 +35,7 @@ import LookLeft from '../animations/LookLeft'
 import LookRight from '../animations/LookRight'
 
 // Cheese movements
+import HoverCheese from '../animations/HoverCheese'
 import MoveCheeseUp from '../animations/MoveCheeseUp'
 import MoveCheeseDown from '../animations/MoveCheeseDown'
 import MoveCheeseRight from '../animations/MoveCheeseRight'
@@ -42,6 +43,7 @@ import MoveCheeseDiagonally from '../animations/MoveCheeseDiagonally'
 import ResetCheesePosition from '../animations/ResetCheesePosition'
 
 // Ham movements
+import HoverHam from '../animations/HoverHam'
 import MoveHamUp from '../animations/MoveHamUp'
 import MoveHamDown from '../animations/MoveHamDown'
 import MoveHamRight from '../animations/MoveHamRight'
@@ -49,6 +51,7 @@ import MoveHamDiagonally from '../animations/MoveHamDiagonally'
 import ResetHamPosition from '../animations/ResetHamPosition'
 
 // Bread movements
+import HoverBread from '../animations/HoverBread'
 import MoveBreadUp from '../animations/MoveBreadUp'
 import MoveBreadDown from '../animations/MoveBreadDown'
 import MoveBreadLeft from '../animations/MoveBreadLeft'
@@ -232,7 +235,7 @@ class Animations {
     this.stopIdleAnimation()
     let tl = new TimelineMax({
       paused: true,
-      onComplete: () => this.startIdleAnimation(),
+      onComplete: () => this.startIdleAnimation('cheese'),
     })
     tl.add(new MoveLeft().timeline.play())
     tl.add(new MoveDown().timeline.play())
@@ -256,7 +259,7 @@ class Animations {
     this.stopIdleAnimation()
     let tl = new TimelineMax({
       paused: true,
-      onComplete: () => this.startIdleAnimation(),
+      onComplete: () => this.startIdleAnimation('ham'),
     })
     tl.add(new MoveLeft().timeline.play())
     tl.add(new MoveLeft().timeline.play())
@@ -283,7 +286,7 @@ class Animations {
     this.stopIdleAnimation()
     let tl = new TimelineMax({
       paused: true,
-      onComplete: () => this.startIdleAnimation(),
+      onComplete: () => this.startIdleAnimation('bread'),
     })
     tl.add(new MoveRight().timeline.play())
     tl.add(new Blink().timeline.play(), '-=0.25')
@@ -376,13 +379,23 @@ class Animations {
     tl.play()
   }
 
-  startIdleAnimation() {
+  startIdleAnimation(object) {
     this.idleAnimation = new TimelineMax({
       repeat: -1,
       delay: 60,
     })
+    this.idleAnimation.add('idle-animation')
     this.idleAnimation.add(new Hover().timeline.play())
     this.idleAnimation.add(new Blink().timeline.play(), '-=0.25')
+    if ( object === 'cheese' ) {
+      this.idleAnimation.add(new HoverCheese().timeline.play(), 'idle-animation')
+    }
+    if ( object === 'ham' ) {
+      this.idleAnimation.add(new HoverHam().timeline.play(), 'idle-animation')
+    }
+    if ( object === 'bread' ) {
+      this.idleAnimation.add(new HoverBread().timeline.play(), 'idle-animation')
+    }
   }
 
   stopIdleAnimation() {
