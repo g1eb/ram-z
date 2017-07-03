@@ -109,13 +109,17 @@ class App extends React.Component {
     }
   }
 
+  initChefAnimation() {
+    this.animations.initAmbientChefAnimation()
+  }
+
   render() {
     return (
       <g>
         <Kitchen />
         { !!this.state.init ? (
           <g>
-            <Chef>
+            <Chef onEnter={this.initChefAnimation.bind(this)}>
               <Table />
             </Chef>
             <Chat text={this.state.message} />

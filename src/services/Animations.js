@@ -30,6 +30,7 @@ import ShakeRightHand from '../animations/ShakeRightHand'
 // Other chef movements
 import Talk from '../animations/Talk'
 import Blink from '../animations/Blink'
+import Hover from '../animations/Hover'
 import LookLeft from '../animations/LookLeft'
 import LookRight from '../animations/LookRight'
 
@@ -57,6 +58,7 @@ import ResetBreadPosition from '../animations/ResetBreadPosition'
 class Animations {
 
   play(action) {
+    this.stopAmbientChefAnimation()
 
     // Reset to initial position
     if ( action === 'reset' ) {
@@ -154,7 +156,6 @@ class Animations {
     if ( action === 'confused' ) {
       this.confused()
     }
-
 
     // Grab stuff from the table
     if ( action === 'grab bread' ) {
@@ -356,6 +357,28 @@ class Animations {
     tl.add(new Blink().timeline.play(), '-=0.25')
     tl.add(new RestRightHand().timeline.play(), '-=0.5')
     tl.play()
+  }
+
+  initAmbientChefAnimation() {
+    this.ambientChefAnimation = new TimelineMax({
+      repeat: -1,
+    })
+    this.ambientChefAnimation.add(new Hover().timeline.play())
+    this.ambientChefAnimation.add(new Blink().timeline.play(), '-=0.25')
+  }
+
+  startAmbientChefAnimation() {
+    new ResetPosition().play()
+    new RestLeftHand().play()
+    new RestRightHand().play()
+    this.ambientChefAnimation.play()
+  }
+
+  stopAmbientChefAnimation() {
+    this.ambientChefAnimation.pause()
+    new ResetPosition().play()
+    new RestLeftHand().play()
+    new RestRightHand().play()
   }
 
 }
