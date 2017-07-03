@@ -235,7 +235,7 @@ class Animations {
     this.stopIdleAnimation()
     let tl = new TimelineMax({
       paused: true,
-      onComplete: () => this.startIdleAnimation('cheese'),
+      onComplete: () => this.startIdleAnimation({cheese: true}),
     })
     tl.add(new MoveLeft().timeline.play())
     tl.add(new MoveDown().timeline.play())
@@ -259,7 +259,7 @@ class Animations {
     this.stopIdleAnimation()
     let tl = new TimelineMax({
       paused: true,
-      onComplete: () => this.startIdleAnimation('ham'),
+      onComplete: () => this.startIdleAnimation({ham: true}),
     })
     tl.add(new MoveLeft().timeline.play())
     tl.add(new MoveLeft().timeline.play())
@@ -286,7 +286,7 @@ class Animations {
     this.stopIdleAnimation()
     let tl = new TimelineMax({
       paused: true,
-      onComplete: () => this.startIdleAnimation('bread'),
+      onComplete: () => this.startIdleAnimation({bread: true}),
     })
     tl.add(new MoveRight().timeline.play())
     tl.add(new Blink().timeline.play(), '-=0.25')
@@ -379,21 +379,23 @@ class Animations {
     tl.play()
   }
 
-  startIdleAnimation(object) {
+  startIdleAnimation({cheese = false, ham = false, bread = false}={}) {
     this.idleAnimation = new TimelineMax({
       repeat: -1,
-      delay: 60,
+      delay: 1,
     })
     this.idleAnimation.add('idle-animation')
     this.idleAnimation.add(new Hover().timeline.play())
     this.idleAnimation.add(new Blink().timeline.play(), '-=0.25')
-    if ( object === 'cheese' ) {
+
+    // Add idle animation to the objects that are held in your hand
+    if ( cheese ) {
       this.idleAnimation.add(new HoverCheese().timeline.play(), 'idle-animation')
     }
-    if ( object === 'ham' ) {
+    if ( ham ) {
       this.idleAnimation.add(new HoverHam().timeline.play(), 'idle-animation')
     }
-    if ( object === 'bread' ) {
+    if ( bread ) {
       this.idleAnimation.add(new HoverBread().timeline.play(), 'idle-animation')
     }
   }
