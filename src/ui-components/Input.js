@@ -12,7 +12,7 @@ class Input extends React.Component {
 
   render() {
     return (
-      <g className="input">
+      <g className="input" opacity={this.props.active ? 1 : 0}>
         <foreignObject x="75" y="400" width="800" height="500">
           <div xmlns="http://www.w3.org/1999/xhtml">
             {this.renderActions()}
@@ -25,6 +25,7 @@ class Input extends React.Component {
 
 Input.defaultProps = {
   process: undefined,
+  active: false,
   actions: [],
 }
 
