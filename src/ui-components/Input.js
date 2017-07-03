@@ -6,7 +6,7 @@ class Input extends React.Component {
   componentDidMount() {
     TweenMax.from('.input-body', 0.5, {
       alpha: 0,
-      x: -400,
+      x: -500,
       ease: Back.easeOut,
       onComplete: () => {
         this.textInput.focus()
@@ -16,7 +16,7 @@ class Input extends React.Component {
 
   handleOnKeyUp(event) {
     if ( event.keyCode === 13 ) {
-      this.props.process(event.target.value)
+      this.props.onSubmit(event.target.value)
     }
   }
 
@@ -58,7 +58,7 @@ class Input extends React.Component {
 }
 
 Input.defaultProps = {
-  process: undefined,
+  onSubmit: undefined,
 }
 
 export default Input
