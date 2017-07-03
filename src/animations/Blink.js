@@ -12,12 +12,12 @@ class Blink {
         scaleY: 0,
         transformOrigin: '0% 50%',
         ease: Power2.easeOut,
-      }, 'action-talk')
+      }, 'action-blink')
       .to('.chef .head .left-eye, .chef .head .right-eye', 0.1, {
         scaleY: 1,
         transformOrigin: '0% 50%',
         ease: Power2.easeOut,
-      }, 'action-talk+=0.15')
+      }, 'action-blink+=0.15')
   }
 
   play() {
