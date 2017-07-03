@@ -15,7 +15,7 @@ class Hover {
       .to('.chef .body, .chef .head, .chef .left-hand, .chef .right-hand', 5, {
         y: '+=10',
         ease: Power1.easeOut,
-      }, 'action-hover+=5')
+      }, 'action-hover+=10')
   }
 
   play() {
