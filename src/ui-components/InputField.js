@@ -13,9 +13,8 @@ class InputField extends React.Component {
 
   componentDidMount() {
     if ( !this.props.action ) {
-      TweenMax.from('.input-body', 0.5, {
+      TweenMax.from(this.textInput, 0.5, {
         alpha: 0,
-        x: -500,
         ease: Back.easeOut,
         onComplete: () => {
           this.textInput.focus()
@@ -46,14 +45,8 @@ class InputField extends React.Component {
     return (
       <input type="text"
         style={{
-          'width': '750px',
           'height': `${this.state.active ? 100 : 50}px`,
-          'color': '#555',
           'fontSize': `${this.state.active ? 50 : 30}px`,
-          'fontFamily': 'Ubuntu',
-          'background': 'transparent',
-          'outline': 'none',
-          'border': 'none',
         }}
         ref={(input) => { this.textInput = input }}
         onKeyUp={this.handleOnKeyUp.bind(this)}
