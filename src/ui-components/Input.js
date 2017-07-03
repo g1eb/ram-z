@@ -1,5 +1,5 @@
 import React from 'react'
-import {TweenMax, Back, Power2} from 'gsap'
+import {TweenMax, Back} from 'gsap'
 
 class Input extends React.Component {
 
@@ -16,28 +16,13 @@ class Input extends React.Component {
       autoAlpha: 0,
       x: -500,
     })
-    TweenMax.set('.input-btn', {
-      autoAlpha: 0,
-      x: -250,
-    })
   }
 
   componentWillReceiveProps(nextProps) {
     if ( nextProps.active ) {
       this.showInput()
-      this.showInputBtn()
     } else {
       this.hideInput()
-      this.hideInputBtn()
-    }
-  }
-
-  componentDidUpdate() {
-    let inputLength = this.state.value.split(/\n/).length
-    if ( inputLength === 1 ) {
-      this.hideInputBtn()
-    } else if ( this.dirty && this.props.active && inputLength === 2 ) {
-      this.showInputBtn()
     }
   }
 
@@ -60,22 +45,6 @@ class Input extends React.Component {
     })
   }
 
-  showInputBtn() {
-    TweenMax.to('.input-btn', 0.5, {
-      autoAlpha: 1,
-      x: 0,
-      ease: Back.easeOut,
-    })
-  }
-
-  hideInputBtn() {
-    TweenMax.to('.input-btn', 0.5, {
-      autoAlpha: 0,
-      x: -250,
-      ease: Back.easeOut,
-    })
-  }
-
   handleOnKeyUp(event) {
     this.setState({
       value: event.target.value,
@@ -90,29 +59,6 @@ class Input extends React.Component {
         this.dirty = true
       }
     }
-  }
-
-  handleOnClick() {
-    this.props.process(this.state.value)
-    this.props.play()
-  }
-
-  handleOnMouseEnter(event) {
-    TweenMax.to(event.target, 0.5, {
-      attr: {
-        fill: '#90ee90',
-      },
-      ease: Power2.easeOut,
-    })
-  }
-
-  handleOnMouseLeave(event) {
-    TweenMax.to(event.target, 0.5, {
-      attr: {
-        fill: '#ffffff',
-      },
-      ease: Power2.easeOut,
-    })
   }
 
   render() {
@@ -147,31 +93,6 @@ class Input extends React.Component {
             </div>
           </foreignObject>
         </g>
-        <g className="input-btn">
-          <rect
-            id="input-btn"
-            style={{'cursor': 'pointer'}}
-            x="525"
-            y={525 + (55 * this.state.value.split(/\n/).length)}
-            width="350"
-            height="100"
-            stroke="#555"
-            strokeWidth="2"
-            fill="#ffffff"
-            fillOpacity="0.75"
-            onClick={this.handleOnClick.bind(this)}
-            onMouseEnter={this.handleOnMouseEnter}
-            onMouseLeave={this.handleOnMouseLeave}
-          />
-          <text
-            style={{'pointerEvents': 'none'}}
-            x="625"
-            y={600 + (55 * this.state.value.split(/\n/).length)}
-            fill="#555"
-            fontSize="75">
-            Play
-          </text>
-        </g>
       </g>
     )
   }
@@ -180,7 +101,6 @@ class Input extends React.Component {
 Input.defaultProps = {
   active: false,
   process: undefined,
-  play: undefined,
 }
 
 export default Input
