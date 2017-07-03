@@ -58,7 +58,6 @@ import ResetBreadPosition from '../animations/ResetBreadPosition'
 class Animations {
 
   play(action) {
-    this.stopAmbientChefAnimation()
 
     // Reset to initial position
     if ( action === 'reset' ) {
@@ -358,29 +357,6 @@ class Animations {
     tl.add(new RestRightHand().timeline.play(), '-=0.5')
     tl.play()
   }
-
-  initAmbientChefAnimation() {
-    this.ambientChefAnimation = new TimelineMax({
-      repeat: -1,
-    })
-    this.ambientChefAnimation.add(new Hover().timeline.play())
-    this.ambientChefAnimation.add(new Blink().timeline.play(), '-=0.25')
-  }
-
-  startAmbientChefAnimation() {
-    new ResetPosition().play()
-    new RestLeftHand().play()
-    new RestRightHand().play()
-    this.ambientChefAnimation.play()
-  }
-
-  stopAmbientChefAnimation() {
-    this.ambientChefAnimation.pause()
-    new ResetPosition().play()
-    new RestLeftHand().play()
-    new RestRightHand().play()
-  }
-
 }
 
 export default Animations
