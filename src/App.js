@@ -53,7 +53,6 @@ class App extends React.Component {
     }, 11000)
 
     window.setTimeout(() => {
-      this.animations.play('start ambient chef')
       this.setState({
         input: true,
       })
@@ -67,7 +66,7 @@ class App extends React.Component {
     })
 
     window.setTimeout(() => {
-      this.animations.play(['wave'])
+      this.animations.play('wave')
     }, 1000)
 
     window.setTimeout(() => {
@@ -80,14 +79,14 @@ class App extends React.Component {
       this.setState({
         message: 'i want to make a grilled   cheese sandwich..',
       })
-    }, 4000)
+    }, 5000)
 
     window.setTimeout(() => {
       this.setState({
         message: 'where do i start?',
         input: true,
       })
-    }, 7000)
+    }, 8000)
   }
 
   play() {
