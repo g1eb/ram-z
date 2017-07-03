@@ -182,8 +182,10 @@ class Animations {
   }
 
   wave() {
+    this.stopIdleAnimation()
     let tl = new TimelineMax({
       paused: true,
+      onComplete: () => this.startIdleAnimation(),
     })
     tl.add(new MoveUp().timeline.timeScale(2).play())
     tl.add(new RaiseRightHand().timeline.timeScale(2).play(), '-=0.25')
@@ -195,8 +197,10 @@ class Animations {
   }
 
   talk() {
+    this.stopIdleAnimation()
     let tl = new TimelineMax({
       paused: true,
+      onComplete: () => this.startIdleAnimation(),
     })
     tl.add(new Talk().timeline.timeScale(1.25).play())
     tl.add(new Talk().timeline.timeScale(1.25).play())
@@ -207,8 +211,10 @@ class Animations {
   }
 
   confused() {
+    this.stopIdleAnimation()
     let tl = new TimelineMax({
       paused: true,
+      onComplete: () => this.startIdleAnimation(),
     })
     tl.add(new RaiseLeftHand().timeline.timeScale(2).play())
     tl.add(new RaiseRightHand().timeline.timeScale(2).play(), '-=0.25')
@@ -223,8 +229,10 @@ class Animations {
   }
 
   grabCheese() {
+    this.stopIdleAnimation()
     let tl = new TimelineMax({
       paused: true,
+      onComplete: () => this.startIdleAnimation(),
     })
     tl.add(new MoveLeft().timeline.play())
     tl.add(new MoveDown().timeline.play())
@@ -245,8 +253,10 @@ class Animations {
   }
 
   grabHam() {
+    this.stopIdleAnimation()
     let tl = new TimelineMax({
       paused: true,
+      onComplete: () => this.startIdleAnimation(),
     })
     tl.add(new MoveLeft().timeline.play())
     tl.add(new MoveLeft().timeline.play())
@@ -270,8 +280,10 @@ class Animations {
   }
 
   grabBread() {
+    this.stopIdleAnimation()
     let tl = new TimelineMax({
       paused: true,
+      onComplete: () => this.startIdleAnimation(),
     })
     tl.add(new MoveRight().timeline.play())
     tl.add(new Blink().timeline.play(), '-=0.25')
@@ -292,8 +304,10 @@ class Animations {
   }
 
   dropCheese() {
+    this.stopIdleAnimation()
     let tl = new TimelineMax({
       paused: true,
+      onComplete: () => this.startIdleAnimation(),
     })
     tl.add(new MoveDown().timeline.play())
     tl.add(new MoveCheeseDown(100).timeline.play(), '-=0.5')
@@ -314,8 +328,10 @@ class Animations {
   }
 
   dropHam() {
+    this.stopIdleAnimation()
     let tl = new TimelineMax({
       paused: true,
+      onComplete: () => this.startIdleAnimation(),
     })
     tl.add(new MoveDown().timeline.play())
     tl.add(new MoveHamDown(90).timeline.play(), '-=0.5')
@@ -336,8 +352,10 @@ class Animations {
   }
 
   dropBread() {
+    this.stopIdleAnimation()
     let tl = new TimelineMax({
       paused: true,
+      onComplete: () => this.startIdleAnimation(),
     })
     tl.add(new MoveDown().timeline.play())
     tl.add(new MoveBreadDown(80).timeline.play(), '-=0.5')
@@ -357,6 +375,22 @@ class Animations {
     tl.add(new RestRightHand().timeline.play(), '-=0.5')
     tl.play()
   }
+
+  startIdleAnimation() {
+    this.idleAnimation = new TimelineMax({
+      repeat: -1,
+      delay: 60,
+    })
+    this.idleAnimation.add(new Hover().timeline.play())
+    this.idleAnimation.add(new Blink().timeline.play(), '-=0.25')
+  }
+
+  stopIdleAnimation() {
+    if ( !!this.idleAnimation ) {
+      this.idleAnimation.kill()
+    }
+  }
+
 }
 
 export default Animations
