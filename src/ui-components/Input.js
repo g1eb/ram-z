@@ -3,6 +3,14 @@ import {TweenMax, Back} from 'gsap'
 
 class Input extends React.Component {
 
+  constructor(props) {
+    super(props)
+
+    this.state = {
+      active: true,
+    }
+  }
+
   componentDidMount() {
     TweenMax.from('.input-body', 0.5, {
       alpha: 0,
@@ -18,6 +26,18 @@ class Input extends React.Component {
     if ( event.keyCode === 13 ) {
       this.props.onSubmit(event.target.value)
     }
+  }
+
+  handleOnFocus(event) {
+    this.setState({
+      active: true,
+    })
+  }
+
+  handleOnBlur(event) {
+    this.setState({
+      active: false,
+    })
   }
 
   render() {
@@ -48,7 +68,9 @@ class Input extends React.Component {
                   'border': 'none',
                 }}
                 ref={(input) => { this.textInput = input }}
-                onKeyUp={this.handleOnKeyUp.bind(this)} />
+                onKeyUp={this.handleOnKeyUp.bind(this)}
+                onFocus={this.handleOnFocus.bind(this)}
+                onBlur={this.handleOnBlur.bind(this)} />
             </div>
           </foreignObject>
         </g>
