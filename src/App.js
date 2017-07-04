@@ -24,6 +24,7 @@ class App extends React.Component {
       init: false,
       input: false,
       message: '',
+      actions: [{input: ''}],
     }
 
     this.player = ''
@@ -61,6 +62,7 @@ class App extends React.Component {
 
   greet() {
     this.setState({
+      actions: [],
       input: false,
       message: `hello ${this.player}!`,
     })
@@ -84,6 +86,7 @@ class App extends React.Component {
     window.setTimeout(() => {
       this.setState({
         message: 'where do i start?',
+        actions: [{input: ''}],
         input: true,
       })
     }, 8000)
@@ -100,12 +103,38 @@ class App extends React.Component {
     })
   }
 
-  process(input) {
+  process(index, input) {
     if ( !this.player ) {
       this.player = input
       this.greet()
     } else {
-      this.ts.process(input)
+      this.ts.process(input).then((res) => {
+        this.setState({
+          message: res.message,
+          input: false,
+        })
+        this.animations.play(res.action).then(() => {
+          const actions = this.state.actions.concat({
+            action: '',
+            input: '',
+          })
+          actions[index]['action'] = res.action
+          this.setState({
+            actions: actions,
+            input: true,
+          })
+        })
+      }, (err) => {
+        this.setState({
+          message: err.message,
+          input: false,
+        })
+        this.animations.play(err.action).then(() => {
+          this.setState({
+            input: true,
+          })
+        })
+      })
     }
   }
 
@@ -121,8 +150,8 @@ class App extends React.Component {
             <Chat text={this.state.message} />
             <Input
               active={this.state.input}
-              process={this.process.bind(this)}
-              play={this.play.bind(this) } />
+              actions={this.state.actions}
+              process={this.process.bind(this)} />
           </g>
         ) : <Description onSubmit={this.init.bind(this)} /> }
       </g>
