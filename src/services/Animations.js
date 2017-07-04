@@ -382,7 +382,7 @@ class Animations {
   startIdleAnimation({cheese = false, ham = false, bread = false}={}) {
     this.idleAnimation = new TimelineMax({
       repeat: -1,
-      delay: 60,
+      delay: 25,
     })
     this.idleAnimation.add('idle-animation')
     this.idleAnimation.add(new Hover().timeline.play())
