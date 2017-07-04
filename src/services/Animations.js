@@ -101,11 +101,8 @@ class Animations {
       tl.add(new RaiseRightHand().timeline.timeScale(2).play(), '-=0.25')
       tl.add(new LookLeft().timeline.play(), '-=0.5')
       tl.add(new LookRight().timeline.play(), '-=0.1')
-      tl.add(new Talk().timeline.timeScale(1.25).play())
-      tl.add(new Talk().timeline.timeScale(1.25).play())
-      tl.add(new Talk().timeline.timeScale(1.25).play())
-      tl.add(new Talk().timeline.timeScale(1.25).play())
-      tl.add(new Talk().timeline.timeScale(1.25).play())
+      tl.add(new RestLeftHand().timeline.play())
+      tl.add(new RestRightHand().timeline.play(), '-=1')
     }
 
     if ( action === 'grab cheese' ) {
