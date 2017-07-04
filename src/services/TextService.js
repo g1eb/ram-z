@@ -27,11 +27,23 @@
      return new Promise((resolve, reject) => {
        let object = this.checkObjects(input, resolve, reject)
        if ( object && new RegExp(this.getActions.join('|')).test(input) ) {
-         resolve({action: `get ${object}`, message: 'okay.. hold on'})
+         resolve({
+           action: `get ${object}`,
+           message: 'okay.. hold on',
+           question: 'What should I do next?',
+         })
        } else if ( object && new RegExp(this.putActions.join('|')).test(input) ) {
-         resolve({action: `put ${object}`, message: 'okay.. hold on'})
+         resolve({
+           action: `put ${object}`,
+           message: 'okay.. hold on',
+           question: 'What should I do next?',
+         })
        } else {
-         reject({action: 'confused', message: 'I don\'t understand that..'})
+         reject({
+           action: 'confused',
+           message: 'I don\'t understand that..',
+           question: 'What should I do next?',
+         })
        }
      })
    }
@@ -47,9 +59,17 @@
      // multiple objects match with user input
      if ( objects.length > 1 ) {
        if ( !this.holdingObject ) {
-         reject({action: 'confused', message: 'err.. i can only hold one item at the time'})
+         reject({
+           action: 'confused',
+           message: 'err.. i can only hold one  item at the time',
+           question: 'Can you please try again?!',
+         })
        } else {
-         reject({action: 'shake head', message: 'err.. i can only hold one item at the time'})
+         reject({
+           action: 'shake head',
+           message: 'err.. i can only hold one  item at the time',
+           question: 'Can you please try again?!',
+         })
        }
      }
    }

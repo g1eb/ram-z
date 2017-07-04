@@ -149,7 +149,7 @@ class App extends React.Component {
           })
           actions[index]['action'] = res.action
           this.setState({
-            message: 'What should I do next?',
+            message: res.question,
             actions: actions,
             input: true,
           })
@@ -163,6 +163,7 @@ class App extends React.Component {
         this.animations.play('talk')
         this.animations.play(err.action).then(() => {
           this.setState({
+            message: err.question,
             input: true,
           })
         })
