@@ -41,6 +41,7 @@ class App extends React.Component {
       this.setState({
         message: 'hello!',
       })
+      this.animations.play('talk')
     }, 8000)
 
     window.setTimeout(() => {
@@ -51,6 +52,7 @@ class App extends React.Component {
       this.setState({
         message: 'what\'s your name?',
       })
+      this.animations.play('talk')
     }, 11000)
 
     window.setTimeout(() => {
@@ -66,6 +68,7 @@ class App extends React.Component {
       input: false,
       message: `hello ${this.player}!`,
     })
+    this.animations.play('talk')
 
     window.setTimeout(() => {
       this.animations.play('wave')
@@ -75,12 +78,14 @@ class App extends React.Component {
       this.setState({
         message: 'can you help me out?',
       })
+      this.animations.play('talk')
     }, 2000)
 
     window.setTimeout(() => {
       this.setState({
         message: 'i want to make a grilled   cheese sandwich..',
       })
+      this.animations.play('talk')
     }, 5000)
 
     window.setTimeout(() => {
@@ -89,6 +94,7 @@ class App extends React.Component {
         actions: [{input: ''}],
         input: true,
       })
+      this.animations.play('talk')
     }, 8000)
   }
 
@@ -113,6 +119,7 @@ class App extends React.Component {
           message: res.message,
           input: false,
         })
+        this.animations.play('talk')
         this.animations.play(res.action).then(() => {
           const actions = this.state.actions.concat({
             action: '',
@@ -120,15 +127,18 @@ class App extends React.Component {
           })
           actions[index]['action'] = res.action
           this.setState({
+            message: 'What should I do next?',
             actions: actions,
             input: true,
           })
+          this.animations.play('talk')
         })
       }, (err) => {
         this.setState({
           message: err.message,
           input: false,
         })
+        this.animations.play('talk')
         this.animations.play(err.action).then(() => {
           this.setState({
             input: true,
