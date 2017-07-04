@@ -67,6 +67,9 @@ class Animations {
       new ResetPosition().play()
       new RestLeftHand().play()
       new RestRightHand().play()
+      new ResetCheesePosition.play()
+      new ResetHamPosition.play()
+      new ResetBreadPosition.play()
     }
 
     // Body movements
