@@ -55,4 +55,10 @@ class Table extends React.Component {
   }
 }
 
+Table.defaultProps = {
+  cheeseSlices: 0,
+  hamSlices: 0,
+  breadSlices: 0,
+}
+
 export default Table
