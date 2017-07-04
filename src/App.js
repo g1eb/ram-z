@@ -169,6 +169,7 @@ class App extends React.Component {
             message: err.question,
             input: true,
           })
+          this.animations.play('talk')
         })
       })
     }
