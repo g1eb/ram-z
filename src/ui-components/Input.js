@@ -4,9 +4,15 @@ import InputField from './InputField'
 
 class Input extends React.Component {
 
+  submit(i) {
+    return (input) => {
+      return this.props.process(i, input)
+    }
+  }
+
   renderActions() {
     return this.props.actions.map((action, i) => {
-      return <InputField key={i} index={i} onSubmit={this.props.process} />
+      return <InputField key={i} onSubmit={this.submit(i)} />
     })
   }
 
