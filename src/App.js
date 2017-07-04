@@ -25,6 +25,9 @@ class App extends React.Component {
       input: false,
       message: '',
       actions: [{input: ''}],
+      cheeseSlices: 0,
+      hamSlices: 0,
+      breadSlices: 0,
     }
 
     this.player = ''
@@ -109,6 +112,24 @@ class App extends React.Component {
     })
   }
 
+  updateSlices(action) {
+    if ( action === 'put cheese' ) {
+      window.setTimeout(() => {
+        this.setState({cheeseSlices: ++this.state.cheeseSlices})
+      }, 2500)
+    }
+    if ( action === 'put ham' ) {
+      window.setTimeout(() => {
+        this.setState({hamSlices: ++this.state.hamSlices})
+      }, 2500)
+    }
+    if ( action === 'put bread' ) {
+      window.setTimeout(() => {
+        this.setState({breadSlices: ++this.state.breadSlices})
+      }, 2500)
+    }
+  }
+
   process(index, input) {
     if ( !this.player ) {
       this.player = input
@@ -120,6 +141,7 @@ class App extends React.Component {
           input: false,
         })
         this.animations.play('talk')
+        this.updateSlices(res.action)
         this.animations.play(res.action).then(() => {
           const actions = this.state.actions.concat({
             action: '',
@@ -155,7 +177,10 @@ class App extends React.Component {
         { !!this.state.init ? (
           <g>
             <Chef>
-              <Table />
+              <Table
+                cheeseSlices={this.state.cheeseSlices}
+                hamSlices={this.state.hamSlices}
+                breadSlices={this.state.breadSlices} />
             </Chef>
             <Chat text={this.state.message} />
             <Input
