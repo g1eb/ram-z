@@ -15,7 +15,7 @@ class HoverHam {
       .to('.slice-of-ham', 5, {
         y: '+=10',
         ease: Power1.easeOut,
-      }, 'action-hover-ham+=5')
+      }, 'action-hover-ham+=10')
   }
 
   play() {

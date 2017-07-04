@@ -15,7 +15,7 @@ class HoverCheese {
       .to('.slice-of-cheese', 5, {
         y: '+=10',
         ease: Power1.easeOut,
-      }, 'action-hover-cheese+=5')
+      }, 'action-hover-cheese+=10')
   }
 
   play() {

@@ -15,7 +15,7 @@ class HoverBread {
       .to('.slice-of-bread', 5, {
         y: '+=10',
         ease: Power1.easeOut,
-      }, 'action-hover-bread+=5')
+      }, 'action-hover-bread+=10')
   }
 
   play() {
