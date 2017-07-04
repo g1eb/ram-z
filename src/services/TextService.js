@@ -25,7 +25,7 @@
 
    process(input) {
      return new Promise((resolve, reject) => {
-       let object = this.objects.filter((o) => input.indexOf(o) >= 0)[0]
+       let object = this.checkObjects(input, resolve, reject)
        if ( object && new RegExp(this.getActions.join('|')).test(input) ) {
          resolve({action: `get ${object}`, message: 'okay.. hold on'})
        } else if ( object && new RegExp(this.putActions.join('|')).test(input) ) {
@@ -36,6 +36,23 @@
      })
    }
 
+   checkObjects(input, resolve, reject) {
+     let objects = this.objects.filter((o) => input.indexOf(o) >= 0)
+
+     // only one target object found
+     if ( objects.length === 1 ) {
+       return objects[0]
+     }
+
+     // multiple objects match with user input
+     if ( objects.length > 1 ) {
+       if ( !this.holdingObject ) {
+         reject({action: 'confused', message: 'err.. i can only hold one item at the time'})
+       } else {
+         reject({action: 'shake head', message: 'err.. i can only hold one item at the time'})
+       }
+     }
+   }
 
  }
 
