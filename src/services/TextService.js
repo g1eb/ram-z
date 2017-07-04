@@ -59,6 +59,15 @@ class TextService {
       'throw',
       'cover',
     ]
+
+    this.confirmations = [
+      'okay.. hold on',
+      'give me a second',
+      'i got ya',
+      'i got this',
+      'brrrrr brbrbr..',
+      '!@#$!@#$!@#',
+    ]
   }
 
   process(input) {
@@ -116,7 +125,7 @@ class TextService {
       this.holdingObject = object
       resolve({
         action: `get ${object}`,
-        message: 'okay.. hold on',
+        message: this.getResponse('confirmation'),
         question: 'What should i do next?',
       })
     }
@@ -128,7 +137,7 @@ class TextService {
         this.holdingObject = ''
         resolve({
           action: `put ${object}`,
-          message: 'okay.. hold on',
+          message: this.getResponse('confirmation'),
           question: 'What should i do next?',
         })
       } else {
@@ -160,6 +169,12 @@ class TextService {
         message: 'errr.. does not compute..',
         question: 'Could you try that again?',
       })
+    }
+  }
+
+  getResponse(type) {
+    if ( type === 'confirmation' ) {
+      return this.confirmations[Math.floor(Math.random() * this.confirmations.length)]
     }
   }
 }
