@@ -31,7 +31,10 @@ class App extends React.Component {
     }
 
     this.player = ''
-    this.ts = new TextService()
+
+    this.condition = Math.floor(Math.random() * 2) + 1
+    this.ts = new TextService(this.condition)
+
     this.animations = new Animations()
   }
 

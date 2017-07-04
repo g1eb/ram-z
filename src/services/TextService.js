@@ -1,6 +1,8 @@
 class TextService {
 
-  constructor() {
+  constructor(condition) {
+
+    this.condition = condition
 
     this.holdingObject = ''
 
