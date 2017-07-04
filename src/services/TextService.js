@@ -1,6 +1,9 @@
  class TextService {
 
    constructor() {
+
+     this.holdingObject = ''
+
      this.objects = [
        'cheese',
        'ham',
@@ -27,12 +30,14 @@
      return new Promise((resolve, reject) => {
        let object = this.checkObjects(input, resolve, reject)
        if ( object && new RegExp(this.getActions.join('|')).test(input) ) {
+         this.holdingObject = object
          resolve({
            action: `get ${object}`,
            message: 'okay.. hold on',
            question: 'What should I do next?',
          })
        } else if ( object && new RegExp(this.putActions.join('|')).test(input) ) {
+         this.holdingObject = ''
          resolve({
            action: `put ${object}`,
            message: 'okay.. hold on',
