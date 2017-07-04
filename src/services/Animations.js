@@ -8,6 +8,7 @@ import MoveRight from '../animations/MoveRight'
 
 // Left hand movements
 import RaiseLeftHand from '../animations/RaiseLeftHand'
+import StretchLeftHand from '../animations/StretchLeftHand'
 import LowerLeftHand from '../animations/LowerLeftHand'
 import RestLeftHand from '../animations/RestLeftHand'
 import PullLeftHand from '../animations/PullLeftHand'
@@ -77,10 +78,13 @@ class Animations {
 
     if ( action === 'wave' ) {
       tl.add(new MoveUp().timeline.timeScale(2).play())
-      tl.add(new RaiseRightHand().timeline.timeScale(2).play(), '-=0.25')
+      tl.add(new StretchLeftHand().timeline.timeScale(2).play(), '-=0.25')
+      tl.add(new RaiseRightHand().timeline.timeScale(2).play(), '-=0.5')
+      tl.add(new LowerLeftHand().timeline.timeScale(2).play(), '-=0.5')
       tl.add(new StretchRightHand().timeline.timeScale(2).play(), '-=0.35')
       tl.add(new RaiseRightHand().timeline.timeScale(2).play(), '-=0.35')
-      tl.add(new LowerRightHand().timeline.timeScale(1).play(), '-=0.15')
+      tl.add(new RestRightHand().timeline.timeScale(1).play(), '-=0.15')
+      tl.add(new RestLeftHand().timeline.timeScale(1).play(), '-=0.25')
       tl.add(new MoveDown().timeline.play(), '-=1.25')
     }
 
