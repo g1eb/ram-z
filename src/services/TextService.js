@@ -58,7 +58,15 @@
 
      // only one target object found
      if ( objects.length === 1 ) {
-       return objects[0]
+       if ( !this.holdingObject || this.holdingObject === objects[0] ) {
+         return objects[0]
+       } else {
+         reject({
+           action: 'shake head',
+           message: 'err.. i can only hold one  item at the time',
+           question: 'Can you please try again?!',
+         })
+       }
      }
 
      // multiple objects match with user input
