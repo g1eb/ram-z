@@ -5,11 +5,9 @@ import MoveUp from '../animations/MoveUp'
 import MoveDown from '../animations/MoveDown'
 import MoveLeft from '../animations/MoveLeft'
 import MoveRight from '../animations/MoveRight'
-import ResetPosition from '../animations/ResetPosition'
 
 // Left hand movements
 import RaiseLeftHand from '../animations/RaiseLeftHand'
-import StretchLeftHand from '../animations/StretchLeftHand'
 import LowerLeftHand from '../animations/LowerLeftHand'
 import RestLeftHand from '../animations/RestLeftHand'
 import PullLeftHand from '../animations/PullLeftHand'
@@ -61,325 +59,162 @@ import ResetBreadPosition from '../animations/ResetBreadPosition'
 class Animations {
 
   play(action) {
+    return new Promise((resolve, reject) => {
+      this.stopIdleAnimation()
+      let tl = new TimelineMax({
+        paused: true,
+        onComplete: () => {
+          this.startIdleAnimation()
+          resolve()
+        },
+      })
+      this.setupAnimation(tl, action)
+      tl.play()
+    })
+  }
 
-    // Reset to initial position
-    if ( action === 'reset' ) {
-      new ResetPosition().play()
-      new RestLeftHand().play()
-      new RestRightHand().play()
-      new ResetCheesePosition.play()
-      new ResetHamPosition.play()
-      new ResetBreadPosition.play()
-    }
+  setupAnimation(tl, action) {
 
-    // Body movements
-    if ( action === 'move up' ) {
-      new MoveUp().play()
-    }
-    if ( action === 'move down' ) {
-      new MoveDown().play()
-    }
-    if ( action === 'move left' ) {
-      new MoveLeft().play()
-    }
-    if ( action === 'move right' ) {
-      new MoveRight().play()
-    }
-
-    // Left hand movements
-    if ( action === 'raise left hand' ) {
-      new RaiseLeftHand().play()
-    }
-    if ( action === 'stretch left hand' ) {
-      new StretchLeftHand().play()
-    }
-    if ( action === 'lower left hand' ) {
-      new LowerLeftHand().play()
-    }
-    if ( action === 'rest left hand' ) {
-      new RestLeftHand().play()
-    }
-    if ( action === 'pull left hand' ) {
-      new PullLeftHand().play()
-    }
-    if ( action === 'grow left hand' ) {
-      new GrowLeftHand().play()
-    }
-    if ( action === 'shrink left hand' ) {
-      new ShrinkLeftHand().play()
-    }
-    if ( action === 'shake left hand' ) {
-      new ShakeLeftHand().play()
-    }
-
-    // Right hand movements
-    if ( action === 'raise right hand' ) {
-      new RaiseRightHand().play()
-    }
-    if ( action === 'stretch right hand' ) {
-      new StretchRightHand().play()
-    }
-     if ( action === 'lower right hand' ) {
-      new LowerRightHand().play()
-    }
-    if ( action === 'rest right hand' ) {
-      new RestRightHand().play()
-    }
-    if ( action === 'pull right hand' ) {
-      new PullRightHand().play()
-    }
-    if ( action === 'grow right hand' ) {
-      new GrowRightHand().play()
-    }
-    if ( action === 'shrink right hand' ) {
-      new ShrinkRightHand().play()
-    }
-    if ( action === 'shake right hand' ) {
-      new ShakeRightHand().play()
-    }
-
-    // Eye movements
-    if ( action === 'look left' ) {
-      new LookLeft().play()
-    }
-    if ( action === 'look right' ) {
-      new LookRight().play()
-    }
-    if ( action === 'blink' ) {
-      new Blink().play()
-    }
-
-    // General actions
     if ( action === 'wave' ) {
-      this.wave()
+      tl.add(new MoveUp().timeline.timeScale(2).play())
+      tl.add(new RaiseRightHand().timeline.timeScale(2).play(), '-=0.25')
+      tl.add(new StretchRightHand().timeline.timeScale(2).play(), '-=0.35')
+      tl.add(new RaiseRightHand().timeline.timeScale(2).play(), '-=0.35')
+      tl.add(new LowerRightHand().timeline.timeScale(1).play(), '-=0.15')
+      tl.add(new MoveDown().timeline.play(), '-=1.25')
     }
+
     if ( action === 'talk' ) {
-      this.talk()
+      tl.add(new Talk().timeline.timeScale(1.25).play())
+      tl.add(new Talk().timeline.timeScale(1.25).play())
+      tl.add(new Talk().timeline.timeScale(1.25).play())
+      tl.add(new Talk().timeline.timeScale(1.25).play())
+      tl.add(new Talk().timeline.timeScale(1.25).play())
     }
 
-    // Response movements
     if ( action === 'confused' ) {
-      this.confused()
-    }
-
-    // Grab stuff from the table
-    if ( action === 'grab bread' ) {
-      this.grabBread()
+      tl.add(new RaiseLeftHand().timeline.timeScale(2).play())
+      tl.add(new RaiseRightHand().timeline.timeScale(2).play(), '-=0.25')
+      tl.add(new LookLeft().timeline.play(), '-=0.5')
+      tl.add(new LookRight().timeline.play(), '-=0.1')
+      tl.add(new Talk().timeline.timeScale(1.25).play())
+      tl.add(new Talk().timeline.timeScale(1.25).play())
+      tl.add(new Talk().timeline.timeScale(1.25).play())
+      tl.add(new Talk().timeline.timeScale(1.25).play())
+      tl.add(new Talk().timeline.timeScale(1.25).play())
     }
 
     if ( action === 'grab cheese' ) {
-      this.grabCheese()
+      tl.add(new MoveLeft().timeline.play())
+      tl.add(new MoveDown().timeline.play())
+      tl.add(new Blink().timeline.play(), '-=0.25')
+      tl.add(new LowerLeftHand().timeline.play())
+      tl.add(new GrowLeftHand().timeline.play(), '-=0.5')
+      tl.add(new GrowLeftHand().timeline.play())
+      tl.add(new ShakeLeftHand().timeline.play())
+      tl.add(new ShrinkLeftHand().timeline.play())
+      tl.add(new MoveCheeseUp().timeline.play(), '-=0.5')
+      tl.add(new ShrinkLeftHand().timeline.play())
+      tl.add(new MoveCheeseUp().timeline.play(), '-=0.5')
+      tl.add(new MoveUp().timeline.play())
+      tl.add(new MoveCheeseUp(100).timeline.play(), '-=0.5')
+      tl.add(new MoveRight().timeline.play())
+      tl.add(new MoveCheeseRight(100).timeline.play(), '-=0.5')
     }
 
     if ( action === 'grab ham' ) {
-      this.grabHam()
+      tl.add(new MoveLeft().timeline.play())
+      tl.add(new MoveLeft().timeline.play())
+      tl.add(new MoveDown().timeline.play())
+      tl.add(new LowerLeftHand().timeline.play())
+      tl.add(new GrowLeftHand().timeline.play(), '-=0.5')
+      tl.add(new Blink().timeline.play(), '-=0.25')
+      tl.add(new GrowLeftHand().timeline.play())
+      tl.add(new ShakeLeftHand().timeline.play())
+      tl.add(new ShrinkLeftHand().timeline.play())
+      tl.add(new MoveHamUp().timeline.play(), '-=0.5')
+      tl.add(new ShrinkLeftHand().timeline.play())
+      tl.add(new MoveHamUp().timeline.play(), '-=0.5')
+      tl.add(new MoveUp().timeline.play())
+      tl.add(new MoveHamUp(100).timeline.play(), '-=0.5')
+      tl.add(new MoveRight().timeline.play())
+      tl.add(new MoveHamRight(100).timeline.play(), '-=0.5')
+      tl.add(new MoveRight().timeline.play())
+      tl.add(new MoveHamRight(100).timeline.play(), '-=0.5')
     }
 
-    // Drop stuff on the plate
+    if ( action === 'grab bread' ) {
+      tl.add(new MoveRight().timeline.play())
+      tl.add(new Blink().timeline.play(), '-=0.25')
+      tl.add(new MoveDown().timeline.play())
+      tl.add(new LowerRightHand().timeline.play())
+      tl.add(new GrowRightHand().timeline.play(), '-=0.5')
+      tl.add(new GrowRightHand().timeline.play())
+      tl.add(new ShakeRightHand().timeline.play())
+      tl.add(new ShrinkRightHand().timeline.play())
+      tl.add(new MoveBreadUp().timeline.play(), '-=0.5')
+      tl.add(new ShrinkRightHand().timeline.play())
+      tl.add(new MoveBreadUp().timeline.play(), '-=0.5')
+      tl.add(new MoveUp().timeline.play())
+      tl.add(new MoveBreadUp(100).timeline.play(), '-=0.5')
+      tl.add(new MoveLeft().timeline.play())
+      tl.add(new MoveBreadLeft(100).timeline.play(), '-=0.5')
+    }
+
     if ( action === 'drop cheese' ) {
-      this.dropCheese()
+      tl.add(new MoveDown().timeline.play())
+      tl.add(new MoveCheeseDown(100).timeline.play(), '-=0.5')
+      tl.add(new PullLeftHand().timeline.play())
+      tl.add(new MoveCheeseRight(120).timeline.play(), '-=1.1')
+      tl.add(new GrowLeftHand().timeline.play())
+      tl.add(new MoveCheeseDiagonally(35).timeline.play(), '-=0.5')
+      tl.add(new GrowLeftHand().timeline.play())
+      tl.add(new MoveCheeseDiagonally(35).timeline.play(), '-=0.5')
+      tl.add(new ResetCheesePosition().timeline.play())
+      tl.add(new ShakeLeftHand().timeline.play())
+      tl.add(new Blink().timeline.play(), '-=0.25')
+      tl.add(new ShrinkLeftHand().timeline.play())
+      tl.add(new ShrinkLeftHand().timeline.play())
+      tl.add(new MoveUp().timeline.play())
+      tl.add(new RestLeftHand().timeline.play(), '-=0.5')
     }
+
     if ( action === 'drop ham' ) {
-      this.dropHam()
+      tl.add(new MoveDown().timeline.play())
+      tl.add(new MoveHamDown(90).timeline.play(), '-=0.5')
+      tl.add(new PullLeftHand().timeline.play())
+      tl.add(new MoveHamRight(90).timeline.play(), '-=1')
+      tl.add(new Blink().timeline.play(), '-=0.25')
+      tl.add(new GrowLeftHand().timeline.play())
+      tl.add(new MoveHamDiagonally(35).timeline.play(), '-=0.5')
+      tl.add(new GrowLeftHand().timeline.play())
+      tl.add(new MoveHamDiagonally(35).timeline.play(), '-=0.5')
+      tl.add(new ResetHamPosition().timeline.play())
+      tl.add(new ShakeLeftHand().timeline.play())
+      tl.add(new ShrinkLeftHand().timeline.play())
+      tl.add(new ShrinkLeftHand().timeline.play())
+      tl.add(new MoveUp().timeline.play())
+      tl.add(new RestLeftHand().timeline.play(), '-=0.5')
     }
+
     if ( action === 'drop bread' ) {
-      this.dropBread()
+      tl.add(new MoveDown().timeline.play())
+      tl.add(new MoveBreadDown(80).timeline.play(), '-=0.5')
+      tl.add(new PullRightHand().timeline.play())
+      tl.add(new Blink().timeline.play(), '-=0.25')
+      tl.add(new MoveBreadLeft(100).timeline.play(), '-=1.55')
+      tl.add(new GrowRightHand().timeline.play(), '-=0.5')
+      tl.add(new MoveBreadDiagonally(35).timeline.play(), '-=0.5')
+      tl.add(new GrowRightHand().timeline.play())
+      tl.add(new MoveBreadDiagonally(35).timeline.play(), '-=0.5')
+      tl.add(new ResetBreadPosition().timeline.play())
+      tl.add(new ShakeRightHand().timeline.play())
+      tl.add(new ShrinkRightHand().timeline.play())
+      tl.add(new ShrinkRightHand().timeline.play())
+      tl.add(new MoveUp().timeline.play())
+      tl.add(new Blink().timeline.play(), '-=0.25')
+      tl.add(new RestRightHand().timeline.play(), '-=0.5')
     }
-  }
-
-  wave() {
-    this.stopIdleAnimation()
-    let tl = new TimelineMax({
-      paused: true,
-      onComplete: () => this.startIdleAnimation(),
-    })
-    tl.add(new MoveUp().timeline.timeScale(2).play())
-    tl.add(new RaiseRightHand().timeline.timeScale(2).play(), '-=0.25')
-    tl.add(new StretchRightHand().timeline.timeScale(2).play(), '-=0.35')
-    tl.add(new RaiseRightHand().timeline.timeScale(2).play(), '-=0.35')
-    tl.add(new LowerRightHand().timeline.timeScale(1).play(), '-=0.15')
-    tl.add(new MoveDown().timeline.play(), '-=1.25')
-    tl.play()
-  }
-
-  talk() {
-    this.stopIdleAnimation()
-    let tl = new TimelineMax({
-      paused: true,
-      onComplete: () => this.startIdleAnimation(),
-    })
-    tl.add(new Talk().timeline.timeScale(1.25).play())
-    tl.add(new Talk().timeline.timeScale(1.25).play())
-    tl.add(new Talk().timeline.timeScale(1.25).play())
-    tl.add(new Talk().timeline.timeScale(1.25).play())
-    tl.add(new Talk().timeline.timeScale(1.25).play())
-    tl.play()
-  }
-
-  confused() {
-    this.stopIdleAnimation()
-    let tl = new TimelineMax({
-      paused: true,
-      onComplete: () => this.startIdleAnimation(),
-    })
-    tl.add(new RaiseLeftHand().timeline.timeScale(2).play())
-    tl.add(new RaiseRightHand().timeline.timeScale(2).play(), '-=0.25')
-    tl.add(new LookLeft().timeline.play(), '-=0.5')
-    tl.add(new LookRight().timeline.play(), '-=0.1')
-    tl.add(new Talk().timeline.timeScale(1.25).play())
-    tl.add(new Talk().timeline.timeScale(1.25).play())
-    tl.add(new Talk().timeline.timeScale(1.25).play())
-    tl.add(new Talk().timeline.timeScale(1.25).play())
-    tl.add(new Talk().timeline.timeScale(1.25).play())
-    tl.play()
-  }
-
-  grabCheese() {
-    this.stopIdleAnimation()
-    let tl = new TimelineMax({
-      paused: true,
-      onComplete: () => this.startIdleAnimation({cheese: true}),
-    })
-    tl.add(new MoveLeft().timeline.play())
-    tl.add(new MoveDown().timeline.play())
-    tl.add(new Blink().timeline.play(), '-=0.25')
-    tl.add(new LowerLeftHand().timeline.play())
-    tl.add(new GrowLeftHand().timeline.play(), '-=0.5')
-    tl.add(new GrowLeftHand().timeline.play())
-    tl.add(new ShakeLeftHand().timeline.play())
-    tl.add(new ShrinkLeftHand().timeline.play())
-    tl.add(new MoveCheeseUp().timeline.play(), '-=0.5')
-    tl.add(new ShrinkLeftHand().timeline.play())
-    tl.add(new MoveCheeseUp().timeline.play(), '-=0.5')
-    tl.add(new MoveUp().timeline.play())
-    tl.add(new MoveCheeseUp(100).timeline.play(), '-=0.5')
-    tl.add(new MoveRight().timeline.play())
-    tl.add(new MoveCheeseRight(100).timeline.play(), '-=0.5')
-    tl.play()
-  }
-
-  grabHam() {
-    this.stopIdleAnimation()
-    let tl = new TimelineMax({
-      paused: true,
-      onComplete: () => this.startIdleAnimation({ham: true}),
-    })
-    tl.add(new MoveLeft().timeline.play())
-    tl.add(new MoveLeft().timeline.play())
-    tl.add(new MoveDown().timeline.play())
-    tl.add(new LowerLeftHand().timeline.play())
-    tl.add(new GrowLeftHand().timeline.play(), '-=0.5')
-    tl.add(new Blink().timeline.play(), '-=0.25')
-    tl.add(new GrowLeftHand().timeline.play())
-    tl.add(new ShakeLeftHand().timeline.play())
-    tl.add(new ShrinkLeftHand().timeline.play())
-    tl.add(new MoveHamUp().timeline.play(), '-=0.5')
-    tl.add(new ShrinkLeftHand().timeline.play())
-    tl.add(new MoveHamUp().timeline.play(), '-=0.5')
-    tl.add(new MoveUp().timeline.play())
-    tl.add(new MoveHamUp(100).timeline.play(), '-=0.5')
-    tl.add(new MoveRight().timeline.play())
-    tl.add(new MoveHamRight(100).timeline.play(), '-=0.5')
-    tl.add(new MoveRight().timeline.play())
-    tl.add(new MoveHamRight(100).timeline.play(), '-=0.5')
-    tl.play()
-  }
-
-  grabBread() {
-    this.stopIdleAnimation()
-    let tl = new TimelineMax({
-      paused: true,
-      onComplete: () => this.startIdleAnimation({bread: true}),
-    })
-    tl.add(new MoveRight().timeline.play())
-    tl.add(new Blink().timeline.play(), '-=0.25')
-    tl.add(new MoveDown().timeline.play())
-    tl.add(new LowerRightHand().timeline.play())
-    tl.add(new GrowRightHand().timeline.play(), '-=0.5')
-    tl.add(new GrowRightHand().timeline.play())
-    tl.add(new ShakeRightHand().timeline.play())
-    tl.add(new ShrinkRightHand().timeline.play())
-    tl.add(new MoveBreadUp().timeline.play(), '-=0.5')
-    tl.add(new ShrinkRightHand().timeline.play())
-    tl.add(new MoveBreadUp().timeline.play(), '-=0.5')
-    tl.add(new MoveUp().timeline.play())
-    tl.add(new MoveBreadUp(100).timeline.play(), '-=0.5')
-    tl.add(new MoveLeft().timeline.play())
-    tl.add(new MoveBreadLeft(100).timeline.play(), '-=0.5')
-    tl.play()
-  }
-
-  dropCheese() {
-    this.stopIdleAnimation()
-    let tl = new TimelineMax({
-      paused: true,
-      onComplete: () => this.startIdleAnimation(),
-    })
-    tl.add(new MoveDown().timeline.play())
-    tl.add(new MoveCheeseDown(100).timeline.play(), '-=0.5')
-    tl.add(new PullLeftHand().timeline.play())
-    tl.add(new MoveCheeseRight(120).timeline.play(), '-=1.1')
-    tl.add(new GrowLeftHand().timeline.play())
-    tl.add(new MoveCheeseDiagonally(35).timeline.play(), '-=0.5')
-    tl.add(new GrowLeftHand().timeline.play())
-    tl.add(new MoveCheeseDiagonally(35).timeline.play(), '-=0.5')
-    tl.add(new ResetCheesePosition().timeline.play())
-    tl.add(new ShakeLeftHand().timeline.play())
-    tl.add(new Blink().timeline.play(), '-=0.25')
-    tl.add(new ShrinkLeftHand().timeline.play())
-    tl.add(new ShrinkLeftHand().timeline.play())
-    tl.add(new MoveUp().timeline.play())
-    tl.add(new RestLeftHand().timeline.play(), '-=0.5')
-    tl.play()
-  }
-
-  dropHam() {
-    this.stopIdleAnimation()
-    let tl = new TimelineMax({
-      paused: true,
-      onComplete: () => this.startIdleAnimation(),
-    })
-    tl.add(new MoveDown().timeline.play())
-    tl.add(new MoveHamDown(90).timeline.play(), '-=0.5')
-    tl.add(new PullLeftHand().timeline.play())
-    tl.add(new MoveHamRight(90).timeline.play(), '-=1')
-    tl.add(new Blink().timeline.play(), '-=0.25')
-    tl.add(new GrowLeftHand().timeline.play())
-    tl.add(new MoveHamDiagonally(35).timeline.play(), '-=0.5')
-    tl.add(new GrowLeftHand().timeline.play())
-    tl.add(new MoveHamDiagonally(35).timeline.play(), '-=0.5')
-    tl.add(new ResetHamPosition().timeline.play())
-    tl.add(new ShakeLeftHand().timeline.play())
-    tl.add(new ShrinkLeftHand().timeline.play())
-    tl.add(new ShrinkLeftHand().timeline.play())
-    tl.add(new MoveUp().timeline.play())
-    tl.add(new RestLeftHand().timeline.play(), '-=0.5')
-    tl.play()
-  }
-
-  dropBread() {
-    this.stopIdleAnimation()
-    let tl = new TimelineMax({
-      paused: true,
-      onComplete: () => this.startIdleAnimation(),
-    })
-    tl.add(new MoveDown().timeline.play())
-    tl.add(new MoveBreadDown(80).timeline.play(), '-=0.5')
-    tl.add(new PullRightHand().timeline.play())
-    tl.add(new Blink().timeline.play(), '-=0.25')
-    tl.add(new MoveBreadLeft(100).timeline.play(), '-=1.55')
-    tl.add(new GrowRightHand().timeline.play(), '-=0.5')
-    tl.add(new MoveBreadDiagonally(35).timeline.play(), '-=0.5')
-    tl.add(new GrowRightHand().timeline.play())
-    tl.add(new MoveBreadDiagonally(35).timeline.play(), '-=0.5')
-    tl.add(new ResetBreadPosition().timeline.play())
-    tl.add(new ShakeRightHand().timeline.play())
-    tl.add(new ShrinkRightHand().timeline.play())
-    tl.add(new ShrinkRightHand().timeline.play())
-    tl.add(new MoveUp().timeline.play())
-    tl.add(new Blink().timeline.play(), '-=0.25')
-    tl.add(new RestRightHand().timeline.play(), '-=0.5')
-    tl.play()
   }
 
   startIdleAnimation({cheese = false, ham = false, bread = false}={}) {
@@ -408,7 +243,6 @@ class Animations {
       this.idleAnimation.kill()
     }
   }
-
 }
 
 export default Animations
