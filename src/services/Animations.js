@@ -5,6 +5,7 @@ import MoveUp from '../animations/MoveUp'
 import MoveDown from '../animations/MoveDown'
 import MoveLeft from '../animations/MoveLeft'
 import MoveRight from '../animations/MoveRight'
+import ResetPosition from '../animations/ResetPosition'
 
 // Left hand movements
 import RaiseLeftHand from '../animations/RaiseLeftHand'
@@ -247,6 +248,15 @@ class Animations {
     if ( !!this.idleAnimation ) {
       this.idleAnimation.kill()
     }
+  }
+
+  reset() {
+    new ResetPosition().play()
+    new RestLeftHand().play()
+    new RestRightHand().play()
+    new ResetCheesePosition().play()
+    new ResetHamPosition().play()
+    new ResetBreadPosition().play()
   }
 }
 
