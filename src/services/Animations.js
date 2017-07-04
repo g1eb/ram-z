@@ -61,11 +61,15 @@ class Animations {
 
   play(action) {
     return new Promise((resolve, reject) => {
-      this.stopIdleAnimation()
+      if ( action !== 'talk' ) {
+        this.stopIdleAnimation(action)
+      }
       let tl = new TimelineMax({
         paused: true,
         onComplete: () => {
-          this.startIdleAnimation(action)
+          if ( action !== 'talk' ) {
+            this.startIdleAnimation(action)
+          }
           resolve()
         },
       })
@@ -219,9 +223,6 @@ class Animations {
   }
 
   startIdleAnimation(action) {
-    if ( !!this.idleAnimation ) {
-      this.idleAnimation.kill()
-    }
     this.idleAnimation = new TimelineMax({
       repeat: -1,
       delay: 25,
