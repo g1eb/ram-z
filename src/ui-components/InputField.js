@@ -10,6 +10,10 @@ class InputField extends React.Component {
     }
   }
 
+  componentDidMount() {
+    this.input.focus()
+  }
+
   handleOnKeyUp(event) {
     if ( event.keyCode === 13 ) {
       this.props.onSubmit(this.props.index, event.target.value)
@@ -29,7 +33,7 @@ class InputField extends React.Component {
   }
 
   handleOnMouseDown() {
-    this.props.onSubmit(this.props.index, this.textInput.value)
+    this.props.onSubmit(this.props.index, this.input.value)
   }
 
   renderButton() {
@@ -54,7 +58,7 @@ class InputField extends React.Component {
             'height': `${this.state.active ? 100 : 50}px`,
             'fontSize': `${this.state.active ? 50 : 30}px`,
           }}
-          ref={(input) => { this.textInput = input }}
+          ref={(input) => { this.input = input }}
           onKeyUp={this.handleOnKeyUp.bind(this)}
           onFocus={this.handleOnFocus.bind(this)}
           onBlur={this.handleOnBlur.bind(this)} />
