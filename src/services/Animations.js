@@ -1,4 +1,4 @@
-import {TimelineMax} from 'gsap'
+import {TimelineMax, Back} from 'gsap'
 
 // Body movements
 import MoveUp from '../animations/MoveUp'
@@ -99,6 +99,38 @@ class Animations {
       tl.add(new Talk().timeline.timeScale(1.25).play())
       tl.add(new Talk().timeline.timeScale(1.25).play())
       tl.add(new Talk().timeline.timeScale(1.25).play())
+    }
+
+    if ( action === 'shake head' ) {
+      tl.to('.chef .head', 0.25, {
+        x: '-=25',
+        rotation: -5,
+        transformOrigin: '50% 50%',
+        ease: Back.easeOut,
+      })
+      tl.add(new LookLeft().timeline.play(), '-=0.25')
+      tl.to('.chef .head', 0.25, {
+        x: '+=50',
+        rotation: 10,
+        transformOrigin: '50% 50%',
+        ease: Back.easeOut,
+      })
+      tl.add(new LookRight().timeline.play(), '-=0.25')
+      tl.to('.chef .head', 0.25, {
+        x: '-=25',
+        rotation: -5,
+        transformOrigin: '50% 50%',
+        ease: Back.easeOut,
+      }, '-=0.15')
+      tl.to('.chef .head', 0.25, {
+        x: 1282,
+        y: 360,
+        rotation: 0,
+        transformOrigin: '50% 50%',
+        ease: Back.easeOut,
+      }, '-=0.25')
+      tl.add(new LookLeft().timeline.play(), '-=0.25')
+      tl.add(new Blink().timeline.play(), '+=1')
     }
 
     if ( action === 'confused' ) {
