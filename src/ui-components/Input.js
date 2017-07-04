@@ -6,7 +6,7 @@ class Input extends React.Component {
 
   renderActions() {
     return this.props.actions.map((action, i) => {
-      return <InputField key={i} index={i} action={action} onSubmit={this.props.process} />
+      return <InputField key={i} index={i} onSubmit={this.props.process} />
     })
   }
 

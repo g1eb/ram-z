@@ -1,5 +1,4 @@
 import React from 'react'
-import {TweenMax, Back} from 'gsap'
 
 class InputField extends React.Component {
 
@@ -8,18 +7,6 @@ class InputField extends React.Component {
 
     this.state = {
       active: true,
-    }
-  }
-
-  componentDidMount() {
-    if ( !this.props.action ) {
-      TweenMax.from(this.textInput, 0.5, {
-        alpha: 0,
-        ease: Back.easeOut,
-        onComplete: () => {
-          this.textInput.focus()
-        },
-      })
     }
   }
 
@@ -79,7 +66,6 @@ class InputField extends React.Component {
 
 InputField.defaultProps = {
   onSubmit: undefined,
-  action: '',
   index: 0,
 }
 
