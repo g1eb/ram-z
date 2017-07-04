@@ -54,7 +54,6 @@ class InputField extends React.Component {
       <div>
         <input type="text"
           style={{
-            'width': `${this.state.active ? 85 : 100}%`,
             'height': `${this.state.active ? 100 : 50}px`,
             'fontSize': `${this.state.active ? 50 : 30}px`,
           }}
