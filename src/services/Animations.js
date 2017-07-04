@@ -109,7 +109,7 @@ class Animations {
       tl.add(new RestRightHand().timeline.play(), '-=1')
     }
 
-    if ( action === 'grab cheese' ) {
+    if ( action === 'get cheese' ) {
       tl.add(new MoveLeft().timeline.play())
       tl.add(new MoveDown().timeline.play())
       tl.add(new Blink().timeline.play(), '-=0.25')
@@ -127,7 +127,7 @@ class Animations {
       tl.add(new MoveCheeseRight(100).timeline.play(), '-=0.5')
     }
 
-    if ( action === 'grab ham' ) {
+    if ( action === 'get ham' ) {
       tl.add(new MoveLeft().timeline.play())
       tl.add(new MoveLeft().timeline.play())
       tl.add(new MoveDown().timeline.play())
@@ -148,7 +148,7 @@ class Animations {
       tl.add(new MoveHamRight(100).timeline.play(), '-=0.5')
     }
 
-    if ( action === 'grab bread' ) {
+    if ( action === 'get bread' ) {
       tl.add(new MoveRight().timeline.play())
       tl.add(new Blink().timeline.play(), '-=0.25')
       tl.add(new MoveDown().timeline.play())
@@ -166,7 +166,7 @@ class Animations {
       tl.add(new MoveBreadLeft(100).timeline.play(), '-=0.5')
     }
 
-    if ( action === 'drop cheese' ) {
+    if ( action === 'put cheese' ) {
       tl.add(new MoveDown().timeline.play())
       tl.add(new MoveCheeseDown(100).timeline.play(), '-=0.5')
       tl.add(new PullLeftHand().timeline.play())
@@ -184,7 +184,7 @@ class Animations {
       tl.add(new RestLeftHand().timeline.play(), '-=0.5')
     }
 
-    if ( action === 'drop ham' ) {
+    if ( action === 'put ham' ) {
       tl.add(new MoveDown().timeline.play())
       tl.add(new MoveHamDown(90).timeline.play(), '-=0.5')
       tl.add(new PullLeftHand().timeline.play())
@@ -202,7 +202,7 @@ class Animations {
       tl.add(new RestLeftHand().timeline.play(), '-=0.5')
     }
 
-    if ( action === 'drop bread' ) {
+    if ( action === 'put bread' ) {
       tl.add(new MoveDown().timeline.play())
       tl.add(new MoveBreadDown(80).timeline.play(), '-=0.5')
       tl.add(new PullRightHand().timeline.play())
