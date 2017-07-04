@@ -64,66 +64,13 @@ class TextService {
   process(input) {
     return new Promise((resolve, reject) => {
       let object = this.checkObjects(input, resolve, reject)
+
       if ( object && new RegExp(this.getActions.join('|')).test(input) ) {
-        if ( !!this.holdingObject ) {
-          if ( this.holdingObject === object ) {
-            resolve({
-              action: 'shake head',
-              message: 'uhhm.. i already have that',
-              question: 'What should I with it?',
-            })
-          } else {
-            reject({
-              action: 'shake head',
-              message: 'error.. i\'m already holding a different object',
-              question: 'What should i do with it?',
-            })
-          }
-        } else {
-          this.holdingObject = object
-          resolve({
-            action: `get ${object}`,
-            message: 'okay.. hold on',
-            question: 'What should i do next?',
-          })
-        }
+        this.checkGetActions(object, resolve, reject)
       } else if ( object && new RegExp(this.putActions.join('|')).test(input) ) {
-        if ( !!this.holdingObject ) {
-          if ( this.holdingObject === object ) {
-            this.holdingObject = ''
-            resolve({
-              action: `put ${object}`,
-              message: 'okay.. hold on',
-              question: 'What should i do next?',
-            })
-          } else {
-            reject({
-              action: 'shake head',
-              message: 'error.. i\'m already holding a different object',
-              question: 'What should i do with it?',
-            })
-          }
-        } else {
-          reject({
-            action: 'confused',
-            message: 'i don\'t think i have that',
-            question: 'How can i get it?',
-          })
-        }
+        this.checkPutActions(object, resolve, reject)
       } else {
-        if ( !!this.holdingObject ) {
-          reject({
-            action: 'shake head',
-            message: 'errr.. i don\'t understand..',
-            question: `What should i do with the ${object}?`,
-          })
-        } else {
-          reject({
-            action: 'confused',
-            message: 'errr.. i don\'t understand..',
-            question: `What do i do with the ${object}?`,
-          })
-        }
+        this.checkOtherActions(object, resolve, reject)
       }
     })
   }
@@ -132,13 +79,8 @@ class TextService {
     let objects = this.objects.filter((o) => input.indexOf(o) >= 0)
 
     if ( objects.length === 1 ) {
-      if ( !!this.holdingObject && this.holdingObject !== objects[0] ) {
-      } else if ( !this.holdingObject || this.holdingObject === objects[0] ) {
-        return objects[0]
-      }
-    }
-
-    if ( objects.length > 1 ) {
+      return objects[0]
+    } else if ( objects.length > 1 ) {
       if ( !this.holdingObject ) {
         reject({
           action: 'confused',
@@ -152,6 +94,80 @@ class TextService {
           question: 'Can you please try again?!',
         })
       }
+    }
+  }
+
+  checkGetActions(object, resolve, reject) {
+    if ( !!this.holdingObject ) {
+      if ( this.holdingObject === object ) {
+        resolve({
+          action: 'shake head',
+          message: 'uhhm.. i already have that',
+          question: 'What should I with it?',
+        })
+      } else {
+        reject({
+          action: 'shake head',
+          message: 'error.. i\'m already holding a different object',
+          question: 'What should i do with it?',
+        })
+      }
+    } else {
+      this.holdingObject = object
+      resolve({
+        action: `get ${object}`,
+        message: 'okay.. hold on',
+        question: 'What should i do next?',
+      })
+    }
+  }
+
+  checkPutActions(object, resolve, reject) {
+    if ( !!this.holdingObject ) {
+      if ( this.holdingObject === object ) {
+        this.holdingObject = ''
+        resolve({
+          action: `put ${object}`,
+          message: 'okay.. hold on',
+          question: 'What should i do next?',
+        })
+      } else {
+        reject({
+          action: 'shake head',
+          message: 'error.. i\'m already holding a different object',
+          question: 'What should i do with it?',
+        })
+      }
+    } else {
+      reject({
+        action: 'confused',
+        message: 'i don\'t think i have that',
+        question: 'How can i get it?',
+      })
+    }
+  }
+
+  checkOtherActions(object, resolve, reject) {
+    if ( !!object ) {
+      if ( !!this.holdingObject ) {
+        reject({
+          action: 'shake head',
+          message: 'errr.. i don\'t understand..',
+          question: `What should i do with the ${object}?`,
+        })
+      } else {
+        reject({
+          action: 'confused',
+          message: 'errr.. i don\'t understand..',
+          question: `What do i do with the ${object}?`,
+        })
+      }
+    } else {
+      reject({
+        action: 'confused',
+        message: 'errr.. does not compute..',
+        question: 'Could you try that again?',
+      })
     }
   }
 }
