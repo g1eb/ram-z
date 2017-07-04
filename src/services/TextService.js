@@ -149,22 +149,14 @@ class TextService {
 
   checkOtherActions(object, resolve, reject) {
     if ( !!object ) {
-      if ( !!this.holdingObject ) {
-        reject({
-          action: 'shake head',
-          message: 'errr.. i don\'t understand..',
-          question: `What should i do with the ${object}?`,
-        })
-      } else {
-        reject({
-          action: 'confused',
-          message: 'errr.. i don\'t understand..',
-          question: `What do i do with the ${object}?`,
-        })
-      }
+      reject({
+        action: !!this.holdingObject ? 'shake head' : 'confused',
+        message: 'errr.. i don\'t understand..',
+        question: `What do i do with the ${object}?`,
+      })
     } else {
       reject({
-        action: 'confused',
+        action: !!this.holdingObject ? 'shake head' : 'confused',
         message: 'errr.. does not compute..',
         question: 'Could you try that again?',
       })
