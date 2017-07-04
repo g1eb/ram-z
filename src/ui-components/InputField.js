@@ -41,17 +41,38 @@ class InputField extends React.Component {
     })
   }
 
+  handleOnMouseDown() {
+    this.props.onSubmit(this.props.index, this.textInput.value)
+  }
+
+  renderButton() {
+    if ( this.state.active ) {
+      return (
+        <button type="button"
+          style={{
+            'height': `${this.state.active ? 100 : 50}px`,
+            'fontSize': `${this.state.active ? 50 : 30}px`,
+          }}
+          onMouseDown={this.handleOnMouseDown.bind(this)}>▶</button>
+      )
+    }
+  }
+
   render() {
     return (
-      <input type="text"
-        style={{
-          'height': `${this.state.active ? 100 : 50}px`,
-          'fontSize': `${this.state.active ? 50 : 30}px`,
-        }}
-        ref={(input) => { this.textInput = input }}
-        onKeyUp={this.handleOnKeyUp.bind(this)}
-        onFocus={this.handleOnFocus.bind(this)}
-        onBlur={this.handleOnBlur.bind(this)} />
+      <div>
+        <input type="text"
+          style={{
+            'width': `${this.state.active ? 85 : 100}%`,
+            'height': `${this.state.active ? 100 : 50}px`,
+            'fontSize': `${this.state.active ? 50 : 30}px`,
+          }}
+          ref={(input) => { this.textInput = input }}
+          onKeyUp={this.handleOnKeyUp.bind(this)}
+          onFocus={this.handleOnFocus.bind(this)}
+          onBlur={this.handleOnBlur.bind(this)} />
+          {this.renderButton()}
+      </div>
     )
   }
 }
