@@ -65,7 +65,7 @@ class Animations {
       let tl = new TimelineMax({
         paused: true,
         onComplete: () => {
-          this.startIdleAnimation()
+          this.startIdleAnimation(action)
           resolve()
         },
       })
@@ -218,7 +218,10 @@ class Animations {
     }
   }
 
-  startIdleAnimation({cheese = false, ham = false, bread = false}={}) {
+  startIdleAnimation(action) {
+    if ( !!this.idleAnimation ) {
+      this.idleAnimation.kill()
+    }
     this.idleAnimation = new TimelineMax({
       repeat: -1,
       delay: 25,
@@ -228,13 +231,13 @@ class Animations {
     this.idleAnimation.add(new Blink().timeline.play(), '-=0.25')
 
     // Add idle animation to the objects that are held in your hand
-    if ( cheese ) {
+    if ( action.indexOf('cheese') >= 0 ) {
       this.idleAnimation.add(new HoverCheese().timeline.play(), 'idle-animation')
     }
-    if ( ham ) {
+    if ( action.indexOf('ham') >= 0 ) {
       this.idleAnimation.add(new HoverHam().timeline.play(), 'idle-animation')
     }
-    if ( bread ) {
+    if ( action.indexOf('bread') >= 0 ) {
       this.idleAnimation.add(new HoverBread().timeline.play(), 'idle-animation')
     }
   }
