@@ -6,6 +6,12 @@ class TextService {
 
     this.holdingObject = ''
 
+    this.pronouns  = [
+      'it',
+      'this',
+      'that',
+    ]
+
     this.objects = [
       'cheese',
       'ham',
@@ -122,8 +128,15 @@ class TextService {
   checkObjects(input, resolve, reject) {
     let objects = this.objects.filter((o) => input.indexOf(o) >= 0)
 
-    if ( objects.length === 1 ) {
-      return objects[0]
+    let pronouns = this.pronouns.filter((p) => input.indexOf(p) >= 0)
+    if ( objects.length === 0 && pronouns.length > 0 && !!this.holdingObject ) {
+      return this.holdingObject
+    } else if ( objects.length === 1 ) {
+      if ( pronouns.length === 1 && !!this.holdingObject ) {
+        return this.holdingObject
+      } else {
+        return objects[0]
+      }
     } else if ( objects.length > 1 ) {
       if ( !this.holdingObject ) {
         reject({
