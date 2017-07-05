@@ -1,13 +1,14 @@
 import React from 'react'
-import {TweenMax, Power2} from 'gsap'
+import {Power2} from 'gsap'
 
 class Counter extends React.Component {
 
   componentDidMount() {
-    TweenMax.from('.counter', 1, {
-      alpha: 0,
-      ease: Power2.easeOut,
-    })
+    this.props.timeline
+      .from('.counter', 1, {
+        alpha: 0,
+        ease: Power2.easeOut,
+      }, 'enter-kitchen')
   }
 
   render() {
@@ -25,6 +26,10 @@ class Counter extends React.Component {
       </g>
     )
   }
+}
+
+Counter.defaultProps = {
+  timeline: undefined,
 }
 
 export default Counter

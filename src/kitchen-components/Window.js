@@ -8,26 +8,26 @@ class Window extends React.Component {
       .from('.window', 1, {
         alpha: 0,
         y: -150,
-        ease: Back.easeOut,
+        ease: Power2.easeOut,
       }, 'enter-kitchen+=0.25')
       .to('.window .moon', 1, {
         alpha: 0,
         y: -100,
         ease: Back.easeIn,
-      }, 'enter-kitchen+=1')
-      .from('.window .pane', 3, {
+      }, 'enter-kitchen+=5')
+      .from('.window .pane', 4, {
         fill: '#312CCF',
         ease: Power2.easeIn,
-      }, 'enter-kitchen+=0.5')
+      }, 'enter-kitchen+=3')
+      .from('.window .highlight', 1, {
+        opacity: 0,
+        ease: Power2.easeIn,
+      }, 'enter-kitchen+=5')
       .from('.cactus', 1, {
         alpha: 0,
         y: 50,
         ease: Bounce.easeOut,
-      }, 'enter-kitchen+=2.5')
-      .from('.window .highlight', 1, {
-        opacity: 0,
-        ease: Power2.easeIn,
-      }, 'enter-kitchen+=2')
+      }, 'enter-kitchen+=6')
   }
 
   render() {

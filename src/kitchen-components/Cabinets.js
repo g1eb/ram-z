@@ -1,13 +1,14 @@
 import React from 'react'
-import {TweenMax, SteppedEase} from 'gsap'
+import {SteppedEase} from 'gsap'
 
 class Cabinets extends React.Component {
 
   componentDidMount() {
-    TweenMax.staggerFrom('.cabinet .highlight, .cabinet .handle', 1, {
-      alpha: 0,
-      ease: SteppedEase.config(3),
-    }, 0.15)
+    this.props.timeline
+      .staggerFrom('.cabinet .highlight, .cabinet .handle', 1, {
+        alpha: 0,
+        ease: SteppedEase.config(3),
+      }, 0.15, 'enter-kitchen+=0.5')
   }
 
   render() {
@@ -83,6 +84,10 @@ class Cabinets extends React.Component {
       </g>
     )
   }
+}
+
+Cabinets.defaultProps = {
+  timeline: undefined,
 }
 
 export default Cabinets

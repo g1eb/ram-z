@@ -1,15 +1,15 @@
 import React from 'react'
-import {TweenMax, Power2} from 'gsap'
+import {Power2} from 'gsap'
 
 class Sink extends React.Component {
 
   componentDidMount() {
-    TweenMax.staggerFrom('.sink .basin', 1, {
-      alpha: 0,
-      y: 75,
-      delay: 0.5,
-      ease: Power2.easeOut,
-    }, 0.25)
+    this.props.timeline
+      .staggerFrom('.sink .basin', 1, {
+        alpha: 0,
+        y: 75,
+        ease: Power2.easeOut,
+      }, 0.25, 'enter-kitchen+=0.5')
   }
 
   render() {
@@ -53,6 +53,10 @@ class Sink extends React.Component {
       </g>
     )
   }
+}
+
+Sink.defaultProps = {
+  timeline: undefined,
 }
 
 export default Sink

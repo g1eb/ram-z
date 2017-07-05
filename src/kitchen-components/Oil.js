@@ -1,15 +1,15 @@
 import React from 'react'
-import {TweenMax, Back} from 'gsap'
+import {Back} from 'gsap'
 
 class Oil extends React.Component {
 
   componentDidMount() {
-    TweenMax.from('.oil', 1, {
-      alpha: 0,
-      x: 200,
-      delay: 2.25,
-      ease: Back.easeOut,
-    })
+    this.props.timeline
+      .from('.oil', 1, {
+        alpha: 0,
+        x: 200,
+        ease: Back.easeOut,
+      }, 'enter-kitchen+=7')
   }
 
   render() {
@@ -23,6 +23,10 @@ class Oil extends React.Component {
       </g>
     )
   }
+}
+
+Oil.defaultProps = {
+  timeline: undefined,
 }
 
 export default Oil

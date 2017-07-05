@@ -1,15 +1,15 @@
 import React from 'react'
-import {TweenMax, Back} from 'gsap'
+import {Back} from 'gsap'
 
 class Board extends React.Component {
 
   componentDidMount() {
-    TweenMax.from('.board-stacked', 0.5, {
-      alpha: 0,
-      x: 1920,
-      delay: 0.25,
-      ease: Back.easeOut,
-    })
+    this.props.timeline
+      .from('.board-stacked', 1, {
+        alpha: 0,
+        x: 1920,
+        ease: Back.easeOut,
+      }, 'enter-kitchen+=2')
   }
 
   render() {
@@ -20,6 +20,10 @@ class Board extends React.Component {
       </g>
     )
   }
+}
+
+Board.defaultProps = {
+  timeline: undefined,
 }
 
 export default Board

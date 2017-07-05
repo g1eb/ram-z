@@ -1,24 +1,23 @@
 import React from 'react'
-import {TweenMax, Power2} from 'gsap'
+import {Power2} from 'gsap'
 
 class Stove extends React.Component {
 
   componentDidMount() {
-    TweenMax.from('.stove', 1, {
-      alpha: 0,
-      delay: 0.25,
-      ease: Power2.easeOut,
-    })
-    TweenMax.staggerFrom('.stove .rings path', 0.5, {
-      alpha: 0,
-      y: -50,
-      ease: Power2.easeIn,
-    }, 0.1)
-    TweenMax.staggerFrom('.stove .buttons path', 0.5, {
-      alpha: 0,
-      delay: 0.5,
-      ease: Power2.easeOut,
-    }, 0.25)
+    this.props.timeline
+      .from('.stove', 1, {
+        alpha: 0,
+        ease: Power2.easeOut,
+      }, 'enter-kitchen+=0.25')
+      .staggerFrom('.stove .rings path', 0.5, {
+        alpha: 0,
+        y: -50,
+        ease: Power2.easeIn,
+      }, 0.1, 'enter-kitchen+=0.5')
+      .staggerFrom('.stove .buttons path', 0.5, {
+        alpha: 0,
+        ease: Power2.easeOut,
+      }, 0.25, 'enter-kitchen+=1')
   }
 
   render() {
@@ -48,6 +47,10 @@ class Stove extends React.Component {
       </g>
     )
   }
+}
+
+Stove.defaultProps = {
+  timeline: undefined,
 }
 
 export default Stove

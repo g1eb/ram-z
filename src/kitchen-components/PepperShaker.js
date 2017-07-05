@@ -1,15 +1,15 @@
 import React from 'react'
-import {TweenMax, Back} from 'gsap'
+import {Back} from 'gsap'
 
 class PepperShaker extends React.Component {
 
   componentDidMount() {
-    TweenMax.from('.pepper-shaker', 0.5, {
-      alpha: 0,
-      y: 250,
-      delay: 1.25,
-      ease: Back.easeOut,
-    })
+    this.props.timeline
+      .from('.pepper-shaker', 0.5, {
+        alpha: 0,
+        y: 250,
+        ease: Back.easeOut,
+      }, 'enter-kitchen+=3.5')
   }
 
   render() {
@@ -21,6 +21,10 @@ class PepperShaker extends React.Component {
       </g>
     )
   }
+}
+
+PepperShaker.defaultProps = {
+  timeline: undefined,
 }
 
 export default PepperShaker

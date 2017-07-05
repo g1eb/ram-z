@@ -10,12 +10,12 @@ class Clock extends React.Component {
         y: -50,
         ease: Back.easeOut,
       }, 'enter-kitchen+=0.5')
-      .from('.clock .hours', 3, {
+      .from('.clock .hours', 5, {
         rotation: -360,
         transformOrigin: '50% 91.1%',
         ease: Power2.easeIn,
       }, 'enter-kitchen+=1')
-      .from('.clock .minutes', 3, {
+      .from('.clock .minutes', 5, {
         rotation: -720,
         transformOrigin: '7.3% 50%',
         ease: Power2.easeIn,

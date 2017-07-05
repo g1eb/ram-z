@@ -1,28 +1,27 @@
 import React from 'react'
-import {TweenMax, Power2} from 'gsap'
+import {Power2} from 'gsap'
 
 class Oven extends React.Component {
 
   componentDidMount() {
-    TweenMax.from('.oven', 1, {
-      alpha: 0,
-      ease: Power2.easeOut,
-    })
-    TweenMax.staggerFrom('.oven .switch', 1, {
-      alpha: 0,
-      ease: Power2.easeOut,
-    }, 0.2)
-    TweenMax.from('.oven .pie', 1, {
-      alpha: 0,
-      x: 50,
-      delay: 2,
-      ease: Power2.easeOut,
-    })
-    TweenMax.from('.oven .light', 1, {
-      alpha: 0,
-      delay: 2,
-      ease: Power2.easeOut,
-    })
+    this.props.timeline
+      .from('.oven', 1, {
+        alpha: 0,
+        ease: Power2.easeOut,
+      }, 'enter-kitchen')
+      .staggerFrom('.oven .switch', 1, {
+        alpha: 0,
+        ease: Power2.easeOut,
+      }, 0.2, 'enter-kitchen+=0.5')
+      .from('.oven .light', 1, {
+        alpha: 0,
+        ease: Power2.easeOut,
+      }, 'enter-kitchen+=4')
+      .from('.oven .pie', 1, {
+        alpha: 0,
+        x: 50,
+        ease: Power2.easeOut,
+      }, 'enter-kitchen+=5')
   }
 
   render() {
@@ -138,6 +137,10 @@ class Oven extends React.Component {
       </g>
     )
   }
+}
+
+Oven.defaultProps = {
+  timeline: undefined,
 }
 
 export default Oven

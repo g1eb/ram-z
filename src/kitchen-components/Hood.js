@@ -1,20 +1,19 @@
 import React from 'react'
-import {TweenMax, Power2} from 'gsap'
+import {Power2} from 'gsap'
 
 class Hood extends React.Component {
 
   componentDidMount() {
-    TweenMax.from('.hood', 2, {
-      alpha: 0,
-      y: -500,
-      delay: 2,
-      ease: Power2.easeOut,
-    })
-    TweenMax.staggerFrom('.hood .buttons circle', 0.5, {
-      alpha: 0,
-      delay: 2.5,
-      ease: Power2.easeOut,
-    }, 0.25)
+    this.props.timeline
+      .from('.hood', 2, {
+        alpha: 0,
+        y: -500,
+        ease: Power2.easeOut,
+      }, 'enter-kitchen+=3')
+      .staggerFrom('.hood .buttons circle', 0.5, {
+        alpha: 0,
+        ease: Power2.easeOut,
+      }, 0.25, 'enter-kitchen+=4')
   }
 
   render() {
@@ -36,6 +35,10 @@ class Hood extends React.Component {
       </g>
     )
   }
+}
+
+Hood.defaultProps = {
+  timeline: undefined,
 }
 
 export default Hood

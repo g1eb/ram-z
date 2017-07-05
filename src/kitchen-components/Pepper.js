@@ -1,15 +1,15 @@
 import React from 'react'
-import {TweenMax, Back} from 'gsap'
+import {Back} from 'gsap'
 
 class Pepper extends React.Component {
 
   componentDidMount() {
-    TweenMax.from('.pepper', 1, {
-      alpha: 0,
-      x: 300,
-      delay: 1.75,
-      ease: Back.easeOut,
-    })
+    this.props.timeline
+      .from('.pepper', 1, {
+        alpha: 0,
+        x: 300,
+        ease: Back.easeOut,
+      }, 'enter-kitchen+=6')
   }
 
   render() {
@@ -29,6 +29,10 @@ class Pepper extends React.Component {
       </g>
     )
   }
+}
+
+Pepper.defaultProps = {
+  timeline: undefined,
 }
 
 export default Pepper

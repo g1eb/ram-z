@@ -1,23 +1,24 @@
 import React from 'react'
-import {TweenMax, Back} from 'gsap'
+import {Back} from 'gsap'
 
 class Plant extends React.Component {
 
   componentDidMount() {
-    TweenMax.from('.plant', 0.5, {
-      alpha: 0,
-      x: 1920,
-      delay: 1,
-      ease: Back.easeOut,
-    })
-    document.querySelectorAll('.plant .leaf').forEach((leaf) => {
-      TweenMax.fromTo(leaf, 2, {
+    this.props.timeline
+      .from('.plant', 1, {
         alpha: 0,
-      }, {
-        alpha: 1,
-        delay: 1.25 + Math.random() * 1,
+        x: 1920,
         ease: Back.easeOut,
-      })
+      }, 'enter-kitchen+=3')
+    document.querySelectorAll('.plant .leaf').forEach((leaf) => {
+      this.props.timeline
+        .fromTo(leaf, 2, {
+          alpha: 0,
+        }, {
+          alpha: 1,
+          delay: 1.25 + Math.random() * 3,
+          ease: Back.easeOut,
+        }, 'enter-kitchen+=3')
     })
   }
 
@@ -172,6 +173,10 @@ class Plant extends React.Component {
       </g>
     )
   }
+}
+
+Plant.defaultProps = {
+  timeline: undefined,
 }
 
 export default Plant

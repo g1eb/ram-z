@@ -1,15 +1,15 @@
 import React from 'react'
-import {TweenMax, Power2} from 'gsap'
+import {Power2} from 'gsap'
 
 class Pot extends React.Component {
 
   componentDidMount() {
-    TweenMax.from('.pot', 1, {
-      alpha: 0,
-      x: -150,
-      delay: 1.5,
-      ease: Power2.easeOut,
-    })
+    this.props.timeline
+      .from('.pot', 1, {
+        alpha: 0,
+        x: -150,
+        ease: Power2.easeOut,
+      }, 'enter-kitchen+=7.5')
   }
 
   render() {
@@ -41,6 +41,10 @@ class Pot extends React.Component {
       </g>
     )
   }
+}
+
+Pot.defaultProps = {
+  timeline: undefined,
 }
 
 export default Pot

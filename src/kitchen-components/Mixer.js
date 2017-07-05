@@ -1,15 +1,15 @@
 import React from 'react'
-import {TweenMax, Back} from 'gsap'
+import {Back} from 'gsap'
 
 class Mixer extends React.Component {
 
   componentDidMount() {
-    TweenMax.from('.mixer', 1, {
-      alpha: 0,
-      x: 400,
-      delay: 1,
-      ease: Back.easeOut,
-    })
+    this.props.timeline
+      .from('.mixer', 1, {
+        alpha: 0,
+        x: 400,
+        ease: Back.easeOut,
+      }, 'enter-kitchen+=1.75')
   }
 
   render() {
@@ -40,6 +40,10 @@ class Mixer extends React.Component {
       </g>
     )
   }
+}
+
+Mixer.defaultProps = {
+  timeline: undefined,
 }
 
 export default Mixer

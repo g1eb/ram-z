@@ -1,15 +1,15 @@
 import React from 'react'
-import {TweenMax, Back} from 'gsap'
+import {Back} from 'gsap'
 
 class SaltShaker extends React.Component {
 
   componentDidMount() {
-    TweenMax.from('.salt-shaker', 0.5, {
-      alpha: 0,
-      y: 250,
-      delay: 1.5,
-      ease: Back.easeOut,
-    })
+    this.props.timeline
+      .from('.salt-shaker', 0.5, {
+        alpha: 0,
+        y: 250,
+        ease: Back.easeOut,
+      }, 'enter-kitchen+=3')
   }
 
   render() {
@@ -21,6 +21,10 @@ class SaltShaker extends React.Component {
       </g>
     )
   }
+}
+
+SaltShaker.defaultProps = {
+  timeline: undefined,
 }
 
 export default SaltShaker

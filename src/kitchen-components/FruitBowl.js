@@ -1,15 +1,15 @@
 import React from 'react'
-import {TweenMax, Bounce} from 'gsap'
+import {Bounce} from 'gsap'
 
 class FruitBowl extends React.Component {
 
   componentDidMount() {
-    TweenMax.from('.fruit-bowl', 0.5, {
-      alpha: 0,
-      y: 100,
-      delay: 1,
-      ease: Bounce.easeOut,
-    })
+    this.props.timeline
+      .from('.fruit-bowl', 0.5, {
+        alpha: 0,
+        y: 100,
+        ease: Bounce.easeOut,
+      }, 'enter-kitchen+=3')
   }
 
   render() {
@@ -62,6 +62,10 @@ class FruitBowl extends React.Component {
       </g>
     )
   }
+}
+
+FruitBowl.defaultProps = {
+  timeline: undefined,
 }
 
 export default FruitBowl

@@ -1,15 +1,15 @@
 import React from 'react'
-import {TweenMax, Power2} from 'gsap'
+import {Power2} from 'gsap'
 
 class Jar extends React.Component {
 
   componentDidMount() {
-    TweenMax.from('.jar', 0.5, {
-      alpha: 0,
-      x: 1000,
-      delay: 0.75,
-      ease: Power2.easeOut,
-    })
+    this.props.timeline
+      .from('.jar', 1, {
+        alpha: 0,
+        x: 1000,
+        ease: Power2.easeOut,
+      }, 'enter-kitchen+=3')
   }
 
   render() {
@@ -36,6 +36,10 @@ class Jar extends React.Component {
       </g>
     )
   }
+}
+
+Jar.defaultProps = {
+  timeline: undefined,
 }
 
 export default Jar

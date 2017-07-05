@@ -1,15 +1,15 @@
 import React from 'react'
-import {TweenMax, Back} from 'gsap'
+import {Back} from 'gsap'
 
 class Bottle extends React.Component {
 
   componentDidMount() {
-    TweenMax.from('.bottle', 1, {
-      alpha: 0,
-      x: 250,
-      delay: 2,
-      ease: Back.easeOut,
-    })
+    this.props.timeline
+      .from('.bottle', 1, {
+        alpha: 0,
+        x: 250,
+        ease: Back.easeOut,
+      }, 'enter-kitchen+=6.5')
   }
 
   render() {
@@ -23,6 +23,10 @@ class Bottle extends React.Component {
       </g>
     )
   }
+}
+
+Bottle.defaultProps = {
+  timeline: undefined,
 }
 
 export default Bottle

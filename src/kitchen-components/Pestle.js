@@ -1,15 +1,15 @@
 import React from 'react'
-import {TweenMax, Back} from 'gsap'
+import {Back} from 'gsap'
 
 class Pestle extends React.Component {
 
   componentDidMount() {
-    TweenMax.from('.pestle', 1, {
-      alpha: 0,
-      x: 300,
-      delay: 1.5,
-      ease: Back.easeOut,
-    })
+    this.props.timeline
+      .from('.pestle', 1, {
+        alpha: 0,
+        x: 300,
+        ease: Back.easeOut,
+      }, 'enter-kitchen+=5')
   }
 
   render() {
@@ -37,6 +37,10 @@ class Pestle extends React.Component {
       </g>
     )
   }
+}
+
+Pestle.defaultProps = {
+  timeline: undefined,
 }
 
 export default Pestle

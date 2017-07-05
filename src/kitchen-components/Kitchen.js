@@ -39,31 +39,31 @@ class Kitchen extends React.Component {
   render() {
     return (
       <g className="kitchen">
-        <Wall />
-        <Floor />
+        <Wall timeline={this.timeline} />
+        <Floor timeline={this.timeline} />
         <Window timeline={this.timeline} />
         <Clock timeline={this.timeline} />
-        <Cabinets />
-        <Oven />
-        <Counter />
-        <Sink />
-        <Stove />
-        <Hood />
-        <Board />
-        <Jar />
-        <Plant />
-        <Knives />
-        <FruitBowl />
-        <SaltShaker />
-        <PepperShaker />
-        <Mixer />
-        <Pestle />
-        <Pepper />
-        <Bottle />
-        <Oil />
-        <Pot />
-        <EspressoMaker />
-        <CuttingBoard />
+        <Cabinets timeline={this.timeline} />
+        <Oven timeline={this.timeline} />
+        <Counter timeline={this.timeline} />
+        <Sink timeline={this.timeline} />
+        <Stove timeline={this.timeline} />
+        <Hood timeline={this.timeline} />
+        <Board timeline={this.timeline} />
+        <Jar timeline={this.timeline} />
+        <Plant timeline={this.timeline} />
+        <Knives timeline={this.timeline} />
+        <FruitBowl timeline={this.timeline} />
+        <SaltShaker timeline={this.timeline} />
+        <PepperShaker timeline={this.timeline} />
+        <Mixer timeline={this.timeline} />
+        <Pestle timeline={this.timeline} />
+        <Pepper timeline={this.timeline} />
+        <Bottle timeline={this.timeline} />
+        <Oil timeline={this.timeline} />
+        <Pot timeline={this.timeline} />
+        <EspressoMaker timeline={this.timeline} />
+        <CuttingBoard timeline={this.timeline} />
       </g>
     )
   }

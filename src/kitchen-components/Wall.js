@@ -1,17 +1,18 @@
 import React from 'react'
-import {TweenMax, Back} from 'gsap'
+import {Back} from 'gsap'
 
 class Wall extends React.Component {
 
   componentDidMount() {
     document.querySelectorAll('.wall .tile').forEach((tile) => {
-      TweenMax.fromTo(tile, 2, {
-        alpha: 0,
-      }, {
-        alpha: 0.5 + Math.random() * 0.5,
-        delay: Math.random() * 2,
-        ease: Back.easeOut,
-      })
+      this.props.timeline
+        .fromTo(tile, 2, {
+          alpha: 0,
+        }, {
+          alpha: 0.5 + Math.random() * 0.5,
+          delay: Math.random() * 2,
+          ease: Back.easeOut,
+        }, 'enter-kitchen')
     })
   }
 
@@ -1067,6 +1068,10 @@ class Wall extends React.Component {
       </g>
     )
   }
+}
+
+Wall.defaultProps = {
+  timeline: undefined,
 }
 
 export default Wall

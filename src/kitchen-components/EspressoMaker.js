@@ -1,21 +1,20 @@
 import React from 'react'
-import {TweenMax, Back, Bounce} from 'gsap'
+import {Back, Bounce} from 'gsap'
 
 class EspressoMaker extends React.Component {
 
   componentDidMount() {
-    TweenMax.from('.espresso-maker', 1, {
-      alpha: 0,
-      x: 100,
-      delay: 2.5,
-      ease: Back.easeOut,
-    })
-    TweenMax.from('.espresso-maker .lid', 0.5, {
-      alpha: 0,
-      y: -50,
-      delay: 2.5,
-      ease: Bounce.easeOut,
-    })
+    this.props.timeline
+      .from('.espresso-maker', 1, {
+        alpha: 0,
+        x: 100,
+        ease: Back.easeOut,
+      }, 'enter-kitchen+=8')
+      .from('.espresso-maker .lid', 0.5, {
+        alpha: 0,
+        y: -50,
+        ease: Bounce.easeOut,
+      }, 'enter-kitchen+=8.25')
   }
 
   render() {
@@ -46,6 +45,10 @@ class EspressoMaker extends React.Component {
       </g>
     )
   }
+}
+
+EspressoMaker.defaultProps = {
+  timeline: undefined,
 }
 
 export default EspressoMaker

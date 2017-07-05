@@ -1,32 +1,30 @@
 import React from 'react'
-import {TweenMax, Back, Bounce} from 'gsap'
+import {Back, Bounce} from 'gsap'
 
 class CuttingBoard extends React.Component {
 
   componentDidMount() {
-    TweenMax.from('.cutting-board .board', 0.5, {
-      alpha: 0,
-      x: 0,
-      delay: 2,
-      ease: Back.easeOut,
-    })
-    TweenMax.from('.cutting-board .sausage', 0.5, {
-      alpha: 0,
-      delay: 2.5,
-      ease: Back.easeOut,
-    })
-    TweenMax.from('.cutting-board .chefs-knife', 0.5, {
-      alpha: 0,
-      x: 100,
-      delay: 3,
-      ease: Back.easeOut,
-    })
-    TweenMax.staggerFrom('.cutting-board .slice', 1, {
-      alpha: 0,
-      y: -100,
-      delay: 2.5,
-      ease: Bounce.easeOut,
-    }, 0.2)
+    this.props.timeline
+      .from('.cutting-board .board', 0.5, {
+        alpha: 0,
+        x: 0,
+        ease: Back.easeOut,
+      }, 'enter-kitchen+=3.5')
+      .from('.cutting-board .sausage', 0.5, {
+        alpha: 0,
+        x: 250,
+        ease: Back.easeOut,
+      }, 'enter-kitchen+=4')
+      .from('.cutting-board .chefs-knife', 0.5, {
+        alpha: 0,
+        x: 100,
+        ease: Back.easeOut,
+      }, 'enter-kitchen+=4.5')
+      .staggerFrom('.cutting-board .slice', 1, {
+        alpha: 0,
+        y: -100,
+        ease: Bounce.easeOut,
+      }, 0.2, 'enter-kitchen+=4.75')
   }
 
   render() {
@@ -154,6 +152,10 @@ class CuttingBoard extends React.Component {
       </g>
     )
   }
+}
+
+CuttingBoard.defaultProps = {
+  timeline: undefined,
 }
 
 export default CuttingBoard

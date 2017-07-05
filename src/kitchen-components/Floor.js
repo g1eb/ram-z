@@ -1,15 +1,16 @@
 import React from 'react'
-import {TweenMax, Power2} from 'gsap'
+import {Power2} from 'gsap'
 
 class Floor extends React.Component {
 
   componentDidMount() {
     document.querySelectorAll('.floor .tile').forEach((tile) => {
-      TweenMax.from(tile, 1, {
-        alpha: 0,
-        ease: Power2.easeOut,
-        delay: Math.random() * 1,
-      })
+      this.props.timeline
+        .from(tile, 1, {
+          alpha: 0,
+          ease: Power2.easeOut,
+          delay: Math.random() * 1,
+        }, 'enter-kitchen')
     })
   }
 
@@ -131,6 +132,10 @@ class Floor extends React.Component {
       </g>
     )
   }
+}
+
+Floor.defaultProps = {
+  timeline: undefined,
 }
 
 export default Floor

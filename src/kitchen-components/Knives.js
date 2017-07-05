@@ -1,19 +1,18 @@
 import React from 'react'
-import {TweenMax, Back} from 'gsap'
+import {Back} from 'gsap'
 
 class Knives extends React.Component {
 
   componentDidMount() {
-    TweenMax.from('.knives', 1, {
-      alpha: 0,
-      delay: 0.75,
-    })
-    TweenMax.staggerFrom('.knives g', 1, {
-      alpha: 0,
-      y: -100,
-      delay: 1,
-      ease: Back.easeOut,
-    }, 0.20)
+    this.props.timeline
+      .from('.knives', 1, {
+        alpha: 0,
+      }, 'enter-kitchen+=2')
+      .staggerFrom('.knives g', 1, {
+        alpha: 0,
+        y: -100,
+        ease: Back.easeOut,
+      }, 0.20, 'enter-kitchen+=2.5')
   }
 
   render() {
@@ -57,6 +56,10 @@ class Knives extends React.Component {
       </g>
     )
   }
+}
+
+Knives.defaultProps = {
+  timeline: undefined,
 }
 
 export default Knives
