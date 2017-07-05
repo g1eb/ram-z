@@ -111,7 +111,7 @@ class Animations {
       tl.add(new LookLeft().timeline.play(), '-=0.25')
       tl.to('.chef .head', 0.25, {
         x: '+=50',
-        rotation: 10,
+        rotation: 5,
         transformOrigin: '50% 50%',
         ease: Back.easeOut,
       })
