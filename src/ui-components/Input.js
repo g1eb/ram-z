@@ -19,8 +19,14 @@ class Input extends React.Component {
   render() {
     return (
       <g className="input">
-        <foreignObject x="75" y="400" width="900" height="600">
-          <div xmlns="http://www.w3.org/1999/xhtml" style={{'opacity': this.props.active ? 1 : 0}}>
+        <foreignObject x="75" y="400" width="900" height="650">
+          <div xmlns="http://www.w3.org/1999/xhtml"
+            style={{
+              'display': this.props.active ? 'block' : 'none',
+              'height': '650px',
+              'overflow': 'auto',
+              'paddingBottom': '50px',
+            }}>
             {this.renderActions()}
           </div>
         </foreignObject>
