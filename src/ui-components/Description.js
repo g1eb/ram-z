@@ -4,9 +4,10 @@ import {TweenMax, Back, Power2} from 'gsap'
 class Description extends React.Component {
 
   componentDidMount() {
-    TweenMax.from('.disclaimer', 0.5, {
+    TweenMax.from('.disclaimer', 1, {
       alpha: 0,
       y: -500,
+      delay: 2,
       ease: Back.easeOut,
     })
   }
