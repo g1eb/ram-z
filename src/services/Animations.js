@@ -279,6 +279,7 @@ class Animations {
   stopIdleAnimation() {
     if ( !!this.idleAnimation ) {
       this.idleAnimation.kill()
+      new ResetPosition().play()
     }
   }
 
