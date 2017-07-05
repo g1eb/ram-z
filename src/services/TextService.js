@@ -77,7 +77,7 @@ class TextService {
 
     this.currentObject = [
       'uhhm.. i already have that',
-      'do you mean this thing right here?',
+      'do you mean this thing     right here?',
       'i\'ve got it right here',
     ]
 
@@ -91,6 +91,17 @@ class TextService {
       'error.. does not compute..',
       'error.. i don\'t understand',
       'i\'m sorry what now?',
+    ]
+
+    this.retryQuestions = [
+      'try again, please',
+      'could you try that again?',
+    ]
+
+    this.nextQuestions = [
+      'what should i do next?',
+      'okay, what\'s next?',
+      'i\'m done, now what?',
     ]
   }
 
@@ -118,13 +129,13 @@ class TextService {
         reject({
           action: 'confused',
           message: this.getResponse('other object'),
-          question: 'Can you please try again?!',
+          question: this.getQuestion('retry'),
         })
       } else {
         reject({
           action: 'shake head',
           message: this.getResponse('other object'),
-          question: 'Can you please try again?!',
+          question: this.getQuestion('retry'),
         })
       }
     }
@@ -133,16 +144,16 @@ class TextService {
   checkGetActions(object, resolve, reject) {
     if ( !!this.holdingObject ) {
       if ( this.holdingObject === object ) {
-        resolve({
+        reject({
           action: 'shake head',
-          message: this.getResponse('holding object'),
-          question: 'What should I with it?',
+          message: this.getResponse('current object'),
+          question: this.getQuestion('use object', object),
         })
       } else {
         reject({
           action: 'shake head',
           message: this.getResponse('other object'),
-          question: 'What should i do with it?',
+          question: this.getQuestion('use object', this.holdingObject),
         })
       }
     } else {
@@ -150,7 +161,7 @@ class TextService {
       resolve({
         action: `get ${object}`,
         message: this.getResponse('confirmation'),
-        question: 'What should i do next?',
+        question: this.getQuestion('next'),
       })
     }
   }
@@ -162,20 +173,20 @@ class TextService {
         resolve({
           action: `put ${object}`,
           message: this.getResponse('confirmation'),
-          question: 'What should i do next?',
+          question: this.getQuestion('next'),
         })
       } else {
         reject({
           action: 'shake head',
           message: this.getResponse('other object'),
-          question: 'What should i do with it?',
+          question: this.getQuestion('use object', object),
         })
       }
     } else {
       reject({
         action: 'confused',
         message: this.getResponse('empty hands'),
-        question: 'How can i get it?',
+        question: this.getQuestion('get object', object),
       })
     }
   }
@@ -185,13 +196,13 @@ class TextService {
       reject({
         action: !!this.holdingObject ? 'shake head' : 'confused',
         message: this.getResponse('error'),
-        question: `What do i do with the ${object}?`,
+        question: this.getQuestion('use object', object),
       })
     } else {
       reject({
         action: !!this.holdingObject ? 'shake head' : 'confused',
         message: this.getResponse('error'),
-        question: 'Could you try that again?',
+        question: this.getQuestion('retry'),
       })
     }
   }
@@ -211,6 +222,21 @@ class TextService {
     }
     if ( type === 'error' ) {
       return this.errorMessages[Math.floor(Math.random() * this.errorMessages.length)]
+    }
+  }
+
+  getQuestion(type, object) {
+    if ( type === 'retry' ) {
+      return this.retryQuestions[Math.floor(Math.random() * this.retryQuestions.length)]
+    }
+    if ( type === 'use object' ) {
+      return `what should i do with      ${object ? 'the ' + object : 'it'}?`
+    }
+    if ( type === 'get object' ) {
+      return `where can i get ${object ? 'the ' + object : 'it'}?`
+    }
+    if ( type === 'next' ) {
+      return this.nextQuestions[Math.floor(Math.random() * this.nextQuestions.length)]
     }
   }
 }
