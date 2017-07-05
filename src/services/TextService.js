@@ -68,6 +68,30 @@ class TextService {
       'brrrrr brbrbr..',
       '!@#$!@#$!@#',
     ]
+
+    this.emptyHands = [
+      'i don\'t think i have that',
+      'maybe i can get that       somewhere',
+      'yeah, i\'ve seen that around here somewhere',
+    ]
+
+    this.currentObject = [
+      'uhhm.. i already have that',
+      'do you mean this thing right here?',
+      'i\'ve got it right here',
+    ]
+
+    this.otherObjects = [
+      'err.. i\'m already holding  something else',
+      'err.. i can\'t do two things at once',
+      'i\'m busy with something    else right now',
+    ]
+
+    this.errorMessages = [
+      'error.. does not compute..',
+      'error.. i don\'t understand',
+      'i\'m sorry what now?',
+    ]
   }
 
   process(input) {
@@ -93,13 +117,13 @@ class TextService {
       if ( !this.holdingObject ) {
         reject({
           action: 'confused',
-          message: 'err.. i can only hold one  item at the time',
+          message: this.getResponse('other object'),
           question: 'Can you please try again?!',
         })
       } else {
         reject({
           action: 'shake head',
-          message: 'err.. i can only hold one  item at the time',
+          message: this.getResponse('other object'),
           question: 'Can you please try again?!',
         })
       }
@@ -111,13 +135,13 @@ class TextService {
       if ( this.holdingObject === object ) {
         resolve({
           action: 'shake head',
-          message: 'uhhm.. i already have that',
+          message: this.getResponse('holding object'),
           question: 'What should I with it?',
         })
       } else {
         reject({
           action: 'shake head',
-          message: 'error.. i\'m already holding a different object',
+          message: this.getResponse('other object'),
           question: 'What should i do with it?',
         })
       }
@@ -143,14 +167,14 @@ class TextService {
       } else {
         reject({
           action: 'shake head',
-          message: 'error.. i\'m already holding a different object',
+          message: this.getResponse('other object'),
           question: 'What should i do with it?',
         })
       }
     } else {
       reject({
         action: 'confused',
-        message: 'i don\'t think i have that',
+        message: this.getResponse('empty hands'),
         question: 'How can i get it?',
       })
     }
@@ -160,13 +184,13 @@ class TextService {
     if ( !!object ) {
       reject({
         action: !!this.holdingObject ? 'shake head' : 'confused',
-        message: 'errr.. i don\'t understand..',
+        message: this.getResponse('error'),
         question: `What do i do with the ${object}?`,
       })
     } else {
       reject({
         action: !!this.holdingObject ? 'shake head' : 'confused',
-        message: 'errr.. does not compute..',
+        message: this.getResponse('error'),
         question: 'Could you try that again?',
       })
     }
@@ -175,6 +199,18 @@ class TextService {
   getResponse(type) {
     if ( type === 'confirmation' ) {
       return this.confirmations[Math.floor(Math.random() * this.confirmations.length)]
+    }
+    if ( type === 'current object' ) {
+      return this.currentObject[Math.floor(Math.random() * this.currentObject.length)]
+    }
+    if ( type === 'other object' ) {
+      return this.otherObjects[Math.floor(Math.random() * this.otherObjects.length)]
+    }
+    if ( type === 'empty hands' ) {
+      return this.emptyHands[Math.floor(Math.random() * this.emptyHands.length)]
+    }
+    if ( type === 'error' ) {
+      return this.errorMessages[Math.floor(Math.random() * this.errorMessages.length)]
     }
   }
 }
