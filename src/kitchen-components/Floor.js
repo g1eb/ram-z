@@ -10,7 +10,7 @@ class Floor extends React.Component {
           alpha: 0,
           ease: Power2.easeOut,
           delay: Math.random() * 1,
-        }, 'enter-kitchen')
+        }, 'enter-kitchen+=0.25')
     })
   }
 

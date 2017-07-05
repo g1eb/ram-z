@@ -8,7 +8,7 @@ class Counter extends React.Component {
       .from('.counter', 1, {
         alpha: 0,
         ease: Power2.easeOut,
-      }, 'enter-kitchen')
+      }, 'enter-kitchen+=0.15')
   }
 
   render() {

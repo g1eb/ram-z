@@ -12,7 +12,7 @@ class Wall extends React.Component {
           alpha: 0.5 + Math.random() * 0.5,
           delay: Math.random() * 2,
           ease: Back.easeOut,
-        }, 'enter-kitchen')
+        }, 'enter-kitchen+=0.1')
     })
   }
 
