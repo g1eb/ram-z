@@ -49,10 +49,10 @@ class Description extends React.Component {
           fillOpacity="0.75"
         />
         <text
-          x="1090"
+          x="1100"
           y="300"
           fill="#555"
-          fontSize="100">
+          fontSize="75">
           Description
         </text>
         <rect

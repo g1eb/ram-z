@@ -37,8 +37,7 @@ class Chat extends React.Component {
         x={275 + 30 * (i - (27 * Math.floor(i / 27))) }
         y={200 + (55 * (3 - Math.ceil(arr.length / 27))) + 75 * Math.floor(i / 27)}
         fill="#555"
-        fontSize="50"
-        fontFamily="monospace">
+        fontSize="50">
         {s}
       </text>
     })

@@ -1,5 +1,3 @@
-@import url(https://fonts.googleapis.com/css?family=Ubuntu);
-
 *,
 *:before,
 *:after {
@@ -12,7 +10,7 @@ html, body {
   margin: 0;
   padding: 0;
   overflow: hidden;
-  font-family: Ubuntu, sans-serif;
+  font-family: monospace, sans-serif;
 }
 
 svg {
@@ -26,6 +24,7 @@ input[type="text"] {
   padding: 15px;
   color: #555;
   background: rgba(255, 255, 255, 0.5);
+  font-family: monospace, sans-serif;
   border: 2px solid #555;
   outline: none;
   -webkit-box-shadow: none;
