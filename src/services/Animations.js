@@ -90,7 +90,7 @@ class Animations {
       tl.add(new RaiseRightHand().timeline.timeScale(2).play(), '-=0.35')
       tl.add(new RestRightHand().timeline.timeScale(1).play(), '-=0.15')
       tl.add(new RestLeftHand().timeline.timeScale(1).play(), '-=0.25')
-      tl.add(new MoveDown().timeline.play(), '-=2')
+      tl.add(new MoveDown().timeline.timeScale(2).play(), '-=2')
     }
 
     if ( action === 'talk' ) {
