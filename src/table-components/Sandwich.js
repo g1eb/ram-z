@@ -5,10 +5,9 @@ class Sandwich extends React.Component {
 
   componentDidMount() {
     this.props.timeline
-      .from('.sandwich', 1, {
+      .set('.sandwich', {
         alpha: 0,
-        ease: Power2.easeOut,
-      }, 'enter-table+=4')
+      }, 'enter-kitchen')
   }
 
   render() {
