@@ -44,11 +44,10 @@ class Table extends React.Component {
         <Platter timeline={this.timeline} />
         <Bread timeline={this.timeline} />
         <Sandwich
-          timeline={this.timeline}
           breadSlices={this.props.breadSlices}
           cheeseSlices={this.props.cheeseSlices}
           hamSlices={this.props.hamSlices} />
-        <GrilledSandwich timeline={this.timeline} />
+        <GrilledSandwich />
         <BreadSlice />
         <CheeseSlice />
         <HamSlice />

@@ -1,14 +1,6 @@
 import React from 'react'
-import {Power2} from 'gsap'
 
 class Sandwich extends React.Component {
-
-  componentDidMount() {
-    this.props.timeline
-      .set('.sandwich', {
-        alpha: 0,
-      }, 'enter-kitchen')
-  }
 
   render() {
     return (
@@ -114,7 +106,6 @@ class Sandwich extends React.Component {
 }
 
 Sandwich.defaultProps = {
-  timeline: undefined,
   breadSlices: 0,
   cheeseSlices: 0,
   hamSlices: 0,
