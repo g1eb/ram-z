@@ -11,6 +11,7 @@ class Input extends React.Component {
           key={i}
           index={i}
           activeIndex={this.props.activeIndex}
+          onSwitch={this.props.switchTo}
           onSubmit={this.props.process} />
       )
     })
@@ -37,6 +38,7 @@ class Input extends React.Component {
 
 Input.defaultProps = {
   process: undefined,
+  switchTo: undefined,
   actions: [],
   active: false,
   activeIndex: 0,

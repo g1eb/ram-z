@@ -18,6 +18,12 @@ class InputField extends React.Component {
     if ( event.keyCode === 13 ) {
       this.props.onSubmit(this.props.index, event.target.value)
     }
+    if ( event.keyCode === 38 ) {
+      this.props.onSwitch(this.props.index - 1)
+    }
+    if ( event.keyCode === 40 ) {
+      this.props.onSwitch(this.props.index + 1)
+    }
   }
 
   handleOnMouseDown() {
@@ -51,6 +57,7 @@ class InputField extends React.Component {
 
 InputField.defaultProps = {
   onSubmit: undefined,
+  onSwitch: undefined,
   activeIndex: 0,
   index: 0,
 }
