@@ -42,7 +42,7 @@ class InputField extends React.Component {
           ref={(input) => { this.input = input }}
           onClick={() => this.props.onSwitch(this.props.index)}
           onKeyUp={this.handleOnKeyUp.bind(this)} />
-        <button type="button"
+        <button type="button" tabIndex="-1"
           onMouseDown={this.handleOnMouseDown.bind(this)}>▶</button>
       </div>
     )
