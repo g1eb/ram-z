@@ -10,7 +10,7 @@ class Input extends React.Component {
         <InputField
           key={i}
           index={i}
-          activeIndex={this.props.activeIndex}
+          active={i === this.props.activeIndex}
           onSwitch={this.props.switchTo}
           onSubmit={this.props.process} />
       )

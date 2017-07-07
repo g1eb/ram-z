@@ -3,13 +3,13 @@ import React from 'react'
 class InputField extends React.Component {
 
   componentDidMount() {
-    if ( this.props.index === this.props.activeIndex ) {
+    if ( this.props.active ) {
       this.input.focus()
     }
   }
 
   componentDidUpdate() {
-    if ( this.props.index === this.props.activeIndex ) {
+    if ( this.props.active ) {
       this.input.focus()
     }
   }
@@ -31,7 +31,7 @@ class InputField extends React.Component {
   }
 
   renderButton() {
-    if ( this.props.index === this.props.activeIndex ) {
+    if ( this.props.active ) {
       return (
         <button type="button"
           onMouseDown={this.handleOnMouseDown.bind(this)}>▶</button>
@@ -44,8 +44,8 @@ class InputField extends React.Component {
       <div>
         <input type="text"
           style={{
-            'height': `${this.props.index === this.props.activeIndex ? 100 : 50}px`,
-            'fontSize': `${this.props.index === this.props.activeIndex ? 50 : 30}px`,
+            'height': `${ this.props.active ? 75 : 50}px`,
+            'fontSize': `${ this.props.active ? 40 : 30}px`,
           }}
           ref={(input) => { this.input = input }}
           onClick={() => this.props.onSwitch(this.props.index)}
@@ -59,7 +59,7 @@ class InputField extends React.Component {
 InputField.defaultProps = {
   onSubmit: undefined,
   onSwitch: undefined,
-  activeIndex: 0,
+  active: false,
   index: 0,
 }
 
