@@ -48,6 +48,7 @@ class InputField extends React.Component {
             'fontSize': `${this.props.index === this.props.activeIndex ? 50 : 30}px`,
           }}
           ref={(input) => { this.input = input }}
+          onClick={() => this.props.onSwitch(this.props.index)}
           onKeyUp={this.handleOnKeyUp.bind(this)} />
           {this.renderButton()}
       </div>
