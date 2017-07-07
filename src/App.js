@@ -106,17 +106,6 @@ class App extends React.Component {
     }, 8000)
   }
 
-  play() {
-    this.setState({
-      input: false,
-    })
-    this.animations.play(this.ts.queue).then(() => {
-      this.setState({
-        input: true,
-      })
-    })
-  }
-
   updateSlices(action) {
     if ( action === 'put cheese' ) {
       window.setTimeout(() => {
