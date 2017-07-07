@@ -1,5 +1,7 @@
 import React from 'react'
 
+import '../styles/input-field.css'
+
 class InputField extends React.Component {
 
   componentDidMount() {
@@ -41,22 +43,11 @@ class InputField extends React.Component {
 
   render() {
     return (
-      <div className="input-field">
-        <span className="line-number"
-          style={{
-            'height': `${ this.props.active ? 75 : 50}px`,
-            'fontSize': `${ this.props.active ? 40 : 30}px`,
-            'lineHeight': `${ this.props.active ? 40 : 30}px`,
-            'padding': `${ this.props.active ? 20 : 15}px 15px`,
-          }}>
+      <div className={'input-field ' + (this.props.active ? 'active' : '')}>
+        <span className="line-number">
           {this.props.index}
         </span>
         <input type="text"
-          style={{
-            'height': `${ this.props.active ? 75 : 50}px`,
-            'fontSize': `${ this.props.active ? 40 : 30}px`,
-            'lineHeight': `${ this.props.active ? 40 : 30}px`,
-          }}
           ref={(input) => { this.input = input }}
           onClick={() => this.props.onSwitch(this.props.index)}
           onKeyUp={this.handleOnKeyUp.bind(this)} />
