@@ -4,15 +4,15 @@ import InputField from './InputField'
 
 class Input extends React.Component {
 
-  submit(i) {
-    return (input) => {
-      return this.props.process(i, input)
-    }
-  }
-
-  renderActions() {
+  renderInputFields() {
     return this.props.actions.map((action, i) => {
-      return <InputField key={i} onSubmit={this.submit(i)} />
+      return (
+        <InputField
+          key={i}
+          index={i}
+          activeIndex={this.props.activeIndex}
+          onSubmit={this.props.process} />
+      )
     })
   }
 
@@ -27,7 +27,7 @@ class Input extends React.Component {
               'overflow': 'auto',
               'paddingBottom': '50px',
             }}>
-            {this.renderActions()}
+            {this.renderInputFields()}
           </div>
         </foreignObject>
       </g>
@@ -37,8 +37,9 @@ class Input extends React.Component {
 
 Input.defaultProps = {
   process: undefined,
-  active: false,
   actions: [],
+  active: false,
+  activeIndex: 0,
 }
 
 export default Input

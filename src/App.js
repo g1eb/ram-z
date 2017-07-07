@@ -23,6 +23,7 @@ class App extends React.Component {
     this.state = {
       init: false,
       input: false,
+      currentAction: 0,
       message: '',
       actions: [{input: ''}],
       cheeseSlices: 0,
@@ -63,6 +64,7 @@ class App extends React.Component {
 
     window.setTimeout(() => {
       this.setState({
+        actions: [{input: ''}],
         input: true,
       })
     }, 12000)
@@ -190,6 +192,7 @@ class App extends React.Component {
             <Chat text={this.state.message} />
             <Input
               active={this.state.input}
+              activeIndex={this.state.currentAction}
               actions={this.state.actions}
               process={this.process.bind(this)} />
           </g>

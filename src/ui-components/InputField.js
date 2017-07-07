@@ -6,17 +6,19 @@ class InputField extends React.Component {
     super(props)
 
     this.state = {
-      active: true,
+      active: false,
     }
   }
 
   componentDidMount() {
-    this.input.focus()
+    if ( this.props.index === this.props.activeIndex ) {
+      this.input.focus()
+    }
   }
 
   handleOnKeyUp(event) {
     if ( event.keyCode === 13 ) {
-      this.props.onSubmit(event.target.value)
+      this.props.onSubmit(this.props.index, event.target.value)
     }
   }
 
@@ -33,7 +35,7 @@ class InputField extends React.Component {
   }
 
   handleOnMouseDown() {
-    this.props.onSubmit(this.input.value)
+    this.props.onSubmit(this.props.index, this.input.value)
   }
 
   renderButton() {
@@ -69,6 +71,8 @@ class InputField extends React.Component {
 
 InputField.defaultProps = {
   onSubmit: undefined,
+  activeIndex: 0,
+  index: 0,
 }
 
 export default InputField
