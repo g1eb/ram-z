@@ -41,11 +41,21 @@ class InputField extends React.Component {
 
   render() {
     return (
-      <div>
+      <div className="input-field">
+        <span className="line-number"
+          style={{
+            'height': `${ this.props.active ? 75 : 50}px`,
+            'fontSize': `${ this.props.active ? 40 : 30}px`,
+            'lineHeight': `${ this.props.active ? 40 : 30}px`,
+            'padding': `${ this.props.active ? 20 : 15}px 15px`,
+          }}>
+          {this.props.index}
+        </span>
         <input type="text"
           style={{
             'height': `${ this.props.active ? 75 : 50}px`,
             'fontSize': `${ this.props.active ? 40 : 30}px`,
+            'lineHeight': `${ this.props.active ? 40 : 30}px`,
           }}
           ref={(input) => { this.input = input }}
           onClick={() => this.props.onSwitch(this.props.index)}
