@@ -1,0 +1,23 @@
+.chat {
+  position: absolute;
+  top: 0;
+  left: 3vw;
+  bottom: 5vh;
+  width: 45vw;
+  min-width: 500px;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.chat .output {}
+
+.chat .output .message {}
+
+.chat .output .message.user {}
+
+.chat .output .message.ramz {}
+
+.chat .input {}
+
+.chat .input::after {}
+
+.chat .input .button {}
