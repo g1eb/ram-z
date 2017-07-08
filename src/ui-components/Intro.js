@@ -1,5 +1,5 @@
 import React from 'react'
-import {TweenMax, Back} from 'gsap'
+import {TimelineMax, TweenMax, Back} from 'gsap'
 
 import '../styles/intro.css'
 
@@ -12,6 +12,21 @@ class Intro extends React.Component {
       delay: 2,
       ease: Back.easeOut,
     })
+
+    let tl = new TimelineMax({
+      delay: 3,
+      repeat: -1,
+      repeatDelay: 30,
+    })
+    tl
+      .to('.intro .button', 0.25, {
+        scale: 1.15,
+        ease: Back.easeOut,
+      })
+      .to('.intro .button', 0.25, {
+        scale: 1,
+        ease: Back.easeOut,
+      })
   }
 
   handleOnClick() {
