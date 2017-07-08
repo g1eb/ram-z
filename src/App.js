@@ -8,7 +8,7 @@ import TextService from './services/TextService'
 import Kitchen from './kitchen-components/Kitchen'
 import Table from './table-components/Table'
 import Chef from './chef-components/Chef'
-import Input from './ui-components/Input'
+import Chat from './ui-components/Chat'
 import Intro from './ui-components/Intro'
 
 // Styles
@@ -183,7 +183,7 @@ class App extends React.Component {
 
   renderChat() {
     if ( this.state.input ) {
-      return <Input onSubmit={this.process.bind(this)} />
+      return <Chat onNewMessage={this.process.bind(this)} />
     }
   }
 

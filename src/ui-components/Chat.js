@@ -26,7 +26,7 @@ class Chat extends React.Component {
 }
 
 Chat.defaultProps = {
-  onSubmit: undefined,
+  onNewMessage: undefined,
   messages: [],
 }
 
