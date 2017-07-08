@@ -8,7 +8,6 @@ import TextService from './services/TextService'
 import Kitchen from './kitchen-components/Kitchen'
 import Table from './table-components/Table'
 import Chef from './chef-components/Chef'
-import Chat from './ui-components/Chat'
 import Input from './ui-components/Input'
 import Intro from './ui-components/Intro'
 
