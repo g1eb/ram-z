@@ -1,6 +1,8 @@
 import React from 'react'
 import {TweenMax, Back} from 'gsap'
 
+import Output from './Output'
+
 import '../styles/chat.css'
 
 class Chat extends React.Component {
@@ -17,6 +19,7 @@ class Chat extends React.Component {
   render() {
     return (
       <div className="chat">
+        <Output messages={this.props.messages} />
       </div>
     )
   }

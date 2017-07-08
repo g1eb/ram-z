@@ -1,0 +1,11 @@
+.chat .output {
+  width: 100%;
+  height: 90%;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.chat .output .message {}
+
+.chat .output .message.user {}
+
+.chat .output .message.ramz {}
