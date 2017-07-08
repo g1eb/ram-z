@@ -1,34 +1,37 @@
 import React from 'react'
 
-import InputField from './InputField'
+import '../styles/input-field.css'
 
 class Input extends React.Component {
 
-  renderInputFields() {
-    return this.props.actions.map((action, i) => {
-      return (
-        <InputField
-          key={i}
-          index={i}
-          active={i === this.props.activeIndex}
-          onSwitch={this.props.switchTo}
-          onSubmit={this.props.process} />
-      )
-    })
+  componentDidMount() {
+    this.input.focus()
+  }
+
+  handleOnKeyUp(event) {
+    if ( event.keyCode === 13 ) {
+      this.props.onSubmit(this.props.index, event.target.value)
+    }
+  }
+
+  handleOnClick(event) {
+    this.input.focus()
+  }
+
+  handleOnMouseDown() {
+    this.props.onSubmit(this.props.index, this.input.innerText)
   }
 
   render() {
     return (
       <g className="input">
-        <foreignObject x="75" y="400" width="900" height="650">
-          <div xmlns="http://www.w3.org/1999/xhtml"
-            style={{
-              'display': this.props.active ? 'block' : 'none',
-              'height': '650px',
-              'overflow': 'auto',
-              'paddingBottom': '50px',
-            }}>
-            {this.renderInputFields()}
+        <foreignObject x="75" y="400" width="900" height="100">
+          <div className="input-group" xmlns="http://www.w3.org/1999/xhtml">
+            <div className="input" contentEditable
+              ref={(input) => { this.input = input }}
+              onClick={this.handleOnClick.bind(this)}
+              onKeyUp={this.handleOnKeyUp.bind(this)} />
+            <div className="button" onMouseDown={this.handleOnMouseDown.bind(this)}>▶</div>
           </div>
         </foreignObject>
       </g>
@@ -37,11 +40,7 @@ class Input extends React.Component {
 }
 
 Input.defaultProps = {
-  process: undefined,
-  switchTo: undefined,
-  actions: [],
-  active: false,
-  activeIndex: 0,
+  onSubmit: undefined,
 }
 
 export default Input
