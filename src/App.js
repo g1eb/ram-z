@@ -10,7 +10,7 @@ import Table from './table-components/Table'
 import Chef from './chef-components/Chef'
 import Chat from './ui-components/Chat'
 import Input from './ui-components/Input'
-import Description from './ui-components/Description'
+import Intro from './ui-components/Intro'
 
 // Styles
 import './styles/app.css'
@@ -21,7 +21,7 @@ class App extends React.Component {
     super(props)
 
     this.state = {
-      init: false,
+      intro: true,
       input: false,
       currentAction: 0,
       message: '',
@@ -41,7 +41,7 @@ class App extends React.Component {
 
   init() {
     this.setState({
-      init: true,
+      intro: false,
     })
 
     window.setTimeout(() => {
@@ -106,14 +106,6 @@ class App extends React.Component {
     }, 8000)
   }
 
-  switchTo(index) {
-    if ( index >= 0 && index < this.state.actions.length ) {
-      this.setState({
-        currentAction: index,
-      })
-    }
-  }
-
   updateSlices(action) {
     if ( action === 'put cheese' ) {
       window.setTimeout(() => {
@@ -174,9 +166,37 @@ class App extends React.Component {
     }
   }
 
+  renderIntro() {
+    if ( this.state.intro ) {
+      return <Intro onSubmit={this.init.bind(this)} />
+    }
+  }
+
+  renderChef() {
+    if ( !this.state.intro ) {
+      return (
+        <Chef>
+          <Table state={this.state.current} />
+        </Chef>
+      )
+    }
+  }
+
+  renderChat() {
+    if ( this.state.input ) {
+      return <Input onSubmit={this.process.bind(this)} />
+    }
+  }
+
   render() {
     return (
       <div>
+        <svg viewBox="0 0 1920 1080">
+          <Kitchen />
+          { this.renderChef() }
+        </svg>
+        { this.renderChat() }
+        { this.renderIntro() }
       </div>
     )
   }
