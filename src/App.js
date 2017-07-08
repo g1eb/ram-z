@@ -106,14 +106,6 @@ class App extends React.Component {
     }, 8000)
   }
 
-  switchTo(index) {
-    if ( index >= 0 && index < this.state.actions.length ) {
-      this.setState({
-        currentAction: index,
-      })
-    }
-  }
-
   updateSlices(action) {
     if ( action === 'put cheese' ) {
       window.setTimeout(() => {
@@ -174,6 +166,12 @@ class App extends React.Component {
     }
   }
 
+  renderInput() {
+    if ( this.state.input ) {
+      return <Input onSubmit={this.process.bind(this)} />
+    }
+  }
+
   render() {
     return (
       <g>
@@ -187,12 +185,7 @@ class App extends React.Component {
                 breadSlices={this.state.breadSlices} />
             </Chef>
             <Chat text={this.state.message} />
-            <Input
-              active={this.state.input}
-              activeIndex={this.state.currentAction}
-              actions={this.state.actions}
-              switchTo={this.switchTo.bind(this)}
-              process={this.process.bind(this)} />
+            { this.renderInput() }
           </g>
         ) : <Description onSubmit={this.init.bind(this)} /> }
       </g>

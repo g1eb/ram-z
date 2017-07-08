@@ -1,74 +1,59 @@
-.input-field {
-  position: relative;
-  margin: 2px;
+.input-group {
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.5);
 }
 
-.input-field .line-number {
-  position: absolute;
-  top: 15px;
-  left: 15px;
-  color: #111;
-  height: 50px;
-  font-size: 30px;
-  line-height: 30px;
-  pointer-events: none;
-  z-index: 0;
-}
-.input-field.active .line-number {
-  top: 23px;
-  height: 75px;
-  font-size: 40px;
-  line-height: 40px;
-}
-
-.input-field input[type="text"] {
+.input-group .input {
+  display: inline-block;
   position: relative;
-  width: 90%;
-  height: 50px;
-  padding: 8px 0 0 50px;
-  color: #555;
-  font-size: 30px;
-  line-height: 30px;
+  height: 100px;
+  font-size: 60px;
+  line-height: 100px;
+  padding-left: 25px;
+  padding-right: 50px;
+  margin-top: -50px;
+  cursor: none;
+  user-select: none;
+  color: transparent;
+  background: transparent;
+  text-shadow: 0 0 0 #000;
   font-family: monospace, sans-serif;
-  background: rgba(255, 255, 255, 0.5);
-  border: none;
-  outline: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   -webkit-box-shadow: none;
   -moz-box-shadow: none;
   box-shadow: none;
-  display: inline-block;
-  vertical-align: top;
-  z-index: 1;
-}
-.input-field.active input[type="text"] {
-  height: 75px;
-  font-size: 30px;
-  line-height: 30px;
+  outline: none;
+  border: none;
 }
 
-.input-field button {
-  position: relative;
+.input-group .input::after {
+  content: "";
+  position: absolute;
+  width: 30px;
+  top: 15px;
+  right: 15px;
+  bottom: 15px;
+  background-color: #555;
+}
+.input-group .input.active::after {
   display: none;
-  width: 9%;
-  height: 75px;
-  margin-left: 1%;
-  padding: 20px;
-  font-size: 50px;
-  line-height: 50px;
+}
+
+.input-group .input-background {
+}
+
+.input-group .button {
+  float: right;
   color: #555;
-  background: rgba(255, 255, 255, 0.5);
-  border: none;
-  outline: none;
-  -webkit-box-shadow: none;
-  -moz-box-shadow: none;
-  box-shadow: none;
-  vertical-align: middle;
-  cursor: pointer;
+  width: 100px;
+  height: 100px;
+  font-size: 90px;
+  text-align: center;
+
   transition: 0.25s all ease-out;
+  cursor: pointer;
 }
-.input-field button:hover {
-  background: rgba(144, 238, 144, 0.5);
-}
-.input-field.active button {
-  display: inline-block;
+.input-group .button:hover {
+  color: rgba(144, 238, 144, 0.5);
 }
