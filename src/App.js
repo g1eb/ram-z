@@ -176,26 +176,8 @@ class App extends React.Component {
 
   render() {
     return (
-      <g>
-        <Kitchen />
-        { !!this.state.init ? (
-          <g>
-            <Chef>
-              <Table
-                cheeseSlices={this.state.cheeseSlices}
-                hamSlices={this.state.hamSlices}
-                breadSlices={this.state.breadSlices} />
-            </Chef>
-            <Chat text={this.state.message} />
-            <Input
-              active={this.state.input}
-              activeIndex={this.state.currentAction}
-              actions={this.state.actions}
-              switchTo={this.switchTo.bind(this)}
-              process={this.process.bind(this)} />
-          </g>
-        ) : <Description onSubmit={this.init.bind(this)} /> }
-      </g>
+      <div>
+      </div>
     )
   }
 }
