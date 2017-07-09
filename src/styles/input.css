@@ -10,14 +10,17 @@
 
 .chat .input-group .input {
   display: inline-block;
-  position: relative;
-  height: 100px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  max-width: 90%;
+  overflow: hidden;
+  white-space: nowrap;
   font-size: 60px;
   line-height: 100px;
   padding-left: 25px;
   padding-right: 50px;
-  cursor: none;
-  user-select: none;
   color: transparent;
   background: transparent;
   text-shadow: 0 0 0 #555;
@@ -28,17 +31,19 @@
   -moz-box-shadow: none;
   box-shadow: none;
   outline: none;
+  cursor: none;
   border: none;
+  user-select: none;
+  pointer-events: none;
 }
 
 .chat .input-group .input::after {
   content: "";
   position: absolute;
   width: 30px;
-  top: 15px;
-  right: 15px;
-  bottom: 15px;
-  background-color: #555;
+  top: 15%;
+  bottom: 15%;
+  background-color: #999;
   animation: blink 1.5s linear 0s infinite;
 }
 .chat .input-group .input.active::after {
@@ -59,8 +64,8 @@
   right: 0;
   bottom: 0;
   width: 10%;
-  color: #555;
-  font-size: 85px;
+  color: #999;
+  font-size: 82px;
   text-align: center;
   transition: 0.25s all ease-out;
   cursor: pointer;
