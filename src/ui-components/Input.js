@@ -1,6 +1,6 @@
 import React from 'react'
 
-import '../styles/input-field.css'
+import '../styles/input.css'
 
 class Input extends React.Component {
 
@@ -24,17 +24,13 @@ class Input extends React.Component {
 
   render() {
     return (
-      <g className="input">
-        <foreignObject x="75" y="400" width="900" height="100">
-          <div className="input-group" xmlns="http://www.w3.org/1999/xhtml">
-            <div className="input" contentEditable
-              ref={(input) => { this.input = input }}
-              onClick={this.handleOnClick.bind(this)}
-              onKeyUp={this.handleOnKeyUp.bind(this)} />
-            <div className="button" onMouseDown={this.handleOnMouseDown.bind(this)}>▶</div>
-          </div>
-        </foreignObject>
-      </g>
+      <div className="input-group">
+        <div className="input" contentEditable
+          ref={(input) => { this.input = input }}
+          onClick={this.handleOnClick.bind(this)}
+          onKeyUp={this.handleOnKeyUp.bind(this)} />
+        <div className="button" onMouseDown={this.handleOnMouseDown.bind(this)}>▶</div>
+      </div>
     )
   }
 }

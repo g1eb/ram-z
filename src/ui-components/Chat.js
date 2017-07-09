@@ -2,6 +2,7 @@ import React from 'react'
 import {TweenMax, Back} from 'gsap'
 
 import Output from './Output'
+import Input from './Input'
 
 import '../styles/chat.css'
 
@@ -20,6 +21,7 @@ class Chat extends React.Component {
     return (
       <div className="chat">
         <Output messages={this.props.messages} />
+        <Input onSubmit={this.props.onNewMessage} />
       </div>
     )
   }

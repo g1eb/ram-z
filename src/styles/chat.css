@@ -6,9 +6,3 @@
   width: 45vw;
   min-width: 500px;
 }
-
-.chat .input {}
-
-.chat .input::after {}
-
-.chat .input .button {}
