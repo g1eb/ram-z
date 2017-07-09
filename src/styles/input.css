@@ -1,4 +1,4 @@
-.chat .input-group {
+.chat .input {
   overflow: hidden;
   position: absolute;
   left: 0;
@@ -8,68 +8,43 @@
   background: rgba(255, 255, 255, 0.5);
 }
 
-.chat .input-group .input {
+.chat .input input {
   display: inline-block;
   position: absolute;
   top: 0;
   left: 0;
   bottom: 0;
-  max-width: 90%;
-  overflow: hidden;
-  white-space: nowrap;
+  width: 90%;
   font-size: 60px;
   line-height: 100px;
   padding-left: 25px;
-  padding-right: 50px;
-  color: transparent;
+  color: #555;
   background: transparent;
-  text-shadow: 0 0 0 #555;
   font-family: monospace, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  -webkit-box-shadow: none;
-  -moz-box-shadow: none;
   box-shadow: none;
   outline: none;
-  cursor: none;
   border: none;
-  user-select: none;
-  pointer-events: none;
 }
 
-.chat .input-group .input::after {
-  content: "";
-  position: absolute;
-  width: 30px;
-  top: 15%;
-  bottom: 15%;
-  background-color: #999;
-  animation: blink 1.5s linear 0s infinite;
-}
-.chat .input-group .input.active::after {
-  display: none;
-}
-@keyframes blink {
-  0% { opacity: 0; }
-  30% { opacity: 0; }
-  35% { opacity: 1; }
-  65% { opacity: 1; }
-  70% { opacity: 0; }
-  100% { opacity: 0; }
-}
-
-.chat .input-group .button {
+.chat .input button {
   position: absolute;
   top: 0;
   right: 0;
   bottom: 0;
   width: 10%;
+  margin: 0;
+  padding: 0;
   color: #999;
-  font-size: 82px;
+  font-size: 75px;
   text-align: center;
   transition: 0.25s all ease-out;
   cursor: pointer;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+  border: none;
 }
-.chat .input-group .button:hover {
+.chat .input button:hover,
+.chat .input button:focus {
   color: rgba(0, 255, 0, 0.75);
 }
