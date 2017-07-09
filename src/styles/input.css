@@ -39,9 +39,18 @@
   right: 15px;
   bottom: 15px;
   background-color: #555;
+  animation: blink 1.5s linear 0s infinite;
 }
 .chat .input-group .input.active::after {
   display: none;
+}
+@keyframes blink {
+  0% { opacity: 0; }
+  30% { opacity: 0; }
+  35% { opacity: 1; }
+  65% { opacity: 1; }
+  70% { opacity: 0; }
+  100% { opacity: 0; }
 }
 
 .chat .input-group .button {
