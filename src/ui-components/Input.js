@@ -24,8 +24,9 @@ class Input extends React.Component {
     if ( [13, 33, 34, 35, 36, 37, 38, 39, 40].indexOf(event.keyCode) > -1 ) {
       event.preventDefault()
     }
+
     if ( event.keyCode === 13 ) {
-      this.props.onSubmit(this.props.index, event.target.value)
+      this.props.onSubmit(this.props.index, event.target.innerText)
     }
 
     window.clearTimeout(this.timeoutId)
