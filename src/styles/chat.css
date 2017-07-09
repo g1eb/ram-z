@@ -1,8 +1,8 @@
 .chat {
   position: absolute;
   top: 0;
-  left: 3vw;
-  bottom: 5vh;
+  left: 2vw;
+  bottom: 3vh;
   width: 45vw;
   min-width: 500px;
 }
