@@ -4,14 +4,33 @@ import '../styles/input.css'
 
 class Input extends React.Component {
 
+  constructor(props) {
+    super(props)
+
+    this.state = {
+      active: false,
+    }
+  }
+
   componentDidMount() {
     this.input.focus()
   }
 
-  handleOnKeyUp(event) {
+  handleOnKeyDown(event) {
+    this.setState({
+      active: true,
+    })
+
     if ( event.keyCode === 13 ) {
       this.props.onSubmit(this.props.index, event.target.value)
     }
+
+    window.clearTimeout(this.timeoutId)
+    this.timeoutId = window.setTimeout(() => {
+      this.setState({
+        active: false,
+      })
+    }, 500)
   }
 
   handleOnClick(event) {
@@ -25,10 +44,11 @@ class Input extends React.Component {
   render() {
     return (
       <div className="input-group">
-        <div className="input" contentEditable
+        <div contentEditable
+          className={this.state.active ? ' input active' : 'input'}
           ref={(input) => { this.input = input }}
           onClick={this.handleOnClick.bind(this)}
-          onKeyUp={this.handleOnKeyUp.bind(this)} />
+          onKeyDown={this.handleOnKeyDown.bind(this)} />
         <div className="button" onMouseDown={this.handleOnMouseDown.bind(this)}>▶</div>
       </div>
     )
