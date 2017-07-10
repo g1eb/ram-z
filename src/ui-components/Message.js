@@ -1,14 +1,12 @@
 import React from 'react'
-import {TweenMax, Power2} from 'gsap'
 
 import '../styles/message.css'
 
 class Message extends React.Component {
 
   componentDidMount() {
-    TweenMax.from('.message', 1, {
-      y: 250,
-      ease: Power2.easeOut,
+    this.message.scrollIntoView({
+      behavior: 'smooth',
     })
   }
 
