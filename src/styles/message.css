@@ -1,5 +1,25 @@
-.chat .output .message {}
+.chat .output .message {
+  display: block;
+  padding: 10px;
+}
 
-.chat .output .message.user {}
+.chat .output .message div.ram-z {
+  text-align: left;
+}
+.chat .output .message div.user {
+  text-align: right;
+}
 
-.chat .output .message.ramz {}
+.chat .output .message div p {
+  display: inline-block;
+  position: relative;
+  width: auto;
+  max-width: 80%;
+  height: auto;
+  word-wrap: break-word;
+  padding: 10px 25px;
+  margin: 0;
+  color: #555;
+  font-size: 2em;
+  border: 1px solid #555;
+}

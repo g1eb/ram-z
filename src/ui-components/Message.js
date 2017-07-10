@@ -14,8 +14,10 @@ class Message extends React.Component {
 
   render() {
     return (
-      <div className={'message ' + this.props.message.author}>
-        <p>{this.props.message.text}</p>
+      <div className='message' ref={(div) => { this.message = div }}>
+        <div className={this.props.message.author}>
+          <p>{this.props.message.text}</p>
+        </div>
       </div>
     )
   }
