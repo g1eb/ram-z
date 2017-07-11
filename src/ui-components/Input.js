@@ -10,15 +10,19 @@ class Input extends React.Component {
 
   handleOnKeyDown(event) {
     if ( event.keyCode === 13 ) {
-      this.props.onSubmit(this.props.index, event.target.value)
-      event.target.value = ''
+      if ( !!event.target.value ) {
+        this.props.onSubmit(this.props.index, event.target.value)
+        event.target.value = ''
+      }
     }
   }
 
   handleOnClick() {
-    this.props.onSubmit(this.props.index, this.input.value)
-    this.input.value = ''
-    this.input.focus()
+    if ( !!this.input.value ) {
+      this.props.onSubmit(this.props.index, this.input.value)
+      this.input.value = ''
+      this.input.focus()
+    }
   }
 
   render() {
