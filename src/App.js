@@ -89,11 +89,13 @@ class App extends React.Component {
   }
 
   addMessage(author, text) {
-    const messages = this.state.messages.concat({
-      author,
-      text,
+    return new Promise((resolve, reject) => {
+      const messages = this.state.messages.concat({
+        author,
+        text,
+      })
+      this.setState({messages: messages}, resolve)
     })
-    this.setState({messages: messages})
   }
 
   updateSlices(action) {
@@ -115,24 +117,25 @@ class App extends React.Component {
   }
 
   process(index, text) {
-    this.addMessage('user', text)
-    if ( !this.player ) {
-      this.player = text
-      this.greet()
-    } else {
-      this.ts.process(text).then((res) => {
-        this.say(res.message)
-        this.updateSlices(res.action)
-        this.animations.play(res.action).then(() => {
-          this.say(res.question)
+    this.addMessage('user', text).then(() => {
+      if ( !this.player ) {
+        this.player = text
+        this.greet()
+      } else {
+        this.ts.process(text).then((res) => {
+          this.say(res.message)
+          this.updateSlices(res.action)
+          this.animations.play(res.action).then(() => {
+            this.say(res.question)
+          })
+        }, (err) => {
+          this.say(err.message)
+          this.animations.play(err.action).then(() => {
+            this.say(err.question)
+          })
         })
-      }, (err) => {
-        this.say(err.message)
-        this.animations.play(err.action).then(() => {
-          this.say(err.question)
-        })
-      })
-    }
+      }
+    })
   }
 
   renderIntro() {
