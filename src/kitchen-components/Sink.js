@@ -9,7 +9,12 @@ class Sink extends React.Component {
         alpha: 0,
         y: 75,
         ease: Power2.easeOut,
-      }, 0.25, 'enter-kitchen+=0.5')
+      }, 0.5, 'enter-kitchen+=0.5')
+      .from('.sink .faucet', 1, {
+        alpha: 0,
+        y: -25,
+        ease: Power2.easeOut,
+      }, 'enter-kitchen+=1.5')
   }
 
   render() {
