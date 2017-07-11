@@ -22,6 +22,7 @@ class App extends React.Component {
     this.state = {
       intro: true,
       input: false,
+      processing: false,
       currentAction: 0,
       messages: [],
       cheeseSlices: 0,
@@ -97,16 +98,21 @@ class App extends React.Component {
         author,
         text,
       })
-      this.setState({messages: messages}, resolve)
+      this.setState({
+        processing: author === 'user',
+        messages,
+      }, resolve)
     })
   }
 
   respond(res) {
-    this.say(res.message)
-    this.updateSlices(res.action)
-    this.animations.play(res.action).then(() => {
-      this.say(res.question)
-    })
+    window.setTimeout(() => {
+      this.say(res.message)
+      this.updateSlices(res.action)
+      this.animations.play(res.action).then(() => {
+        this.say(res.question)
+      })
+    }, Math.floor(Math.random() * 2000) + 1000)
  }
 
   updateSlices(action) {
@@ -159,7 +165,12 @@ class App extends React.Component {
 
   renderChat() {
     if ( this.state.input ) {
-      return <Chat messages={this.state.messages} onNewMessage={this.process.bind(this)} />
+      return (
+        <Chat
+          processing={this.state.processing}
+          messages={this.state.messages}
+          onNewMessage={this.process.bind(this)} />
+      )
     }
   }
 

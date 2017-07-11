@@ -20,7 +20,9 @@ class Chat extends React.Component {
   render() {
     return (
       <div className="chat">
-        <Output messages={this.props.messages} />
+        <Output
+          messages={this.props.messages}
+          processing={this.props.processing} />
         <Input onSubmit={this.props.onNewMessage} />
       </div>
     )
@@ -29,6 +31,7 @@ class Chat extends React.Component {
 
 Chat.defaultProps = {
   onNewMessage: undefined,
+  processing: false,
   messages: [],
 }
 
