@@ -98,6 +98,14 @@ class App extends React.Component {
     })
   }
 
+  respond(res) {
+    this.say(res.message)
+    this.updateSlices(res.action)
+    this.animations.play(res.action).then(() => {
+      this.say(res.question)
+    })
+ }
+
   updateSlices(action) {
     if ( action === 'put cheese' ) {
       window.setTimeout(() => {
@@ -123,16 +131,9 @@ class App extends React.Component {
         this.greet()
       } else {
         this.ts.process(text).then((res) => {
-          this.say(res.message)
-          this.updateSlices(res.action)
-          this.animations.play(res.action).then(() => {
-            this.say(res.question)
-          })
+          this.respond(res)
         }, (err) => {
-          this.say(err.message)
-          this.animations.play(err.action).then(() => {
-            this.say(err.question)
-          })
+          this.respond(err)
         })
       }
     })
