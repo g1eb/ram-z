@@ -14,11 +14,13 @@
   margin: 0;
   color: #555;
   font-size: 2em;
-  background: rgba(255, 255, 255, 0.5);
 }
 
 .chat .output .message div.user {
   text-align: left;
+}
+.chat .output .message div.user p {
+  background: rgba(220, 248, 198, 0.75);
 }
 .chat .output .message div.user p::after {
   content: '';
@@ -28,7 +30,7 @@
   width: 0;
   height: 0;
   border: 25px solid transparent;
-  border-top-color: rgba(255, 255, 255, 0.5);
+  border-top-color: rgba(220, 248, 198, 0.75);
   border-bottom: 0;
   border-left: 0;
   margin-left: 0;
@@ -38,6 +40,9 @@
 .chat .output .message div.ram-z {
   text-align: right;
 }
+.chat .output .message div.ram-z p {
+  background: rgba(245, 245, 245, 0.75);
+}
 .chat .output .message div.ram-z p::after {
   content: '';
   position: absolute;
@@ -46,7 +51,7 @@
   width: 0;
   height: 0;
   border: 25px solid transparent;
-  border-top-color: rgba(255, 255, 255, 0.5);
+  border-top-color: rgba(245, 245, 245, 0.75);
   border-bottom: 0;
   border-right: 0;
   margin-left: 0;
