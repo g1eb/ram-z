@@ -10,6 +10,7 @@ html, body {
   margin: 0;
   padding: 0;
   overflow: hidden;
+  color: #555;
   font-size: 12px;
   font-family: monospace, sans-serif;
 }
