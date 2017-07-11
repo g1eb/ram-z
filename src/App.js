@@ -24,7 +24,6 @@ class App extends React.Component {
       input: false,
       currentAction: 0,
       messages: [],
-      actions: [{input: ''}],
       cheeseSlices: 0,
       hamSlices: 0,
       breadSlices: 0,
@@ -47,6 +46,9 @@ class App extends React.Component {
       this.setState({
         input: true,
       })
+    }, 7000)
+
+    window.setTimeout(() => {
       this.say('hello!')
     }, 8000)
 
@@ -59,8 +61,9 @@ class App extends React.Component {
     }, 11000)
   }
 
-  greet() {
-    this.say(`hello ${this.player}!`)
+  greetPlayer(player) {
+    this.player = player
+    this.say(`hello ${player}!`)
     this.animations.play('talk')
 
     window.setTimeout(() => {
@@ -127,8 +130,7 @@ class App extends React.Component {
   process(index, text) {
     this.addMessage('user', text).then(() => {
       if ( !this.player ) {
-        this.player = text
-        this.greet()
+        this.greetPlayer(text)
       } else {
         this.ts.process(text).then((res) => {
           this.respond(res)
