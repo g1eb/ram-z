@@ -10,6 +10,7 @@ html, body {
   margin: 0;
   padding: 0;
   overflow: hidden;
+  font-size: 12px;
   font-family: monospace, sans-serif;
 }
 
@@ -36,4 +37,35 @@ html, body {
 }
 ::-moz-focus-inner {
   border:0;
+}
+
+@media (min-width: 769px) {
+  html, body, input {
+    font-size: 14px;
+  }
+}
+@media (min-width: 1080px) {
+  html, body, input {
+    font-size: 18px;
+  }
+}
+@media (min-width: 1280px) {
+  html, body, input {
+    font-size: 20px;
+  }
+}
+@media (min-width: 1440px) {
+  html, body, input {
+    font-size: 24px;
+  }
+}
+@media (min-width: 1600px) {
+  html, body, input {
+    font-size: 28px;
+  }
+}
+@media (min-width: 1920px) {
+  html, body, input {
+    font-size: 32px;
+  }
 }
