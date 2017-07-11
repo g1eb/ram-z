@@ -2,6 +2,9 @@
   display: block;
   padding: 20px 0;
 }
+.chat .output .message:last-child {
+  margin-bottom: 25px;
+}
 
 .chat .output .message div p {
   display: inline-block;
