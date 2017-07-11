@@ -23,7 +23,7 @@ class App extends React.Component {
       intro: true,
       input: false,
       currentAction: 0,
-      message: '',
+      messages: [],
       actions: [{input: ''}],
       cheeseSlices: 0,
       hamSlices: 0,
@@ -45,36 +45,22 @@ class App extends React.Component {
 
     window.setTimeout(() => {
       this.setState({
-        message: 'hello!',
+        input: true,
       })
-      this.animations.play('talk')
+      this.say('hello!')
     }, 8000)
 
     window.setTimeout(() => {
       this.animations.play('wave')
-    }, 10000)
+    }, 9000)
 
     window.setTimeout(() => {
-      this.setState({
-        message: 'what\'s your name?',
-      })
-      this.animations.play('talk')
+      this.say('what\'s your name?')
     }, 11000)
-
-    window.setTimeout(() => {
-      this.setState({
-        actions: [{input: ''}],
-        input: true,
-      })
-    }, 12000)
   }
 
   greet() {
-    this.setState({
-      actions: [],
-      input: false,
-      message: `hello ${this.player}!`,
-    })
+    this.say(`hello ${this.player}!`)
     this.animations.play('talk')
 
     window.setTimeout(() => {
@@ -82,27 +68,32 @@ class App extends React.Component {
     }, 1000)
 
     window.setTimeout(() => {
-      this.setState({
-        message: 'can you help me out?',
-      })
+      this.say('can you help me out?')
       this.animations.play('talk')
     }, 2000)
 
     window.setTimeout(() => {
-      this.setState({
-        message: 'i want to make a grilled   cheese sandwich..',
-      })
+      this.say('i want to make a grilled cheese sandwich..')
       this.animations.play('talk')
     }, 5000)
 
     window.setTimeout(() => {
-      this.setState({
-        message: 'where do i start?',
-        actions: [{input: ''}],
-        input: true,
-      })
+      this.say('where do i start?')
       this.animations.play('talk')
     }, 8000)
+  }
+
+  say(text) {
+    this.addMessage('ram-z', text)
+    this.animations.play('talk')
+  }
+
+  addMessage(author, text) {
+    const messages = this.state.messages.concat({
+      author,
+      text,
+    })
+    this.setState({messages: messages})
   }
 
   updateSlices(action) {
@@ -123,43 +114,22 @@ class App extends React.Component {
     }
   }
 
-  process(index, input) {
+  process(index, text) {
+    this.addMessage('user', text)
     if ( !this.player ) {
-      this.player = input
+      this.player = text
       this.greet()
     } else {
-      this.ts.process(input).then((res) => {
-        this.setState({
-          message: res.message,
-          input: false,
-        })
-        this.animations.play('talk')
+      this.ts.process(text).then((res) => {
+        this.say(res.message)
         this.updateSlices(res.action)
         this.animations.play(res.action).then(() => {
-          const actions = this.state.actions.concat({
-            action: '',
-            input: '',
-          })
-          actions[index]['action'] = res.action
-          this.setState({
-            message: res.question,
-            actions: actions,
-            input: true,
-          })
-          this.animations.play('talk')
+          this.say(res.question)
         })
       }, (err) => {
-        this.setState({
-          message: err.message,
-          input: false,
-        })
-        this.animations.play('talk')
+        this.say(err.message)
         this.animations.play(err.action).then(() => {
-          this.setState({
-            message: err.question,
-            input: true,
-          })
-          this.animations.play('talk')
+          this.say(err.question)
         })
       })
     }
@@ -183,7 +153,7 @@ class App extends React.Component {
 
   renderChat() {
     if ( this.state.input ) {
-      return <Chat onNewMessage={this.process.bind(this)} />
+      return <Chat messages={this.state.messages} onNewMessage={this.process.bind(this)} />
     }
   }
 
