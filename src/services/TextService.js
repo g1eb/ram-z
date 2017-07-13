@@ -175,8 +175,8 @@ class TextService {
     } else {
       this.holdingObject = object
       resolve({
-        action: `get ${object}`,
-        object: this.holdingObject,
+        action: 'get',
+        object: object,
         message: this.getResponse('confirmation'),
         question: this.getQuestion('next'),
       })
@@ -186,12 +186,13 @@ class TextService {
   checkPutActions(object, resolve, reject) {
     if ( !!this.holdingObject ) {
       if ( this.holdingObject === object ) {
-        this.holdingObject = ''
         resolve({
-          action: `put ${object}`,
+          action: 'put',
+          object: object,
           message: this.getResponse('confirmation'),
           question: this.getQuestion('next'),
         })
+        this.holdingObject = ''
       } else {
         reject({
           action: 'shake head',
