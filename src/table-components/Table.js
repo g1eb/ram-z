@@ -43,10 +43,7 @@ class Table extends React.Component {
         <Ham timeline={this.timeline} />
         <Platter timeline={this.timeline} />
         <Bread timeline={this.timeline} />
-        <Sandwich
-          breadSlices={this.props.breadSlices}
-          cheeseSlices={this.props.cheeseSlices}
-          hamSlices={this.props.hamSlices} />
+        <Sandwich stack={this.props.sandwich} />
         <GrilledSandwich />
         <BreadSlice />
         <CheeseSlice />
@@ -57,9 +54,7 @@ class Table extends React.Component {
 }
 
 Table.defaultProps = {
-  cheeseSlices: 0,
-  hamSlices: 0,
-  breadSlices: 0,
+  sandwich: [],
 }
 
 export default Table

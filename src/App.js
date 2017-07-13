@@ -23,11 +23,8 @@ class App extends React.Component {
       intro: true,
       input: false,
       processing: false,
-      currentAction: 0,
       messages: [],
-      cheeseSlices: 0,
-      hamSlices: 0,
-      breadSlices: 0,
+      sandwich: [],
     }
 
     this.player = ''
@@ -105,33 +102,36 @@ class App extends React.Component {
     })
   }
 
+  updateSandwich(action) {
+    if ( action === 'put cheese' ) {
+      window.setTimeout(() => {
+        const sandwich = this.state.sandwich.concat('cheese')
+        this.setState({sandwich})
+      }, 2500)
+    }
+    if ( action === 'put ham' ) {
+      window.setTimeout(() => {
+        const sandwich = this.state.sandwich.concat('ham')
+        this.setState({sandwich})
+      }, 2500)
+    }
+    if ( action === 'put bread' ) {
+      window.setTimeout(() => {
+        const sandwich = this.state.sandwich.concat('bread')
+        this.setState({sandwich})
+      }, 2500)
+    }
+  }
+
   respond(res) {
     window.setTimeout(() => {
       this.say(res.message)
-      this.updateSlices(res.action)
+      this.updateSandwich(res.action)
       this.animations.play(res.action).then(() => {
         this.say(res.question)
       })
     }, Math.floor(Math.random() * 2000) + 1000)
  }
-
-  updateSlices(action) {
-    if ( action === 'put cheese' ) {
-      window.setTimeout(() => {
-        this.setState({cheeseSlices: ++this.state.cheeseSlices})
-      }, 2500)
-    }
-    if ( action === 'put ham' ) {
-      window.setTimeout(() => {
-        this.setState({hamSlices: ++this.state.hamSlices})
-      }, 2500)
-    }
-    if ( action === 'put bread' ) {
-      window.setTimeout(() => {
-        this.setState({breadSlices: ++this.state.breadSlices})
-      }, 2500)
-    }
-  }
 
   process(index, text) {
     this.addMessage('user', text).then(() => {
@@ -157,7 +157,7 @@ class App extends React.Component {
     if ( !this.state.intro ) {
       return (
         <Chef>
-          <Table state={this.state.current} />
+          <Table sandwich={this.state.sandwich} />
         </Chef>
       )
     }

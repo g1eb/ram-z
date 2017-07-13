@@ -132,10 +132,7 @@ class Sandwich extends React.Component {
 }
 
 Sandwich.defaultProps = {
-  breadSlices: 0,
-  cheeseSlices: 0,
-  hamSlices: 0,
-  grilled: false,
+  stack: [],
 }
 
 export default Sandwich
