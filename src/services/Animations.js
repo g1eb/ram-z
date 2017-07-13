@@ -60,7 +60,7 @@ import ResetBreadPosition from '../animations/ResetBreadPosition'
 
 class Animations {
 
-  play(action) {
+  play(action, object) {
     return new Promise((resolve, reject) => {
       if ( action !== 'talk' ) {
         this.stopIdleAnimation(action)
@@ -69,7 +69,7 @@ class Animations {
         paused: true,
         onComplete: () => {
           if ( action !== 'talk' ) {
-            this.startIdleAnimation(action)
+            this.startIdleAnimation(action, object)
           }
           resolve()
         },
@@ -255,7 +255,7 @@ class Animations {
     }
   }
 
-  startIdleAnimation(action) {
+  startIdleAnimation(action, object) {
     this.idleAnimation = new TimelineMax({
       repeat: -1,
       delay: 25,
@@ -264,14 +264,14 @@ class Animations {
     this.idleAnimation.add(new Hover().timeline.play())
     this.idleAnimation.add(new Blink().timeline.play(), '-=0.25')
 
-    // Add idle animation to the objects that are held in your hand
-    if ( action.indexOf('cheese') >= 0 ) {
+    // Add idle animation to the objects that chef is holding
+    if ( object === 'cheese' ) {
       this.idleAnimation.add(new HoverCheese().timeline.play(), 'idle-animation')
     }
-    if ( action.indexOf('ham') >= 0 ) {
+    if ( object === 'ham' ) {
       this.idleAnimation.add(new HoverHam().timeline.play(), 'idle-animation')
     }
-    if ( action.indexOf('bread') >= 0 ) {
+    if ( object === 'bread' ) {
       this.idleAnimation.add(new HoverBread().timeline.play(), 'idle-animation')
     }
   }
