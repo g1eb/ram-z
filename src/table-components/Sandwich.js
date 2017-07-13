@@ -8,23 +8,27 @@ class Sandwich extends React.Component {
 
   renderSlices() {
     let slices = []
+    let counter = 0
     let cheeseCount = 0
     let hamCount = 0
     let breadCount = 0
-    for ( var i = 0; i < this.props.stack.length; i++ ) {
-      if ( this.props.stack[i] === 'cheese' ) {
-        slices.push(<SandwichCheeseSlice key={i} count={cheeseCount} />)
-        cheeseCount += 1
+
+    while ( counter < this.props.stack.length ) {
+      if ( this.props.stack[counter] === 'cheese' ) {
+        slices.push(<SandwichCheeseSlice key={counter} count={cheeseCount} />)
+        cheeseCount++
       }
-      if ( this.props.stack[i] === 'ham' ) {
-        slices.push(<SandwichHamSlice key={i} count={hamCount} />)
-        hamCount += 1
+      if ( this.props.stack[counter] === 'ham' ) {
+        slices.push(<SandwichHamSlice key={counter} count={hamCount} />)
+        hamCount++
       }
-      if ( this.props.stack[i] === 'bread' ) {
-        slices.push(<SandwichBreadSlice key={i} count={breadCount} />)
-        breadCount += 1
+      if ( this.props.stack[counter] === 'bread' ) {
+        slices.push(<SandwichBreadSlice key={counter} count={breadCount} />)
+        breadCount++
       }
+      counter++
     }
+
     return slices
   }
 
