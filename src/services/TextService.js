@@ -10,6 +10,7 @@ class TextService {
       'it',
       'this',
       'that',
+      'them',
     ]
 
     this.objects = [
@@ -77,20 +78,20 @@ class TextService {
 
     this.emptyHands = [
       'i don\'t think i have that',
-      'maybe i can get that       somewhere',
+      'maybe i can get that somewhere',
       'yeah, i\'ve seen that around here somewhere',
     ]
 
     this.currentObject = [
       'uhhm.. i already have that',
-      'do you mean this thing     right here?',
+      'do you mean this thing right here?',
       'i\'ve got it right here',
     ]
 
     this.otherObjects = [
-      'err.. i\'m already holding  something else',
+      'err.. i\'m already holding something else',
       'err.. i can\'t do two things at once',
-      'i\'m busy with something    else right now',
+      'i\'m busy with something else right now',
     ]
 
     this.errorMessages = [
@@ -251,7 +252,7 @@ class TextService {
       return this.retryQuestions[Math.floor(Math.random() * this.retryQuestions.length)]
     }
     if ( type === 'use object' ) {
-      return `what should i do with      ${object ? 'the ' + object : 'it'}?`
+      return `what should i do with ${object ? 'the ' + object : 'it'}?`
     }
     if ( type === 'get object' ) {
       return `where can i get ${object ? 'the ' + object : 'it'}?`
