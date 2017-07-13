@@ -15,11 +15,11 @@ class Sandwich extends React.Component {
 
     while ( counter < this.props.stack.length ) {
       if ( this.props.stack[counter] === 'cheese' ) {
-        slices.push(<SandwichCheeseSlice key={counter} count={cheeseCount} />)
+        slices.push(<SandwichCheeseSlice key={counter} count={cheeseCount} layer={breadCount} />)
         cheeseCount++
       }
       if ( this.props.stack[counter] === 'ham' ) {
-        slices.push(<SandwichHamSlice key={counter} count={hamCount} />)
+        slices.push(<SandwichHamSlice key={counter} count={hamCount} layer={breadCount} />)
         hamCount++
       }
       if ( this.props.stack[counter] === 'bread' ) {
