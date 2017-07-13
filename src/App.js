@@ -102,31 +102,19 @@ class App extends React.Component {
     })
   }
 
-  updateSandwich(action) {
-    if ( action === 'put cheese' ) {
+  updateSandwich(action, object) {
+    if ( action === 'put' ) {
       window.setTimeout(() => {
-        const sandwich = this.state.sandwich.concat('cheese')
+        const sandwich = this.state.sandwich.concat(object)
         this.setState({sandwich})
-      }, 2500)
-    }
-    if ( action === 'put ham' ) {
-      window.setTimeout(() => {
-        const sandwich = this.state.sandwich.concat('ham')
-        this.setState({sandwich})
-      }, 2500)
-    }
-    if ( action === 'put bread' ) {
-      window.setTimeout(() => {
-        const sandwich = this.state.sandwich.concat('bread')
-        this.setState({sandwich})
-      }, 2500)
+      }, 2250)
     }
   }
 
   respond(res) {
     window.setTimeout(() => {
       this.say(res.message)
-      this.updateSandwich(res.action)
+      this.updateSandwich(res.action, res.object)
       this.animations.play(res.action, res.object).then(() => {
         this.say(res.question)
       })
