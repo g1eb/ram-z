@@ -127,7 +127,7 @@ class App extends React.Component {
     window.setTimeout(() => {
       this.say(res.message)
       this.updateSandwich(res.action)
-      this.animations.play(res.action).then(() => {
+      this.animations.play(res.action, res.object).then(() => {
         this.say(res.question)
       })
     }, Math.floor(Math.random() * 2000) + 1000)
