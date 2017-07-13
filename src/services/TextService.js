@@ -147,6 +147,7 @@ class TextService {
       } else {
         reject({
           action: 'shake head',
+          object: this.holdingObject,
           message: this.getResponse('other object'),
           question: this.getQuestion('retry'),
         })
@@ -159,12 +160,14 @@ class TextService {
       if ( this.holdingObject === object ) {
         reject({
           action: 'shake head',
+          object: this.holdingObject,
           message: this.getResponse('current object'),
           question: this.getQuestion('use object', object),
         })
       } else {
         reject({
           action: 'shake head',
+          object: this.holdingObject,
           message: this.getResponse('other object'),
           question: this.getQuestion('use object', this.holdingObject),
         })
@@ -173,6 +176,7 @@ class TextService {
       this.holdingObject = object
       resolve({
         action: `get ${object}`,
+        object: this.holdingObject,
         message: this.getResponse('confirmation'),
         question: this.getQuestion('next'),
       })
@@ -191,6 +195,7 @@ class TextService {
       } else {
         reject({
           action: 'shake head',
+          object: this.holdingObject,
           message: this.getResponse('other object'),
           question: this.getQuestion('use object', object),
         })
@@ -208,12 +213,14 @@ class TextService {
     if ( !!object ) {
       reject({
         action: !!this.holdingObject ? 'shake head' : 'confused',
+        object: this.holdingObject,
         message: this.getResponse('error'),
         question: this.getQuestion('use object', object),
       })
     } else {
       reject({
         action: !!this.holdingObject ? 'shake head' : 'confused',
+        object: this.holdingObject,
         message: this.getResponse('error'),
         question: this.getQuestion('retry'),
       })
