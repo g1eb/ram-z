@@ -18,6 +18,7 @@ import ShrinkLeftHand from '../animations/ShrinkLeftHand'
 import ShakeLeftHand from '../animations/ShakeLeftHand'
 
 // Right hand movements
+import BendRightHand from '../animations/BendRightHand'
 import RaiseRightHand from '../animations/RaiseRightHand'
 import StretchRightHand from '../animations/StretchRightHand'
 import LowerRightHand from '../animations/LowerRightHand'
