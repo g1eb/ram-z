@@ -2,14 +2,14 @@ import {TimelineMax, Back} from 'gsap'
 
 class TiltHeadRight {
 
-  constructor() {
+  constructor(distance=25) {
     this.timeline = new TimelineMax({
       paused: true,
     })
     this.timeline
       .add('action-tilt-head-right')
       .to('.chef .head', 0.25, {
-        x: '+=50',
+        x: `+=${distance}`,
         rotation: 5,
         transformOrigin: '50% 50%',
         ease: Back.easeOut,

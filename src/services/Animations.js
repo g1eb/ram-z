@@ -103,7 +103,7 @@ class Animations {
     if ( action === 'shake head' ) {
       tl.add(new TiltHeadLeft().timeline.play())
       tl.add(new LookLeft().timeline.play(), '-=0.25')
-      tl.add(new TiltHeadRight().timeline.play())
+      tl.add(new TiltHeadRight(50).timeline.play())
       tl.add(new LookRight().timeline.play(), '-=0.25')
       tl.add(new TiltHeadLeft().timeline.play(), '-=0.15')
       tl.add(new ResetHead().timeline.play(), '-=0.25')
