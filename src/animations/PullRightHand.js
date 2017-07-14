@@ -38,7 +38,7 @@ class PullRightHand {
         rotation: 0,
         transformOrigin: '0% 50%',
         ease: Back.easeOut,
-      }, 0.15, 'action-lower-right-hand+=0.25')
+      }, 0.15, 'action-pull-right-hand+=0.25')
   }
 
   play() {
