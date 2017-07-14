@@ -5,7 +5,17 @@ import MoveUp from '../animations/MoveUp'
 import MoveDown from '../animations/MoveDown'
 import MoveLeft from '../animations/MoveLeft'
 import MoveRight from '../animations/MoveRight'
+import HoverChef from '../animations/HoverChef'
 import ResetPosition from '../animations/ResetPosition'
+
+// Head movements
+import Talk from '../animations/Talk'
+import Blink from '../animations/Blink'
+import LookLeft from '../animations/LookLeft'
+import LookRight from '../animations/LookRight'
+import TiltHeadLeft from '../animations/TiltHeadLeft'
+import TiltHeadRight from '../animations/TiltHeadRight'
+import ResetHead from '../animations/ResetHead'
 
 // Left hand movements
 import RaiseLeftHand from '../animations/RaiseLeftHand'
@@ -27,16 +37,6 @@ import PullRightHand from '../animations/PullRightHand'
 import GrowRightHand from '../animations/GrowRightHand'
 import ShrinkRightHand from '../animations/ShrinkRightHand'
 import ShakeRightHand from '../animations/ShakeRightHand'
-
-// Other chef movements
-import Talk from '../animations/Talk'
-import Blink from '../animations/Blink'
-import Hover from '../animations/Hover'
-import LookLeft from '../animations/LookLeft'
-import LookRight from '../animations/LookRight'
-import TiltHeadLeft from '../animations/TiltHeadLeft'
-import TiltHeadRight from '../animations/TiltHeadRight'
-import ResetHead from '../animations/ResetHead'
 
 // Cheese movements
 import HoverCheese from '../animations/HoverCheese'
