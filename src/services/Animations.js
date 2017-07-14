@@ -98,6 +98,16 @@ class Animations {
       tl.add(new Talk().timeline.timeScale(1.25).play())
     }
 
+    if ( action === 'processing' ) {
+      tl.add(new StretchRightHand().timeline.timeScale(2).play(), '-=0.35')
+      tl.add(new RaiseRightHand().timeline.timeScale(2).play(), '-=0.35')
+      tl.add(new BendRightHand().timeline.timeScale(2).play(), '-=0.5')
+      tl.add(new TiltHeadRight().timeline.play(), '-=0.5')
+      tl.add(new ShakeRightHand().timeline.play(), '-=0.25')
+      tl.add(new ResetHead().timeline.play(), '-=0.25')
+      tl.add(new RestRightHand().timeline.timeScale(2).play(), '-=0.5')
+    }
+
     if ( action === 'shake head' ) {
       tl.add(new TiltHeadLeft().timeline.play())
       tl.add(new LookLeft().timeline.play(), '-=0.25')
