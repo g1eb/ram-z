@@ -65,13 +65,10 @@ class Animations {
 
   play(action, object) {
     return new Promise((resolve) => {
-      this.stopIdleAnimation(action)
+      this.resetIdleAnimation(action, object)
       let tl = new TimelineMax({
         paused: true,
-        onComplete: () => {
-          this.startIdleAnimation(action, object)
-          resolve()
-        },
+        onComplete: resolve,
       })
       this.setupAnimation(tl, action, object)
       tl.play()
@@ -239,37 +236,27 @@ class Animations {
     }
   }
 
-  startIdleAnimation(action, object) {
+  resetIdleAnimation(action, object, msg) {
     if ( action !== 'talk' ) {
+      console.log(`starting idle animation - action: ${action} - object: ${object} - msg: ${msg}`)
+      window.clearTimeout(this.timeoutId)
       this.timeoutId = window.setTimeout(() => {
-        this.idleAnimation = new TimelineMax({
-          repeat: -1,
+        let tl = new TimelineMax({
+          onComplete: this.resetIdleAnimation(action, object, 'asdf')
         })
-        this.idleAnimation.add('idle-animation')
-        this.idleAnimation.add(new Hover().timeline.play())
-        this.idleAnimation.add(new Blink().timeline.play(), '-=0.25')
-
-        // Add idle animation to the objects that chef is holding
+        tl.add('idle-animation')
+        tl.add(new Hover().timeline.play())
+        tl.add(new Blink().timeline.play(), '-=0.25')
         if ( object === 'cheese' ) {
-          this.idleAnimation.add(new HoverCheese().timeline.play(), 'idle-animation')
+          tl.add(new HoverCheese().timeline.play(), 'idle-animation')
         }
         if ( object === 'ham' ) {
-          this.idleAnimation.add(new HoverHam().timeline.play(), 'idle-animation')
+          tl.add(new HoverHam().timeline.play(), 'idle-animation')
         }
         if ( object === 'bread' ) {
-          this.idleAnimation.add(new HoverBread().timeline.play(), 'idle-animation')
+          tl.add(new HoverBread().timeline.play(), 'idle-animation')
         }
       }, 25000)
-    }
-  }
-
-  stopIdleAnimation(action) {
-    if ( action !== 'talk' ) {
-      window.clearTimeout(this.timeoutId)
-      if ( !!this.idleAnimation ) {
-        this.idleAnimation.kill()
-        new ResetPosition().play()
-      }
     }
   }
 
