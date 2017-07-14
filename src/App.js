@@ -38,50 +38,40 @@ class App extends React.Component {
   init() {
     this.setState({
       intro: false,
+    }, () => {
+      window.setTimeout(() => {
+        this.setState({
+          input: true,
+        }, () => {
+          window.setTimeout(() => {
+            this.say('hello!')
+            this.animations.play('wave')
+          }, 1500)
+          window.setTimeout(() => {
+            this.say('what\'s your name?')
+          }, 3000)
+        })
+      }, 7000)
     })
-
-    window.setTimeout(() => {
-      this.setState({
-        input: true,
-      })
-    }, 7000)
-
-    window.setTimeout(() => {
-      this.say('hello!')
-    }, 8000)
-
-    window.setTimeout(() => {
-      this.animations.play('wave')
-    }, 9000)
-
-    window.setTimeout(() => {
-      this.say('what\'s your name?')
-    }, 11000)
   }
 
-  greetPlayer(player) {
+  greet(player) {
     this.player = player
-    this.say(`hello ${player}!`)
-    this.animations.play('talk')
-
+    window.setTimeout(() => {
+      this.say(`hello ${player}!`)
+    }, 1000)
     window.setTimeout(() => {
       this.animations.play('wave')
-    }, 1000)
-
+    }, 2000)
     window.setTimeout(() => {
       this.say('can you help me out?')
-      this.animations.play('talk')
-    }, 2000)
-
+    }, 3000)
     window.setTimeout(() => {
-      this.say('i want to make a grilled cheese sandwich..')
-      this.animations.play('talk')
+      this.say('i really want to make a grilled cheese sandwich..')
     }, 5000)
-
     window.setTimeout(() => {
-      this.say('where do i start?')
-      this.animations.play('talk')
-    }, 8000)
+      this.say('where should i start?')
+    }, 7500)
   }
 
   say(text) {
@@ -123,14 +113,14 @@ class App extends React.Component {
 
   process(index, text) {
     this.addMessage('user', text).then(() => {
-      if ( !this.player ) {
-        this.greetPlayer(text)
-      } else {
+      if ( !!this.player ) {
         this.ts.process(text).then((res) => {
           this.respond(res)
         }, (err) => {
           this.respond(err)
         })
+      } else {
+        this.greet(text)
       }
     })
   }
