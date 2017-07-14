@@ -88,6 +88,7 @@ class Animations {
       tl.add(new RestRightHand().timeline.timeScale(1).play(), '-=0.15')
       tl.add(new RestLeftHand().timeline.timeScale(1).play(), '-=0.25')
       tl.add(new MoveDown().timeline.timeScale(2).play(), '-=2')
+      tl.add(new Blink().timeline.play(), '+=1')
     }
 
     if ( action === 'talk' ) {
@@ -126,6 +127,7 @@ class Animations {
       tl.add(new LookRight().timeline.play(), '-=0.1')
       tl.add(new RestLeftHand().timeline.play())
       tl.add(new RestRightHand().timeline.play(), '-=1')
+      tl.add(new Blink().timeline.play(), '+=2')
     }
 
     if ( action === 'get' ) {
