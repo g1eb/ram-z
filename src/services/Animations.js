@@ -100,6 +100,7 @@ class Animations {
     }
 
     if ( action === 'processing' ) {
+      tl.add(new ResetPosition().timeline.play())
       tl.add(new StretchRightHand().timeline.timeScale(2).play(), '-=0.35')
       tl.add(new RaiseRightHand().timeline.timeScale(2).play(), '-=0.35')
       tl.add(new BendRightHand().timeline.timeScale(2).play(), '-=0.5')
