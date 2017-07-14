@@ -1,4 +1,4 @@
-import {TimelineMax, Back} from 'gsap'
+import {TimelineMax} from 'gsap'
 
 // Body movements
 import MoveUp from '../animations/MoveUp'
@@ -33,6 +33,9 @@ import Blink from '../animations/Blink'
 import Hover from '../animations/Hover'
 import LookLeft from '../animations/LookLeft'
 import LookRight from '../animations/LookRight'
+import TiltHeadLeft from '../animations/TiltHeadLeft'
+import TiltHeadRight from '../animations/TiltHeadRight'
+import ResetHead from '../animations/ResetHead'
 
 // Cheese movements
 import HoverCheese from '../animations/HoverCheese'
@@ -98,33 +101,12 @@ class Animations {
     }
 
     if ( action === 'shake head' ) {
-      tl.to('.chef .head', 0.25, {
-        x: '-=25',
-        rotation: -5,
-        transformOrigin: '50% 50%',
-        ease: Back.easeOut,
-      })
+      tl.add(new TiltHeadLeft().timeline.play())
       tl.add(new LookLeft().timeline.play(), '-=0.25')
-      tl.to('.chef .head', 0.25, {
-        x: '+=50',
-        rotation: 5,
-        transformOrigin: '50% 50%',
-        ease: Back.easeOut,
-      })
+      tl.add(new TiltHeadRight().timeline.play())
       tl.add(new LookRight().timeline.play(), '-=0.25')
-      tl.to('.chef .head', 0.25, {
-        x: '-=25',
-        rotation: -5,
-        transformOrigin: '50% 50%',
-        ease: Back.easeOut,
-      }, '-=0.15')
-      tl.to('.chef .head', 0.25, {
-        x: 1282,
-        y: 360,
-        rotation: 0,
-        transformOrigin: '50% 50%',
-        ease: Back.easeOut,
-      }, '-=0.25')
+      tl.add(new TiltHeadLeft().timeline.play(), '-=0.15')
+      tl.add(new ResetHead().timeline.play(), '-=0.25')
       tl.add(new LookLeft().timeline.play(), '-=0.25')
       tl.add(new Blink().timeline.play(), '+=1')
     }
