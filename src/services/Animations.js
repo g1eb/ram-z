@@ -61,16 +61,12 @@ import ResetBreadPosition from '../animations/ResetBreadPosition'
 class Animations {
 
   play(action, object) {
-    return new Promise((resolve, reject) => {
-      if ( action !== 'talk' ) {
-        this.stopIdleAnimation(action)
-      }
+    return new Promise((resolve) => {
+      this.stopIdleAnimation(action)
       let tl = new TimelineMax({
         paused: true,
         onComplete: () => {
-          if ( action !== 'talk' ) {
-            this.startIdleAnimation(action, object)
-          }
+          this.startIdleAnimation(action, object)
           resolve()
         },
       })
@@ -262,30 +258,36 @@ class Animations {
   }
 
   startIdleAnimation(action, object) {
-    this.idleAnimation = new TimelineMax({
-      repeat: -1,
-      delay: 25,
-    })
-    this.idleAnimation.add('idle-animation')
-    this.idleAnimation.add(new Hover().timeline.play())
-    this.idleAnimation.add(new Blink().timeline.play(), '-=0.25')
+    if ( action !== 'talk' ) {
+      this.timeoutId = window.setTimeout(() => {
+        this.idleAnimation = new TimelineMax({
+          repeat: -1,
+        })
+        this.idleAnimation.add('idle-animation')
+        this.idleAnimation.add(new Hover().timeline.play())
+        this.idleAnimation.add(new Blink().timeline.play(), '-=0.25')
 
-    // Add idle animation to the objects that chef is holding
-    if ( object === 'cheese' ) {
-      this.idleAnimation.add(new HoverCheese().timeline.play(), 'idle-animation')
-    }
-    if ( object === 'ham' ) {
-      this.idleAnimation.add(new HoverHam().timeline.play(), 'idle-animation')
-    }
-    if ( object === 'bread' ) {
-      this.idleAnimation.add(new HoverBread().timeline.play(), 'idle-animation')
+        // Add idle animation to the objects that chef is holding
+        if ( object === 'cheese' ) {
+          this.idleAnimation.add(new HoverCheese().timeline.play(), 'idle-animation')
+        }
+        if ( object === 'ham' ) {
+          this.idleAnimation.add(new HoverHam().timeline.play(), 'idle-animation')
+        }
+        if ( object === 'bread' ) {
+          this.idleAnimation.add(new HoverBread().timeline.play(), 'idle-animation')
+        }
+      }, 25000)
     }
   }
 
-  stopIdleAnimation() {
-    if ( !!this.idleAnimation ) {
-      this.idleAnimation.kill()
-      new ResetPosition().play()
+  stopIdleAnimation(action) {
+    if ( action !== 'talk' ) {
+      window.clearTimeout(this.timeoutId)
+      if ( !!this.idleAnimation ) {
+        this.idleAnimation.kill()
+        new ResetPosition().play()
+      }
     }
   }
 
