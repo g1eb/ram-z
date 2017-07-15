@@ -115,6 +115,9 @@ class Animations {
       if ( !!object && object !== 'bread' ) {
         gestures.push('rub belly', 'think', 'scratch head')
       }
+      if ( !!object && object === 'bread' ) {
+        gestures.push('check time')
+      }
       action = gestures[Math.floor(Math.random() * gestures.length)]
     }
 
@@ -184,6 +187,19 @@ class Animations {
       tl.add(new PullDownRightHand().timeline.timeScale(1.5).play(), '-=0.55')
       tl.add(new ShrinkRightHand().timeline.timeScale(1).play(), '-=1')
       tl.add(new RestRightHand().timeline.timeScale(1.5).play(), '-=0.55')
+    }
+
+    if ( action === 'check time' ) {
+      tl.add(new ResetPosition().timeline.play())
+      tl.add(new PullDownLeftHand().timeline.timeScale(1.5).play(), '-=0.55')
+      tl.add(new PullInLeftHand().timeline.timeScale(1.5).play(), '-=0.55')
+      tl.add(new GrowLeftHand().timeline.timeScale(1).play(), '-=1')
+      tl.add(new GrowLeftHand().timeline.timeScale(1).play(), '-=1')
+      tl.add(new BendHead().timeline.play(), '-=0.5')
+      tl.add(new LookDown().timeline.play(), '-=0.5')
+      tl.add(new Blink().timeline.play(), '-=0.5')
+      tl.add(new ResetHead().timeline.play())
+      tl.add(new RestLeftHand().timeline.timeScale(1).play(), '-=0.25')
     }
 
     if ( action === 'shake head' ) {
