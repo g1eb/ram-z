@@ -110,7 +110,7 @@ class Animator {
       if ( object !== 'bread' ) {
         gestures.push('rub belly', 'think', 'scratch head')
       }
-      if ( object !== 'ham' || object !== 'cheese' ) {
+      if ( object !== 'ham' && object !== 'cheese' ) {
         gestures.push('check time')
       }
       action = gestures[Math.floor(Math.random() * gestures.length)]
