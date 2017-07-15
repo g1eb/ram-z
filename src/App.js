@@ -7,6 +7,7 @@ import Parser from './services/Parser'
 // Components
 import Kitchen from './kitchen-components/Kitchen'
 import Table from './table-components/Table'
+import Bubble from './ui-components/Bubble'
 import Chef from './chef-components/Chef'
 import Chat from './ui-components/Chat'
 import Intro from './ui-components/Intro'
@@ -136,6 +137,12 @@ class App extends React.Component {
     }
   }
 
+  renderBubble() {
+    if ( this.state.processing ) {
+      return <Bubble />
+    }
+  }
+
   renderChat() {
     if ( this.state.input ) {
       return (
@@ -156,6 +163,7 @@ class App extends React.Component {
         </svg>
         { this.renderChat() }
         { this.renderIntro() }
+        { this.renderBubble() }
       </div>
     )
   }
