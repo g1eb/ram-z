@@ -134,6 +134,7 @@ class Animations {
       tl.add(new ResetHead().timeline.play(), '-=0.5')
       tl.add(new RestLeftHand().timeline.timeScale(1).play(), '-=0.25')
       tl.add(new RestRightHand().timeline.timeScale(1).play(), '-=0.75')
+      tl.add(new Blink().timeline.play(), '-=1')
     }
 
     if ( action === 'scratch head' ) {
@@ -158,6 +159,7 @@ class Animations {
       tl.add(new ShrinkRightHand().timeline.timeScale(1).play(), '-=1')
       tl.add(new PullInRightHand().timeline.timeScale(1.5).play(), '-=0.45')
       tl.add(new PullUpRightHand().timeline.timeScale(1.5).play(), '-=0.55')
+      tl.add(new Blink().timeline.play(), '-=1')
       tl.add(new GrowRightHand().timeline.timeScale(1).play(), '-=1')
       tl.add(new PullInRightHand().timeline.timeScale(1.5).play(), '-=0.55')
       tl.add(new PullDownRightHand().timeline.timeScale(1.5).play(), '-=0.55')
