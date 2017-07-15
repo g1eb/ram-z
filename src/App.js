@@ -35,27 +35,21 @@ class App extends React.Component {
     this.animator = new Animator()
   }
 
-  init() {
+  greet() {
     this.setState({
-      intro: false,
+      input: true,
     }, () => {
       window.setTimeout(() => {
-        this.setState({
-          input: true,
-        }, () => {
-          window.setTimeout(() => {
-            this.say('hello!')
-            this.animator.play('wave')
-          }, 1500)
-          window.setTimeout(() => {
-            this.say('what\'s your name?')
-          }, 3000)
-        })
-      }, 7000)
+        this.say('hello!')
+        this.animator.play('wave')
+      }, 1500)
+      window.setTimeout(() => {
+        this.say('what\'s your name?')
+      }, 3000)
     })
   }
 
-  greet(player) {
+  introduce(player) {
     this.player = player
     window.setTimeout(() => {
       this.say(`hello ${player}!`)
@@ -121,21 +115,21 @@ class App extends React.Component {
           this.respond(err)
         })
       } else {
-        this.greet(text)
+        this.introduce(text)
       }
     })
   }
 
   renderIntro() {
     if ( this.state.intro ) {
-      return <Intro onSubmit={this.init.bind(this)} />
+      return <Intro onSubmit={() => this.setState({intro: false})} />
     }
   }
 
   renderChef() {
     if ( !this.state.intro ) {
       return (
-        <Chef>
+        <Chef onEnter={this.greet.bind(this)}>
           <Table sandwich={this.state.sandwich} />
         </Chef>
       )
