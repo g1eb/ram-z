@@ -114,6 +114,7 @@ class App extends React.Component {
   process(text) {
     this.addMessage('user', text).then(() => {
       if ( !!this.player ) {
+        this.animations.play('processing')
         this.ts.process(text).then((res) => {
           this.respond(res)
         }, (err) => {
