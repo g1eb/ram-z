@@ -1,38 +1,48 @@
-import {TimelineMax, Back} from 'gsap'
+import {TimelineMax} from 'gsap'
 
 // Body movements
 import MoveUp from '../animations/MoveUp'
 import MoveDown from '../animations/MoveDown'
 import MoveLeft from '../animations/MoveLeft'
 import MoveRight from '../animations/MoveRight'
+import HoverChef from '../animations/HoverChef'
 import ResetPosition from '../animations/ResetPosition'
+
+// Head movements
+import Talk from '../animations/Talk'
+import Blink from '../animations/Blink'
+import Squint from '../animations/Squint'
+import OpenEyes from '../animations/OpenEyes'
+import LookLeft from '../animations/LookLeft'
+import LookRight from '../animations/LookRight'
+import TiltHeadLeft from '../animations/TiltHeadLeft'
+import TiltHeadRight from '../animations/TiltHeadRight'
+import ResetHead from '../animations/ResetHead'
 
 // Left hand movements
 import RaiseLeftHand from '../animations/RaiseLeftHand'
 import StretchLeftHand from '../animations/StretchLeftHand'
 import LowerLeftHand from '../animations/LowerLeftHand'
 import RestLeftHand from '../animations/RestLeftHand'
-import PullLeftHand from '../animations/PullLeftHand'
+import PullDownLeftHand from '../animations/PullDownLeftHand'
+import PullInLeftHand from '../animations/PullInLeftHand'
+import PullUpLeftHand from '../animations/PullUpLeftHand'
 import GrowLeftHand from '../animations/GrowLeftHand'
 import ShrinkLeftHand from '../animations/ShrinkLeftHand'
 import ShakeLeftHand from '../animations/ShakeLeftHand'
 
 // Right hand movements
+import BendRightHand from '../animations/BendRightHand'
 import RaiseRightHand from '../animations/RaiseRightHand'
 import StretchRightHand from '../animations/StretchRightHand'
 import LowerRightHand from '../animations/LowerRightHand'
 import RestRightHand from '../animations/RestRightHand'
-import PullRightHand from '../animations/PullRightHand'
+import PullDownRightHand from '../animations/PullDownRightHand'
+import PullInRightHand from '../animations/PullInRightHand'
+import PullUpRightHand from '../animations/PullUpRightHand'
 import GrowRightHand from '../animations/GrowRightHand'
 import ShrinkRightHand from '../animations/ShrinkRightHand'
 import ShakeRightHand from '../animations/ShakeRightHand'
-
-// Other chef movements
-import Talk from '../animations/Talk'
-import Blink from '../animations/Blink'
-import Hover from '../animations/Hover'
-import LookLeft from '../animations/LookLeft'
-import LookRight from '../animations/LookRight'
 
 // Cheese movements
 import HoverCheese from '../animations/HoverCheese'
@@ -61,18 +71,11 @@ import ResetBreadPosition from '../animations/ResetBreadPosition'
 class Animations {
 
   play(action, object) {
-    return new Promise((resolve, reject) => {
-      if ( action !== 'talk' ) {
-        this.stopIdleAnimation()
-      }
+    return new Promise((resolve) => {
+      this.resetIdleAnimation(action, object)
       let tl = new TimelineMax({
         paused: true,
-        onComplete: () => {
-          if ( action !== 'talk' ) {
-            this.startIdleAnimation(action, object)
-          }
-          resolve()
-        },
+        onComplete: resolve,
       })
       this.setupAnimation(tl, action, object)
       tl.play()
@@ -91,7 +94,7 @@ class Animations {
       tl.add(new RestRightHand().timeline.timeScale(1).play(), '-=0.15')
       tl.add(new RestLeftHand().timeline.timeScale(1).play(), '-=0.25')
       tl.add(new MoveDown().timeline.timeScale(2).play(), '-=2')
-      //tl.add(new ResetPosition().timeline.play())
+      tl.add(new Blink().timeline.play(), '+=1')
     }
 
     if ( action === 'talk' ) {
@@ -102,34 +105,94 @@ class Animations {
       tl.add(new Talk().timeline.timeScale(1.25).play())
     }
 
-    if ( action === 'shake head' ) {
-      tl.to('.chef .head', 0.25, {
-        x: '-=25',
-        rotation: -5,
-        transformOrigin: '50% 50%',
-        ease: Back.easeOut,
-      })
-      tl.add(new LookLeft().timeline.play(), '-=0.25')
-      tl.to('.chef .head', 0.25, {
-        x: '+=50',
-        rotation: 5,
-        transformOrigin: '50% 50%',
-        ease: Back.easeOut,
-      })
+    if ( action === 'processing' ) {
+      let gestures = [
+        'scratch head',
+        'shift eyes',
+        'squint eyes',
+      ]
+      if ( !!object && object !== 'bread' ) {
+        gestures.push('rub belly')
+        gestures.push('think')
+      }
+      action = gestures[Math.floor(Math.random() * gestures.length)]
+    }
+
+    if ( action === 'shift eyes' ) {
+      tl.add(new ResetPosition().timeline.play())
+      tl.add(new LookLeft().timeline.play())
+      tl.add(new LookRight().timeline.play())
+      tl.add(new Blink().timeline.play())
+    }
+
+    if ( action === 'squint eyes' ) {
+      tl.add(new ResetPosition().timeline.play())
+      tl.add(new Squint().timeline.play())
+      tl.add(new LookLeft().timeline.play())
+      tl.add(new LookRight().timeline.play())
+      tl.add(new OpenEyes().timeline.play())
+      tl.add(new Blink().timeline.play())
+    }
+
+    if ( action === 'think' ) {
+      tl.add(new ResetPosition().timeline.play())
+      tl.add(new PullDownRightHand().timeline.timeScale(1.5).play(), '-=0.55')
+      tl.add(new PullInRightHand().timeline.timeScale(1.5).play(), '-=0.55')
+      tl.add(new GrowRightHand().timeline.timeScale(1).play(), '-=1')
+      tl.add(new GrowRightHand().timeline.timeScale(1).play(), '-=1')
+      tl.add(new GrowRightHand().timeline.timeScale(1).play(), '-=1')
+      tl.add(new PullDownLeftHand().timeline.timeScale(1.5).play(), '-=0.55')
+      tl.add(new PullInLeftHand().timeline.timeScale(1.5).play(), '-=0.55')
+      tl.add(new PullUpLeftHand().timeline.timeScale(1.5).play(), '-=0.55')
+      tl.add(new GrowLeftHand().timeline.timeScale(1).play(), '-=1')
+      tl.add(new GrowLeftHand().timeline.timeScale(1).play(), '-=1')
+      tl.add(new TiltHeadLeft().timeline.play(), '-=0.5')
+      tl.add(new LookLeft().timeline.play(), '-=0.5')
       tl.add(new LookRight().timeline.play(), '-=0.25')
-      tl.to('.chef .head', 0.25, {
-        x: '-=25',
-        rotation: -5,
-        transformOrigin: '50% 50%',
-        ease: Back.easeOut,
-      }, '-=0.15')
-      tl.to('.chef .head', 0.25, {
-        x: 1282,
-        y: 360,
-        rotation: 0,
-        transformOrigin: '50% 50%',
-        ease: Back.easeOut,
-      }, '-=0.25')
+      tl.add(new LookLeft().timeline.play(), '-=0.5')
+      tl.add(new ResetHead().timeline.play(), '-=0.5')
+      tl.add(new RestLeftHand().timeline.timeScale(1).play(), '-=0.25')
+      tl.add(new RestRightHand().timeline.timeScale(1).play(), '-=0.75')
+      tl.add(new Blink().timeline.play(), '-=1')
+    }
+
+    if ( action === 'scratch head' ) {
+      tl.add(new ResetPosition().timeline.play())
+      tl.add(new StretchRightHand().timeline.timeScale(2).play(), '-=0.35')
+      tl.add(new RaiseRightHand().timeline.timeScale(2).play(), '-=0.35')
+      tl.add(new BendRightHand().timeline.timeScale(2).play(), '-=0.5')
+      tl.add(new TiltHeadRight().timeline.play(), '-=0.5')
+      tl.add(new ShakeRightHand().timeline.play(), '-=0.25')
+      tl.add(new ResetHead().timeline.play(), '-=0.25')
+      tl.add(new RestRightHand().timeline.timeScale(2).play(), '-=0.5')
+    }
+
+    if ( action === 'rub belly' ) {
+      tl.add(new ResetPosition().timeline.play())
+      tl.add(new PullDownRightHand().timeline.timeScale(1.5).play(), '-=0.55')
+      tl.add(new PullInRightHand().timeline.timeScale(1.5).play(), '-=0.55')
+      tl.add(new PullUpRightHand().timeline.timeScale(1.5).play(), '-=0.55')
+      tl.add(new GrowRightHand().timeline.timeScale(1).play(), '-=1')
+      tl.add(new PullInRightHand().timeline.timeScale(1.5).play(), '-=0.55')
+      tl.add(new PullDownRightHand().timeline.timeScale(1.5).play(), '-=0.55')
+      tl.add(new ShrinkRightHand().timeline.timeScale(1).play(), '-=1')
+      tl.add(new PullInRightHand().timeline.timeScale(1.5).play(), '-=0.45')
+      tl.add(new PullUpRightHand().timeline.timeScale(1.5).play(), '-=0.55')
+      tl.add(new Blink().timeline.play(), '-=1')
+      tl.add(new GrowRightHand().timeline.timeScale(1).play(), '-=1')
+      tl.add(new PullInRightHand().timeline.timeScale(1.5).play(), '-=0.55')
+      tl.add(new PullDownRightHand().timeline.timeScale(1.5).play(), '-=0.55')
+      tl.add(new ShrinkRightHand().timeline.timeScale(1).play(), '-=1')
+      tl.add(new RestRightHand().timeline.timeScale(1.5).play(), '-=0.55')
+    }
+
+    if ( action === 'shake head' ) {
+      tl.add(new TiltHeadLeft().timeline.play())
+      tl.add(new LookLeft().timeline.play(), '-=0.25')
+      tl.add(new TiltHeadRight(50).timeline.play())
+      tl.add(new LookRight().timeline.play(), '-=0.25')
+      tl.add(new TiltHeadLeft().timeline.play(), '-=0.15')
+      tl.add(new ResetHead().timeline.play(), '-=0.25')
       tl.add(new LookLeft().timeline.play(), '-=0.25')
       tl.add(new Blink().timeline.play(), '+=1')
     }
@@ -141,6 +204,7 @@ class Animations {
       tl.add(new LookRight().timeline.play(), '-=0.1')
       tl.add(new RestLeftHand().timeline.play())
       tl.add(new RestRightHand().timeline.play(), '-=1')
+      tl.add(new Blink().timeline.play(), '+=2')
     }
 
     if ( action === 'get' ) {
@@ -207,7 +271,7 @@ class Animations {
       if ( object === 'cheese' ) {
         tl.add(new MoveDown().timeline.play())
         tl.add(new MoveCheeseDown(100).timeline.play(), '-=0.5')
-        tl.add(new PullLeftHand().timeline.play())
+        tl.add(new PullDownLeftHand().timeline.play())
         tl.add(new MoveCheeseRight(120).timeline.play(), '-=1.1')
         tl.add(new GrowLeftHand().timeline.play())
         tl.add(new MoveCheeseDiagonally(35).timeline.play(), '-=0.5')
@@ -225,7 +289,7 @@ class Animations {
       if ( object === 'ham' ) {
         tl.add(new MoveDown().timeline.play())
         tl.add(new MoveHamDown(90).timeline.play(), '-=0.5')
-        tl.add(new PullLeftHand().timeline.play())
+        tl.add(new PullDownLeftHand().timeline.play())
         tl.add(new MoveHamRight(90).timeline.play(), '-=1')
         tl.add(new Blink().timeline.play(), '-=0.25')
         tl.add(new GrowLeftHand().timeline.play())
@@ -243,7 +307,7 @@ class Animations {
       if ( object === 'bread' ) {
         tl.add(new MoveDown().timeline.play())
         tl.add(new MoveBreadDown(80).timeline.play(), '-=0.5')
-        tl.add(new PullRightHand().timeline.play())
+        tl.add(new PullDownRightHand().timeline.play())
         tl.add(new Blink().timeline.play(), '-=0.25')
         tl.add(new MoveBreadLeft(100).timeline.play(), '-=1.55')
         tl.add(new GrowRightHand().timeline.play(), '-=0.5')
@@ -262,33 +326,26 @@ class Animations {
     }
   }
 
-  startIdleAnimation(action, object) {
-    this.timeoutId = window.setTimeout(() => {
-      this.idleAnimation = new TimelineMax({
-        repeat: -1,
-      })
-      this.idleAnimation.add('idle-animation')
-      this.idleAnimation.add(new Hover().timeline.play())
-      this.idleAnimation.add(new Blink().timeline.play(), '-=0.25')
-
-      // Add idle animation to the objects that chef is holding
-      if ( object === 'cheese' ) {
-        this.idleAnimation.add(new HoverCheese().timeline.play(), 'idle-animation')
-      }
-      if ( object === 'ham' ) {
-        this.idleAnimation.add(new HoverHam().timeline.play(), 'idle-animation')
-      }
-      if ( object === 'bread' ) {
-        this.idleAnimation.add(new HoverBread().timeline.play(), 'idle-animation')
-      }
-    }, 25000)
-  }
-
-  stopIdleAnimation() {
-    window.clearTimeout(this.timeoutId)
-    if ( !!this.idleAnimation ) {
-      this.idleAnimation.kill()
-      new ResetPosition().play()
+  resetIdleAnimation(action, object, msg) {
+    if ( action !== 'talk' ) {
+      window.clearTimeout(this.timeoutId)
+      this.timeoutId = window.setTimeout(() => {
+        let tl = new TimelineMax({
+          onComplete: this.resetIdleAnimation(action, object)
+        })
+        tl.add('idle-animation')
+        tl.add(new HoverChef().timeline.play())
+        tl.add(new Blink().timeline.play(), '-=0.25')
+        if ( object === 'cheese' ) {
+          tl.add(new HoverCheese().timeline.play(), 'idle-animation')
+        }
+        if ( object === 'ham' ) {
+          tl.add(new HoverHam().timeline.play(), 'idle-animation')
+        }
+        if ( object === 'bread' ) {
+          tl.add(new HoverBread().timeline.play(), 'idle-animation')
+        }
+      }, 25000)
     }
   }
 

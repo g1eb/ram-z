@@ -7,7 +7,7 @@ class ShrinkRightHand {
       paused: true,
     })
     this.timeline
-      .add('action-shrink-right-hand')
+      .add('action-shake-right-hand')
       .to('.chef .right-hand .arm-2', 0.2, {
         rotation: '-=2',
         transformOrigin: '0% 50%',
