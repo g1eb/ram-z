@@ -274,11 +274,10 @@ class Animations {
 
   resetIdleAnimation(action, object, msg) {
     if ( action !== 'talk' ) {
-      console.log(`starting idle animation - action: ${action} - object: ${object} - msg: ${msg}`)
       window.clearTimeout(this.timeoutId)
       this.timeoutId = window.setTimeout(() => {
         let tl = new TimelineMax({
-          onComplete: this.resetIdleAnimation(action, object, 'asdf')
+          onComplete: this.resetIdleAnimation(action, object)
         })
         tl.add('idle-animation')
         tl.add(new HoverChef().timeline.play())
