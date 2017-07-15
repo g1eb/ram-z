@@ -11,6 +11,8 @@ import ResetPosition from '../animations/ResetPosition'
 // Head movements
 import Talk from '../animations/Talk'
 import Blink from '../animations/Blink'
+import Squint from '../animations/Squint'
+import OpenEyes from '../animations/OpenEyes'
 import LookLeft from '../animations/LookLeft'
 import LookRight from '../animations/LookRight'
 import TiltHeadLeft from '../animations/TiltHeadLeft'
@@ -113,6 +115,22 @@ class Animations {
         gestures = ['think', 'scratch head', 'rub belly']
       }
       action = gestures[Math.floor(Math.random() * gestures.length)]
+    }
+
+    if ( action === 'shift eyes' ) {
+      tl.add(new ResetPosition().timeline.play())
+      tl.add(new LookLeft().timeline.play())
+      tl.add(new LookRight().timeline.play())
+      tl.add(new Blink().timeline.play())
+    }
+
+    if ( action === 'squint eyes' ) {
+      tl.add(new ResetPosition().timeline.play())
+      tl.add(new Squint().timeline.play())
+      tl.add(new LookLeft().timeline.play())
+      tl.add(new LookRight().timeline.play())
+      tl.add(new OpenEyes().timeline.play())
+      tl.add(new Blink().timeline.play())
     }
 
     if ( action === 'think' ) {
