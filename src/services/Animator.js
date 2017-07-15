@@ -70,7 +70,7 @@ import MoveBreadLeft from '../animations/MoveBreadLeft'
 import MoveBreadDiagonally from '../animations/MoveBreadDiagonally'
 import ResetBreadPosition from '../animations/ResetBreadPosition'
 
-class Animations {
+class Animator {
 
   play(action, object) {
     return new Promise((resolve) => {
@@ -376,4 +376,4 @@ class Animations {
   }
 }
 
-export default Animations
+export default Animator

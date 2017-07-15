@@ -1,7 +1,7 @@
 import React from 'react'
 
 // Services
-import Animations from './services/Animations'
+import Animator from './services/Animator'
 import Parser from './services/Parser'
 
 // Components
@@ -32,7 +32,7 @@ class App extends React.Component {
     this.condition = Math.floor(Math.random() * 2) + 1
     this.parser = new Parser(this.condition)
 
-    this.animations = new Animations()
+    this.animator = new Animator()
   }
 
   init() {
@@ -45,7 +45,7 @@ class App extends React.Component {
         }, () => {
           window.setTimeout(() => {
             this.say('hello!')
-            this.animations.play('wave')
+            this.animator.play('wave')
           }, 1500)
           window.setTimeout(() => {
             this.say('what\'s your name?')
@@ -61,7 +61,7 @@ class App extends React.Component {
       this.say(`hello ${player}!`)
     }, 1000)
     window.setTimeout(() => {
-      this.animations.play('wave')
+      this.animator.play('wave')
     }, 2000)
     window.setTimeout(() => {
       this.say('can you help me out?')
@@ -76,7 +76,7 @@ class App extends React.Component {
 
   say(text) {
     this.addMessage('ram-z', text)
-    this.animations.play('talk')
+    this.animator.play('talk')
   }
 
   addMessage(author, text) {
@@ -105,7 +105,7 @@ class App extends React.Component {
     window.setTimeout(() => {
       this.say(res.message)
       this.updateSandwich(res.action, res.object)
-      this.animations.play(res.action, res.object).then(() => {
+      this.animator.play(res.action, res.object).then(() => {
         this.say(res.question)
       })
     }, Math.floor(Math.random() * 2000) + 1000)
@@ -114,7 +114,7 @@ class App extends React.Component {
   process(text) {
     this.addMessage('user', text).then(() => {
       if ( !!this.player ) {
-        this.animations.play('processing')
+        this.animator.play('processing')
         this.parser.process(text).then((res) => {
           this.respond(res)
         }, (err) => {
