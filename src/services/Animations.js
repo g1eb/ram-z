@@ -281,7 +281,7 @@ class Animations {
           onComplete: this.resetIdleAnimation(action, object, 'asdf')
         })
         tl.add('idle-animation')
-        tl.add(new Hover().timeline.play())
+        tl.add(new HoverChef().timeline.play())
         tl.add(new Blink().timeline.play(), '-=0.25')
         if ( object === 'cheese' ) {
           tl.add(new HoverCheese().timeline.play(), 'idle-animation')
