@@ -111,7 +111,7 @@ class App extends React.Component {
     }, Math.floor(Math.random() * 2000) + 1000)
  }
 
-  process(index, text) {
+  process(text) {
     this.addMessage('user', text).then(() => {
       if ( !!this.player ) {
         this.ts.process(text).then((res) => {
