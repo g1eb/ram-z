@@ -84,28 +84,22 @@ class Animations {
     })
   }
 
+  resetIdleAnimation(action, object, msg) {
+    if ( action !== 'talk' ) {
+      window.clearTimeout(this.timeoutId)
+      this.timeoutId = window.setTimeout(() => {
+        let tl = new TimelineMax({
+          paused: true,
+          onComplete: this.resetIdleAnimation(action, object)
+        })
+        this.setupAnimation(tl, 'hover', object)
+        this.setupAnimation(tl, 'processing', object)
+        tl.play()
+      }, 20000)
+    }
+  }
+
   setupAnimation(tl, action, object) {
-
-    if ( action === 'wave' ) {
-      tl.add(new MoveUp().timeline.timeScale(2).play())
-      tl.add(new StretchLeftHand().timeline.timeScale(2).play(), '-=0.25')
-      tl.add(new RaiseRightHand().timeline.timeScale(2).play(), '-=0.5')
-      tl.add(new LowerLeftHand().timeline.timeScale(2).play(), '-=0.5')
-      tl.add(new StretchRightHand().timeline.timeScale(2).play(), '-=0.35')
-      tl.add(new RaiseRightHand().timeline.timeScale(2).play(), '-=0.35')
-      tl.add(new RestRightHand().timeline.timeScale(1).play(), '-=0.15')
-      tl.add(new RestLeftHand().timeline.timeScale(1).play(), '-=0.25')
-      tl.add(new MoveDown().timeline.timeScale(2).play(), '-=2')
-      tl.add(new Blink().timeline.play(), '+=1')
-    }
-
-    if ( action === 'talk' ) {
-      tl.add(new Talk().timeline.timeScale(1.25).play())
-      tl.add(new Talk().timeline.timeScale(1.25).play())
-      tl.add(new Talk().timeline.timeScale(1.25).play())
-      tl.add(new Talk().timeline.timeScale(1.25).play())
-      tl.add(new Talk().timeline.timeScale(1.25).play())
-    }
 
     if ( action === 'processing' ) {
       let gestures = [
@@ -120,6 +114,27 @@ class Animations {
         gestures.push('check time')
       }
       action = gestures[Math.floor(Math.random() * gestures.length)]
+    }
+
+    if ( action === 'talk' ) {
+      tl.add(new Talk().timeline.timeScale(1.25).play())
+      tl.add(new Talk().timeline.timeScale(1.25).play())
+      tl.add(new Talk().timeline.timeScale(1.25).play())
+      tl.add(new Talk().timeline.timeScale(1.25).play())
+      tl.add(new Talk().timeline.timeScale(1.25).play())
+    }
+
+    if ( action === 'wave' ) {
+      tl.add(new MoveUp().timeline.timeScale(2).play())
+      tl.add(new StretchLeftHand().timeline.timeScale(2).play(), '-=0.25')
+      tl.add(new RaiseRightHand().timeline.timeScale(2).play(), '-=0.5')
+      tl.add(new LowerLeftHand().timeline.timeScale(2).play(), '-=0.5')
+      tl.add(new StretchRightHand().timeline.timeScale(2).play(), '-=0.35')
+      tl.add(new RaiseRightHand().timeline.timeScale(2).play(), '-=0.35')
+      tl.add(new RestRightHand().timeline.timeScale(1).play(), '-=0.15')
+      tl.add(new RestLeftHand().timeline.timeScale(1).play(), '-=0.25')
+      tl.add(new MoveDown().timeline.timeScale(2).play(), '-=2')
+      tl.add(new Blink().timeline.play(), '+=1')
     }
 
     if ( action === 'shift eyes' ) {
@@ -226,6 +241,19 @@ class Animations {
       tl.add(new RestLeftHand().timeline.play())
       tl.add(new RestRightHand().timeline.play(), '-=1')
       tl.add(new Blink().timeline.play(), '+=2')
+    }
+
+    if ( action === 'hover' ) {
+      tl.add(new HoverChef().timeline.play())
+      if ( object === 'cheese' ) {
+        tl.add(new HoverCheese().timeline.play(), '-=15')
+      }
+      if ( object === 'ham' ) {
+        tl.add(new HoverHam().timeline.play(), '-=15')
+      }
+      if ( object === 'bread' ) {
+        tl.add(new HoverBread().timeline.play(), '-=15')
+      }
     }
 
     if ( action === 'get' ) {
@@ -344,29 +372,6 @@ class Animations {
         tl.add(new RestRightHand().timeline.play(), '-=0.5')
         tl.add(new ResetPosition().timeline.play())
       }
-    }
-  }
-
-  resetIdleAnimation(action, object, msg) {
-    if ( action !== 'talk' ) {
-      window.clearTimeout(this.timeoutId)
-      this.timeoutId = window.setTimeout(() => {
-        let tl = new TimelineMax({
-          onComplete: this.resetIdleAnimation(action, object)
-        })
-        tl.add('idle-animation')
-        tl.add(new HoverChef().timeline.play())
-        tl.add(new Blink().timeline.play(), '-=0.25')
-        if ( object === 'cheese' ) {
-          tl.add(new HoverCheese().timeline.play(), 'idle-animation')
-        }
-        if ( object === 'ham' ) {
-          tl.add(new HoverHam().timeline.play(), 'idle-animation')
-        }
-        if ( object === 'bread' ) {
-          tl.add(new HoverBread().timeline.play(), 'idle-animation')
-        }
-      }, 25000)
     }
   }
 }
