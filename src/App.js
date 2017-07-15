@@ -2,7 +2,7 @@ import React from 'react'
 
 // Services
 import Animations from './services/Animations'
-import TextService from './services/TextService'
+import Parser from './services/Parser'
 
 // Components
 import Kitchen from './kitchen-components/Kitchen'
@@ -30,7 +30,7 @@ class App extends React.Component {
     this.player = ''
 
     this.condition = Math.floor(Math.random() * 2) + 1
-    this.ts = new TextService(this.condition)
+    this.parser = new Parser(this.condition)
 
     this.animations = new Animations()
   }
@@ -115,7 +115,7 @@ class App extends React.Component {
     this.addMessage('user', text).then(() => {
       if ( !!this.player ) {
         this.animations.play('processing')
-        this.ts.process(text).then((res) => {
+        this.parser.process(text).then((res) => {
           this.respond(res)
         }, (err) => {
           this.respond(err)

@@ -1,4 +1,4 @@
-class TextService {
+class Parser {
 
   constructor(condition) {
 
@@ -263,4 +263,4 @@ class TextService {
   }
 }
 
-export default TextService
+export default Parser
