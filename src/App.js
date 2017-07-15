@@ -139,7 +139,7 @@ class App extends React.Component {
 
   renderBubble() {
     if ( this.state.processing ) {
-      return <Bubble />
+      return <Bubble text={this.state.messages[this.state.messages.length-1].text} />
     }
   }
 

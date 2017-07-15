@@ -15,26 +15,31 @@ class Bubble extends React.Component {
       })
       .staggerFrom('.bubble span', 0.5, {
         autoAlpha: 0,
-        ease: SteppedEase.config(0.05),
-      }, 0.05)
+        ease: SteppedEase.config(0.025),
+      }, 0.025, '-=0.25')
   }
 
   renderText() {
-    return Array.from(
-      {length: Math.floor(Math.random() * 10)+5},
-      () => Math.floor(Math.random() * 2)
-    ).map((c, i) => {
-      return <span key={i}>{c}</span>
+    return this.props.text.split('').map((c) => {
+      return c.charCodeAt().toString(2).split('').map((n, i) => {
+        return <span key={i}>{n}</span>
+      })
     })
   }
 
   render() {
     return (
       <div className='bubble'>
-        {this.renderText()}
+        <div className='text'>
+          {this.renderText()}
+        </div>
       </div>
     )
   }
+}
+
+Bubble.defaultProps = {
+  text: '',
 }
 
 export default Bubble
