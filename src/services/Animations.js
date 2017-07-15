@@ -369,15 +369,6 @@ class Animations {
       }, 25000)
     }
   }
-
-  reset() {
-    new ResetPosition().play()
-    new RestLeftHand().play()
-    new RestRightHand().play()
-    new ResetCheesePosition().play()
-    new ResetHamPosition().play()
-    new ResetBreadPosition().play()
-  }
 }
 
 export default Animations
