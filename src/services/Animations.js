@@ -104,34 +104,65 @@ class Animations {
     }
 
     if ( action === 'processing' ) {
-      let gesture = ['scratch head', 'rub belly'][Math.floor(Math.random() * 2)]
-      if ( gesture === 'scratch head' ) {
-        tl.add(new ResetPosition().timeline.play())
-        tl.add(new StretchRightHand().timeline.timeScale(2).play(), '-=0.35')
-        tl.add(new RaiseRightHand().timeline.timeScale(2).play(), '-=0.35')
-        tl.add(new BendRightHand().timeline.timeScale(2).play(), '-=0.5')
-        tl.add(new TiltHeadRight().timeline.play(), '-=0.5')
-        tl.add(new ShakeRightHand().timeline.play(), '-=0.25')
-        tl.add(new ResetHead().timeline.play(), '-=0.25')
-        tl.add(new RestRightHand().timeline.timeScale(2).play(), '-=0.5')
+      let gestures = []
+      if ( !!object ) {
+        if ( object !== 'bread' ) {
+          gestures.push('rub belly')
+        }
+      } else {
+        gestures = ['think', 'scratch head', 'rub belly']
       }
-      if ( gesture === 'rub belly' ) {
-        tl.add(new ResetPosition().timeline.play())
-        tl.add(new PullDownRightHand().timeline.timeScale(1.5).play(), '-=0.55')
-        tl.add(new PullInRightHand().timeline.timeScale(1.5).play(), '-=0.55')
-        tl.add(new PullUpRightHand().timeline.timeScale(1.5).play(), '-=0.55')
-        tl.add(new GrowRightHand().timeline.timeScale(1).play(), '-=1')
-        tl.add(new PullInRightHand().timeline.timeScale(1.5).play(), '-=0.55')
-        tl.add(new PullDownRightHand().timeline.timeScale(1.5).play(), '-=0.55')
-        tl.add(new ShrinkRightHand().timeline.timeScale(1).play(), '-=1')
-        tl.add(new PullInRightHand().timeline.timeScale(1.5).play(), '-=0.45')
-        tl.add(new PullUpRightHand().timeline.timeScale(1.5).play(), '-=0.55')
-        tl.add(new GrowRightHand().timeline.timeScale(1).play(), '-=1')
-        tl.add(new PullInRightHand().timeline.timeScale(1.5).play(), '-=0.55')
-        tl.add(new PullDownRightHand().timeline.timeScale(1.5).play(), '-=0.55')
-        tl.add(new ShrinkRightHand().timeline.timeScale(1).play(), '-=1')
-        tl.add(new RestRightHand().timeline.timeScale(1.5).play(), '-=0.55')
-      }
+      action = gestures[Math.floor(Math.random() * gestures.length)]
+    }
+
+    if ( action === 'think' ) {
+      tl.add(new ResetPosition().timeline.play())
+      tl.add(new PullDownRightHand().timeline.timeScale(1.5).play(), '-=0.55')
+      tl.add(new PullInRightHand().timeline.timeScale(1.5).play(), '-=0.55')
+      tl.add(new GrowRightHand().timeline.timeScale(1).play(), '-=1')
+      tl.add(new GrowRightHand().timeline.timeScale(1).play(), '-=1')
+      tl.add(new GrowRightHand().timeline.timeScale(1).play(), '-=1')
+      tl.add(new PullDownLeftHand().timeline.timeScale(1.5).play(), '-=0.55')
+      tl.add(new PullInLeftHand().timeline.timeScale(1.5).play(), '-=0.55')
+      tl.add(new PullUpLeftHand().timeline.timeScale(1.5).play(), '-=0.55')
+      tl.add(new GrowLeftHand().timeline.timeScale(1).play(), '-=1')
+      tl.add(new GrowLeftHand().timeline.timeScale(1).play(), '-=1')
+      tl.add(new TiltHeadLeft().timeline.play(), '-=0.5')
+      tl.add(new LookLeft().timeline.play(), '-=0.5')
+      tl.add(new LookRight().timeline.play(), '-=0.25')
+      tl.add(new LookLeft().timeline.play(), '-=0.5')
+      tl.add(new ResetHead().timeline.play(), '-=0.5')
+      tl.add(new RestLeftHand().timeline.timeScale(1).play(), '-=0.25')
+      tl.add(new RestRightHand().timeline.timeScale(1).play(), '-=0.75')
+    }
+
+    if ( action === 'scratch head' ) {
+      tl.add(new ResetPosition().timeline.play())
+      tl.add(new StretchRightHand().timeline.timeScale(2).play(), '-=0.35')
+      tl.add(new RaiseRightHand().timeline.timeScale(2).play(), '-=0.35')
+      tl.add(new BendRightHand().timeline.timeScale(2).play(), '-=0.5')
+      tl.add(new TiltHeadRight().timeline.play(), '-=0.5')
+      tl.add(new ShakeRightHand().timeline.play(), '-=0.25')
+      tl.add(new ResetHead().timeline.play(), '-=0.25')
+      tl.add(new RestRightHand().timeline.timeScale(2).play(), '-=0.5')
+    }
+
+    if ( action === 'rub belly' ) {
+      tl.add(new ResetPosition().timeline.play())
+      tl.add(new PullDownRightHand().timeline.timeScale(1.5).play(), '-=0.55')
+      tl.add(new PullInRightHand().timeline.timeScale(1.5).play(), '-=0.55')
+      tl.add(new PullUpRightHand().timeline.timeScale(1.5).play(), '-=0.55')
+      tl.add(new GrowRightHand().timeline.timeScale(1).play(), '-=1')
+      tl.add(new PullInRightHand().timeline.timeScale(1.5).play(), '-=0.55')
+      tl.add(new PullDownRightHand().timeline.timeScale(1.5).play(), '-=0.55')
+      tl.add(new ShrinkRightHand().timeline.timeScale(1).play(), '-=1')
+      tl.add(new PullInRightHand().timeline.timeScale(1.5).play(), '-=0.45')
+      tl.add(new PullUpRightHand().timeline.timeScale(1.5).play(), '-=0.55')
+      tl.add(new GrowRightHand().timeline.timeScale(1).play(), '-=1')
+      tl.add(new PullInRightHand().timeline.timeScale(1.5).play(), '-=0.55')
+      tl.add(new PullDownRightHand().timeline.timeScale(1.5).play(), '-=0.55')
+      tl.add(new ShrinkRightHand().timeline.timeScale(1).play(), '-=1')
+      tl.add(new RestRightHand().timeline.timeScale(1.5).play(), '-=0.55')
     }
 
     if ( action === 'shake head' ) {
