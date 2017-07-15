@@ -125,7 +125,9 @@ class Animations {
       tl.add(new ResetPosition().timeline.play())
       tl.add(new LookLeft().timeline.play())
       tl.add(new LookRight().timeline.play())
-      tl.add(new Blink().timeline.play())
+      tl.add(new Talk().timeline.timeScale(1.25).play())
+      tl.add(new Talk().timeline.timeScale(1.25).play())
+      tl.add(new Blink().timeline.play(), '+=0.25')
     }
 
     if ( action === 'squint eyes' ) {
@@ -198,6 +200,8 @@ class Animations {
       tl.add(new BendHead().timeline.play(), '-=0.5')
       tl.add(new LookDown().timeline.play(), '-=0.5')
       tl.add(new Blink().timeline.play(), '-=0.5')
+      tl.add(new Talk().timeline.timeScale(1.25).play())
+      tl.add(new Talk().timeline.timeScale(1.25).play())
       tl.add(new ResetHead().timeline.play())
       tl.add(new RestLeftHand().timeline.timeScale(1).play(), '-=0.25')
     }
