@@ -1,35 +1,35 @@
 import {TimelineMax, Back} from 'gsap'
 
-class PullLeftHand {
+class PullDownLeftHand {
 
   constructor() {
     this.timeline = new TimelineMax({
       paused: true,
     })
     this.timeline
-      .add('action-pull-left-hand')
+      .add('action-pull-down-left-hand')
       .to('.chef .left-hand .arm-1', 0.5, {
         rotation: -60,
         transformOrigin: '100% 50%',
         ease: Back.easeOut,
-      }, 'action-pull-left-hand')
+      }, 'action-pull-down-left-hand')
       .to('.chef .left-hand .arm-1 .bolt', 0.5, {
         rotation: '-=180',
         transformOrigin: '50% 50%',
         ease: Back.easeOut,
-      }, 'action-pull-left-hand')
+      }, 'action-pull-down-left-hand')
       .to('.chef .left-hand .arm-2', 0.5, {
         x: 45,
         y: 85,
         rotation: -135,
         transformOrigin: '100% 50%',
         ease: Back.easeOut,
-      }, 'action-pull-left-hand')
+      }, 'action-pull-down-left-hand')
       .to('.chef .left-hand .arm-2 .claw', 0.25, {
         rotation: -5,
         transformOrigin: '50% 50%',
         ease: Back.easeOut,
-      }, 'action-pull-left-hand+=0.25')
+      }, 'action-pull-down-left-hand+=0.25')
       .staggerFromTo('.chef .left-hand .arm-2 .claw .finger', 0.5, {
         rotation: 15,
         transformOrigin: '100% 50%',
@@ -38,7 +38,7 @@ class PullLeftHand {
         rotation: 0,
         transformOrigin: '100% 50%',
         ease: Back.easeOut,
-      }, 0.15, 'action-pull-left-hand+=0.25')
+      }, 0.15, 'action-pull-down-left-hand+=0.25')
   }
 
   play() {
@@ -49,4 +49,4 @@ class PullLeftHand {
   }
 }
 
-export default PullLeftHand
+export default PullDownLeftHand

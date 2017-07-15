@@ -22,7 +22,7 @@ import RaiseLeftHand from '../animations/RaiseLeftHand'
 import StretchLeftHand from '../animations/StretchLeftHand'
 import LowerLeftHand from '../animations/LowerLeftHand'
 import RestLeftHand from '../animations/RestLeftHand'
-import PullLeftHand from '../animations/PullLeftHand'
+import PullDownLeftHand from '../animations/PullDownLeftHand'
 import GrowLeftHand from '../animations/GrowLeftHand'
 import ShrinkLeftHand from '../animations/ShrinkLeftHand'
 import ShakeLeftHand from '../animations/ShakeLeftHand'
@@ -33,7 +33,7 @@ import RaiseRightHand from '../animations/RaiseRightHand'
 import StretchRightHand from '../animations/StretchRightHand'
 import LowerRightHand from '../animations/LowerRightHand'
 import RestRightHand from '../animations/RestRightHand'
-import PullRightHand from '../animations/PullRightHand'
+import PullDownRightHand from '../animations/PullDownRightHand'
 import GrowRightHand from '../animations/GrowRightHand'
 import ShrinkRightHand from '../animations/ShrinkRightHand'
 import ShakeRightHand from '../animations/ShakeRightHand'
@@ -195,7 +195,7 @@ class Animations {
       if ( object === 'cheese' ) {
         tl.add(new MoveDown().timeline.play())
         tl.add(new MoveCheeseDown(100).timeline.play(), '-=0.5')
-        tl.add(new PullLeftHand().timeline.play())
+        tl.add(new PullDownLeftHand().timeline.play())
         tl.add(new MoveCheeseRight(120).timeline.play(), '-=1.1')
         tl.add(new GrowLeftHand().timeline.play())
         tl.add(new MoveCheeseDiagonally(35).timeline.play(), '-=0.5')
@@ -213,7 +213,7 @@ class Animations {
       if ( object === 'ham' ) {
         tl.add(new MoveDown().timeline.play())
         tl.add(new MoveHamDown(90).timeline.play(), '-=0.5')
-        tl.add(new PullLeftHand().timeline.play())
+        tl.add(new PullDownLeftHand().timeline.play())
         tl.add(new MoveHamRight(90).timeline.play(), '-=1')
         tl.add(new Blink().timeline.play(), '-=0.25')
         tl.add(new GrowLeftHand().timeline.play())
@@ -231,7 +231,7 @@ class Animations {
       if ( object === 'bread' ) {
         tl.add(new MoveDown().timeline.play())
         tl.add(new MoveBreadDown(80).timeline.play(), '-=0.5')
-        tl.add(new PullRightHand().timeline.play())
+        tl.add(new PullDownRightHand().timeline.play())
         tl.add(new Blink().timeline.play(), '-=0.25')
         tl.add(new MoveBreadLeft(100).timeline.play(), '-=1.55')
         tl.add(new GrowRightHand().timeline.play(), '-=0.5')
