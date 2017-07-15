@@ -26,7 +26,7 @@ class PullDownRightHand {
         ease: Back.easeOut,
       }, 'action-pull-down-right-hand')
       .to('.chef .right-hand .arm-2 .claw', 0.25, {
-        rotation: 5,
+        rotation: -10,
         transformOrigin: '50% 50%',
         ease: Back.easeOut,
       }, 'action-pull-down-right-hand+=0.25')
