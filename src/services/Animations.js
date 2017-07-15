@@ -107,13 +107,11 @@ class Animations {
 
     if ( action === 'processing' ) {
       let gestures = [
-        'scratch head',
         'shift eyes',
         'squint eyes',
       ]
       if ( !!object && object !== 'bread' ) {
-        gestures.push('rub belly')
-        gestures.push('think')
+        gestures.push('rub belly', 'think', 'scratch head')
       }
       action = gestures[Math.floor(Math.random() * gestures.length)]
     }
