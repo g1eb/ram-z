@@ -1,10 +1,11 @@
 .tooltip {
   position: absolute;
   display: none;
-  width: 20vw;
+  width: auto;
   height: auto;
   padding: 0.5em;
   min-width: 100px;
+  max-width: 25vw;
   min-height: 50px;
   text-align: center;
   background: rgba(255, 255, 255, 0.75);
@@ -18,7 +19,7 @@
   bottom: -3.5em;
   left: 0.5em;
   width: 0.35em;
-  height: 3.51em;
+  height: 3.5em;
   background: rgba(255, 255, 255, 0.75);
   border: 0.1em solid #ccc;
   border-top: 0;
@@ -51,8 +52,85 @@
   font-size: 0.75em;
 }
 
+.tooltip.sandwich {
+  display: block;
+  bottom: 12vw;
+  right: 10vw;
+}
+.tooltip.cheese {
+  display: block;
+  bottom: 17vw;
+  right: 30vw;
+}
+.tooltip.ham {
+  display: block;
+  bottom: 10vw;
+  right: 32vw;
+}
+.tooltip.bread {
+  display: block;
+  bottom: 10vw;
+  right: 6vw;
+}
+.tooltip.bread::before {
+  left: auto;
+  right: 4em;
+}
+.tooltip.bread::after {
+  left: auto;
+  right: 3.8em;
+}
+.tooltip.ham-slices {
+  display: block;
+  bottom: 9.5vw;
+  right: 24vw;
+}
+.tooltip.cheese-slices {
+  display: block;
+  bottom: 10vw;
+  right: 20vw;
+}
 .tooltip.cheese-wedge {
   display: block;
   bottom: 14vw;
-  right: 26vw;
+  right: 21vw;
+}
+.tooltip.cheese-slicer {
+  display: block;
+  bottom: 14vw;
+  right: 15.5vw;
+}
+.tooltip.knife {
+  display: block;
+  bottom: 12vw;
+  right: 11.5vw;
+}
+.tooltip.fork {
+  display: block;
+  bottom: 12vw;
+  right: 1vw;
+}
+.tooltip.fork::before {
+  left: 3.2em;
+}
+.tooltip.fork::after {
+  left: 3em;
+}
+.tooltip.plate {
+  display: block;
+  bottom: 12vw;
+  right: 8vw;
+}
+.tooltip.grill {
+  display: block;
+  bottom: 12vw;
+  right: 1vw;
+}
+.tooltip.grill::before {
+  left: auto;
+  right: 1em;
+}
+.tooltip.grill::after {
+  left: auto;
+  right: 0.8em;
 }
