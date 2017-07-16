@@ -16,7 +16,7 @@ class Bubble extends React.Component {
       .staggerFrom('.bubble span', 0.5, {
         autoAlpha: 0,
         ease: SteppedEase.config(0.025),
-      }, 0.025, '-=0.25')
+      }, 0.025, '-=0.75')
   }
 
   renderText() {

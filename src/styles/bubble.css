@@ -1,25 +1,23 @@
 .bubble {
   position: absolute;
-  top: 10vw;
+  top: 5vw;
   right: 5vw;
   width: 15vw;
-  height: 5vw;
+  height: 100%;
   min-width: 150px;
   min-height: 50px;
+  max-height: 10vw;
   text-align: center;
-  line-height: 4.3vw;
-  color: #999;
   background: rgba(255, 255, 255, 0.75);
   border: 0.15em solid #ccc;
   border-radius: 15vw / 10vw;
 }
-
 .bubble::before {
   content: '';
   display: block;
   position: absolute;
-  bottom: -0.75em;
-  left: -0.75em;
+  bottom: -0.5em;
+  left: -0.5em;
   width: 1.5em;
   height: 1.5em;
   background: rgba(255, 255, 255, 0.75);
@@ -39,4 +37,19 @@
   border: 0.15em solid #ccc;
   border-radius: 50%;
   z-index: 10;
+}
+
+.bubble .text {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 15vw / 10vw;
+  color: #999;
+  padding: 1em;
+  line-height: 1em;
+  white-space: pre-wrap;
+}
+
+.bubble .text span {
+  display: inline-block;
 }
