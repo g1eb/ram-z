@@ -14,7 +14,6 @@ import Cheese from './Cheese'
 import Ham from './Ham'
 import Bread from './Bread'
 import Sandwich from './Sandwich'
-import GrilledSandwich from './GrilledSandwich'
 import BreadSlice from './BreadSlice'
 import CheeseSlice from './CheeseSlice'
 import HamSlice from './HamSlice'
@@ -32,19 +31,41 @@ class Table extends React.Component {
     return (
       <g className="table">
         <TableTop timeline={this.timeline} />
-        <Grill timeline={this.timeline} />
+        <Grill timeline={this.timeline}
+          showTooltip={this.props.showTooltip}
+          hideTooltip={this.props.hideTooltip} />
         <Placemat timeline={this.timeline} />
-        <Plate timeline={this.timeline} />
-        <Knife timeline={this.timeline} />
-        <Fork timeline={this.timeline} />
-        <CheeseSlicer timeline={this.timeline} />
-        <CheeseWedge timeline={this.timeline} />
-        <Cheese timeline={this.timeline} />
-        <Ham timeline={this.timeline} />
-        <Platter timeline={this.timeline} />
-        <Bread timeline={this.timeline} />
-        <Sandwich stack={this.props.sandwich} />
-        <GrilledSandwich />
+        <Plate timeline={this.timeline}
+          showTooltip={this.props.showTooltip}
+          hideTooltip={this.props.hideTooltip} />
+        <Knife timeline={this.timeline}
+          showTooltip={this.props.showTooltip}
+          hideTooltip={this.props.hideTooltip} />
+        <Fork timeline={this.timeline}
+          showTooltip={this.props.showTooltip}
+          hideTooltip={this.props.hideTooltip} />
+        <CheeseSlicer timeline={this.timeline}
+          showTooltip={this.props.showTooltip}
+          hideTooltip={this.props.hideTooltip} />
+        <CheeseWedge timeline={this.timeline}
+          showTooltip={this.props.showTooltip}
+          hideTooltip={this.props.hideTooltip} />
+        <Cheese
+          timeline={this.timeline}
+          showTooltip={this.props.showTooltip}
+          hideTooltip={this.props.hideTooltip} />
+        <Ham timeline={this.timeline}
+          showTooltip={this.props.showTooltip}
+          hideTooltip={this.props.hideTooltip} />
+        <Platter timeline={this.timeline}
+          showTooltip={this.props.showTooltip}
+          hideTooltip={this.props.hideTooltip} />
+        <Bread timeline={this.timeline}
+          showTooltip={this.props.showTooltip}
+          hideTooltip={this.props.hideTooltip} />
+        <Sandwich stack={this.props.sandwich}
+          showTooltip={this.props.showTooltip}
+          hideTooltip={this.props.hideTooltip} />
         <BreadSlice />
         <CheeseSlice />
         <HamSlice />
@@ -54,6 +75,8 @@ class Table extends React.Component {
 }
 
 Table.defaultProps = {
+  showTooltip: undefined,
+  hideTooltip: undefined,
   sandwich: [],
 }
 

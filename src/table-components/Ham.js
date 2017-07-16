@@ -14,7 +14,11 @@ class Ham extends React.Component {
 
   render() {
     return (
-      <g className="ham"  transform="translate(750 965)">
+      <g className="ham"
+        style={{cursor: 'pointer'}}
+        transform="translate(780 965)"
+        onMouseEnter={() => this.props.showTooltip('ham')}
+        onMouseLeave={() => this.props.hideTooltip()}>
         <g transform="translate(0 58)" fill="#FEFEFE">
           <rect x="7" y="4" width="25" height="10"></rect>
           <circle cx="5" cy="13" r="5"></circle>
@@ -30,6 +34,8 @@ class Ham extends React.Component {
 }
 
 Ham.defaultProps = {
+  showTooltip: undefined,
+  hideTooltip: undefined,
   timeline: undefined,
 }
 

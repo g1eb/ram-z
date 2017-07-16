@@ -50,9 +50,6 @@ class GrilledSandwich extends React.Component {
 }
 
 GrilledSandwich.defaultProps = {
-  breadSlices: 0,
-  cheeseSlices: 0,
-  hamSlices: 0,
   grilled: true,
 }
 

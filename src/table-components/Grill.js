@@ -20,7 +20,11 @@ class Grill extends React.Component {
 
   render() {
     return (
-      <g className="grill" transform="translate(1721 748)">
+      <g className="grill"
+        style={{cursor: 'pointer'}}
+        transform="translate(1721 748)"
+        onMouseEnter={() => this.props.showTooltip('grill')}
+        onMouseLeave={() => this.props.hideTooltip()}>
         <g className="main" transform="translate(13.000000, 0.000000)">
           <path d="M186,332 L103.517641,332 L-4.60617965,261.522645 C-8.5336487,258.962639 -11.0383371,254.713603 -11.376259,250.037659 L-12.3741839,236.229022 C-12.8041705,230.279147 -9.66764474,224.639988 -4.38594932,221.866977 L186,121.909973 L186,332 Z" fill="#888888"></path>
           <path d="M186,332 L152.009903,332 L-5.82953916,231.070326 C-8.15599325,229.582687 -8.83598651,226.490752 -7.3483466,224.164298 C-6.88025738,223.432274 -6.22948698,222.834867 -5.46018293,222.430964 L186,121.9097 L186,332 Z" fill="#AAAAAA"></path>
@@ -57,6 +61,8 @@ class Grill extends React.Component {
 }
 
 Grill.defaultProps = {
+  showTooltip: undefined,
+  hideTooltip: undefined,
   timeline: undefined,
 }
 
