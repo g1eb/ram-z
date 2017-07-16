@@ -11,6 +11,7 @@ import Bubble from './ui-components/Bubble'
 import Chef from './chef-components/Chef'
 import Chat from './ui-components/Chat'
 import Intro from './ui-components/Intro'
+import Tooltip from './ui-components/Tooltip'
 
 // Styles
 import './styles/app.css'
@@ -26,6 +27,7 @@ class App extends React.Component {
       processing: false,
       messages: [],
       sandwich: [],
+      tooltip: undefined,
     }
 
     this.player = ''
@@ -139,7 +141,9 @@ class App extends React.Component {
     if ( !this.state.intro ) {
       return (
         <Chef onEnter={this.greet.bind(this)}>
-          <Table sandwich={this.state.sandwich} />
+          <Table sandwich={this.state.sandwich}
+            showTooltip={this.showTooltip.bind(this)}
+            hideTooltip={this.hideTooltip.bind(this)} />
         </Chef>
       )
     }
@@ -162,6 +166,20 @@ class App extends React.Component {
     }
   }
 
+  showTooltip(tooltip) {
+    this.setState({tooltip})
+  }
+
+  hideTooltip(tooltip) {
+    this.setState({tooltip})
+  }
+
+  renderTooltip() {
+    if ( this.state.tooltip ) {
+      return <Tooltip item={this.state.tooltip} />
+    }
+  }
+
   render() {
     return (
       <div>
@@ -172,6 +190,7 @@ class App extends React.Component {
         { this.renderChat() }
         { this.renderIntro() }
         { this.renderBubble() }
+        { this.renderTooltip() }
       </div>
     )
   }
