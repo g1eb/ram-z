@@ -113,8 +113,11 @@ class Animator {
         'shift eyes',
         'squint eyes',
       ]
+      if ( !object ) {
+        gestures.push('think')
+      }
       if ( object !== 'bread' ) {
-        gestures.push('rub belly', 'think', 'scratch head')
+        gestures.push('rub belly', 'scratch head')
       }
       if ( object !== 'ham' && object !== 'cheese' ) {
         gestures.push('check time')
