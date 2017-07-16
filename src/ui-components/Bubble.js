@@ -7,16 +7,15 @@ class Bubble extends React.Component {
 
   componentDidMount() {
     let tl = new TimelineMax()
-    tl
-      .from('.bubble', 0.5, {
-        alpha: 0,
-        y: 100,
-        ease: Back.easeOut,
-      })
-      .staggerFrom('.bubble span', 0.5, {
-        autoAlpha: 0,
-        ease: SteppedEase.config(0.025),
-      }, 0.025, '-=0.75')
+    tl.from('.bubble', 0.5, {
+      alpha: 0,
+      y: 100,
+      ease: Back.easeOut,
+    })
+    tl.staggerFrom('.bubble span', 0.5, {
+      autoAlpha: 0,
+      ease: SteppedEase.config(0.025),
+    }, 0.025, '-=0.75')
   }
 
   renderText() {
