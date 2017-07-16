@@ -72,6 +72,12 @@ import ResetBreadPosition from '../animations/ResetBreadPosition'
 
 class Animator {
 
+  constructor() {
+    window.onblur = () => {
+      window.clearTimeout(this.timeoutId)
+    }
+  }
+
   play(action, object) {
     return new Promise((resolve) => {
       this.resetIdleAnimation(action, object)
