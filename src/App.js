@@ -70,8 +70,10 @@ class App extends React.Component {
   }
 
   say(text) {
-    this.addMessage('ram-z', text)
-    this.animator.play('talk')
+    return new Promise((resolve, reject) => {
+      this.animator.play('talk')
+      this.addMessage('ram-z', text).then(resolve)
+    })
   }
 
   addMessage(author, text) {
