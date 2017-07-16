@@ -29,6 +29,7 @@ class App extends React.Component {
     }
 
     this.player = ''
+    this.responding = false;
 
     this.condition = Math.floor(Math.random() * 2) + 1
     this.parser = new Parser(this.condition)
@@ -99,24 +100,29 @@ class App extends React.Component {
   }
 
   respond(res) {
+    this.responding = true;
+    this.animator.play('processing', res.object)
     window.setTimeout(() => {
       this.say(res.message)
       this.updateSandwich(res.action, res.object)
       this.animator.play(res.action, res.object).then(() => {
-        this.say(res.question)
+        this.say(res.question).then(() => {
+          this.responding = false;
+        })
       })
-    }, Math.floor(Math.random() * 2000) + 1000)
- }
+    }, Math.floor(Math.random() * 2000) + 2000)
+  }
 
   process(text) {
     this.addMessage('user', text).then(() => {
-      this.animator.play('processing')
       if ( !!this.player ) {
-        this.parser.process(text).then((res) => {
-          this.respond(res)
-        }, (err) => {
-          this.respond(err)
-        })
+        if ( !this.responding ) {
+          this.parser.process(text).then((res) => {
+            this.respond(res)
+          }, (err) => {
+            this.respond(err)
+          })
+        }
       } else {
         this.introduce(text)
       }
