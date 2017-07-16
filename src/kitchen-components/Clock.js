@@ -1,5 +1,5 @@
 import React from 'react'
-import {TweenMax, Back, Power2} from 'gsap'
+import {Back, Power2} from 'gsap'
 
 class Clock extends React.Component {
 
@@ -20,14 +20,6 @@ class Clock extends React.Component {
         transformOrigin: '7.3% 50%',
         ease: Power2.easeIn,
       }, 'enter-kitchen+=1')
-
-    window.setInterval(() => {
-      TweenMax.to('.clock .minutes', 0.25, {
-        rotation: '+=1',
-        transformOrigin: '7.3% 50%',
-        ease: Power2.easeIn,
-      })
-    }, 60*1000)
   }
 
   render() {
