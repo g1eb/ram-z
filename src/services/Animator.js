@@ -181,7 +181,7 @@ class Animator {
       tl.add(new GrowRightHand().timeline.timeScale(1).play(), '-=1')
       tl.add(new PullDownLeftHand().timeline.timeScale(1.5).play(), '-=0.55')
       tl.add(new PullInLeftHand().timeline.timeScale(1.5).play(), '-=0.55')
-      tl.add(new PullUpLeftHand().timeline.timeScale(1.5).play(), '-=0.55')
+      tl.add(new PullUpLeftHand(-250).timeline.timeScale(1.5).play(), '-=0.55')
       tl.add(new GrowLeftHand().timeline.timeScale(1).play(), '-=1')
       tl.add(new GrowLeftHand().timeline.timeScale(1).play(), '-=1')
       tl.add(new TiltHeadLeft().timeline.play(), '-=0.5')

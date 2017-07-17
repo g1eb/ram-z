@@ -3,7 +3,7 @@ import {TimelineMax, Back} from 'gsap'
 
 class PullUpLeftHand {
 
-  constructor() {
+  constructor(angle=-210) {
     this.timeline = new TimelineMax({
       paused: true,
     })
@@ -22,7 +22,7 @@ class PullUpLeftHand {
       .to('.chef .left-hand .arm-2', 0.5, {
         x: 100,
         y: 100,
-        rotation: -250,
+        rotation: `${angle}`,
         transformOrigin: '100% 50%',
         ease: Back.easeOut,
       }, 'action-pull-up-left-hand')
