@@ -26,6 +26,7 @@ import RaiseLeftHand from '../animations/RaiseLeftHand'
 import StretchLeftHand from '../animations/StretchLeftHand'
 import LowerLeftHand from '../animations/LowerLeftHand'
 import RestLeftHand from '../animations/RestLeftHand'
+import FiddleLeftHand from '../animations/FiddleLeftHand'
 import PullDownLeftHand from '../animations/PullDownLeftHand'
 import PullInLeftHand from '../animations/PullInLeftHand'
 import PullUpLeftHand from '../animations/PullUpLeftHand'
@@ -39,6 +40,7 @@ import RaiseRightHand from '../animations/RaiseRightHand'
 import StretchRightHand from '../animations/StretchRightHand'
 import LowerRightHand from '../animations/LowerRightHand'
 import RestRightHand from '../animations/RestRightHand'
+import FiddleRightHand from '../animations/FiddleRightHand'
 import PullDownRightHand from '../animations/PullDownRightHand'
 import PullInRightHand from '../animations/PullInRightHand'
 import PullUpRightHand from '../animations/PullUpRightHand'
@@ -112,6 +114,7 @@ class Animator {
         'blink',
         'shift eyes',
         'squint eyes',
+        'fiddle',
       ]
       if ( !object ) {
         gestures.push('think')
@@ -144,6 +147,11 @@ class Animator {
       tl.add(new RestLeftHand().timeline.timeScale(1).play(), '-=0.25')
       tl.add(new MoveDown().timeline.timeScale(2).play(), '-=2')
       tl.add(new Blink().timeline.play(), '+=1')
+    }
+
+    if ( action === 'fiddle' ) {
+      tl.add(new FiddleLeftHand().timeline.play())
+      tl.add(new FiddleRightHand().timeline.play())
     }
 
     if ( action === 'shift eyes' ) {
