@@ -116,6 +116,7 @@ class Animator {
         'shift eyes',
         'squint eyes',
         'fiddle',
+        'sleep',
       ]
       if ( !object ) {
         gestures.push('think', 'move')
@@ -171,6 +172,24 @@ class Animator {
       tl.add(new LookRight().timeline.play())
       tl.add(new OpenEyes().timeline.play())
       tl.add(new Blink().timeline.play())
+    }
+
+    if ( action === 'sleep' ) {
+      tl.add(new ResetPosition().timeline.play())
+      tl.add(new BendHead().timeline.timeScale(0.25).play())
+      tl.add(new CloseEyes().timeline.timeScale(0.25).play(), '-=0.75')
+      tl.add(new LookDown().timeline.timeScale(0.5).play(), '-=0.75')
+      tl.add(new ResetHead().timeline.play(), '-=1.25')
+      tl.add(new OpenEyes().timeline.play(), '-=1')
+      tl.add(new BendHead().timeline.timeScale(0.25).play())
+      tl.add(new CloseEyes().timeline.timeScale(0.25).play(), '-=0.75')
+      tl.add(new LookDown().timeline.timeScale(0.5).play(), '-=0.75')
+      tl.add(new ResetHead().timeline.play(), '-=1.25')
+      tl.add(new OpenEyes().timeline.play(), '-=1')
+      tl.add(new ResetHead().timeline.play())
+      tl.add(new Blink().timeline.play(), '-=0.5')
+      tl.add(new FiddleLeftHand().timeline.play())
+      tl.add(new FiddleRightHand().timeline.play())
     }
 
     if ( action === 'think' ) {
