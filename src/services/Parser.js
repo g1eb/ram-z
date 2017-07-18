@@ -13,10 +13,18 @@ class Parser {
       'them',
     ]
 
-    this.objects = [
+    this.cheese_objects = [
       'cheese',
+      'gouda',
+    ]
+    this.ham_objects = [
       'ham',
+      'bacon',
+      'meat',
+    ]
+    this.bread_objects = [
       'bread',
+      'toast',
     ]
 
     this.getActions = [
@@ -127,7 +135,17 @@ class Parser {
   }
 
   checkObjects(input, resolve, reject) {
-    let objects = this.objects.filter((o) => input.indexOf(o) >= 0)
+
+    let objects = []
+    input.split(' ').map((token) => {
+       if ( this.ham_objects.indexOf(token) >= 0 ) {
+         objects.push('ham')
+       } else if ( this.cheese_objects.indexOf(token) >= 0 ) {
+         objects.push('cheese')
+       } else if ( this.bread_objects.indexOf(token) >= 0 ) {
+         objects.push('bread')
+       }
+    })
 
     let pronouns = this.pronouns.filter((p) => input.indexOf(p) >= 0)
     if ( objects.length === 0 && pronouns.length > 0 && !!this.holdingObject ) {
