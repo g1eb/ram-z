@@ -103,8 +103,7 @@ class App extends React.Component {
 
   respond(res) {
     this.responding = true;
-    this.animator.play('processing', res.object)
-    window.setTimeout(() => {
+    this.animator.play('processing', res.object).then(() => {
       this.say(res.message)
       this.updateSandwich(res.action, res.object)
       this.animator.play(res.action, res.object).then(() => {
@@ -112,7 +111,7 @@ class App extends React.Component {
           this.responding = false;
         })
       })
-    }, Math.floor(Math.random() * 2000) + 2000)
+    })
   }
 
   process(text) {
