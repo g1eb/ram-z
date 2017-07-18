@@ -13,6 +13,7 @@ import Talk from '../animations/Talk'
 import Blink from '../animations/Blink'
 import Squint from '../animations/Squint'
 import OpenEyes from '../animations/OpenEyes'
+import CloseEyes from '../animations/CloseEyes'
 import LookDown from '../animations/LookDown'
 import LookLeft from '../animations/LookLeft'
 import LookRight from '../animations/LookRight'
@@ -123,7 +124,7 @@ class Animator {
         gestures.push('rub belly', 'scratch head')
       }
       if ( object !== 'ham' && object !== 'cheese' ) {
-        gestures.push('check time')
+        gestures.push('check time', 'facepalm')
       }
       action = gestures[Math.floor(Math.random() * gestures.length)]
     }
@@ -237,6 +238,27 @@ class Animator {
       tl.add(new Talk().timeline.timeScale(1.25).play())
       tl.add(new ResetHead().timeline.play())
       tl.add(new RestLeftHand().timeline.timeScale(1).play(), '-=0.25')
+    }
+
+    if ( action === 'facepalm' ) {
+      tl.add(new ResetPosition().timeline.play())
+      tl.add(new PullDownLeftHand().timeline.timeScale(1.25).play(), '-=0.55')
+      tl.add(new PullInLeftHand().timeline.timeScale(1.25).play(), '-=0.55')
+      tl.add(new PullUpLeftHand(-245).timeline.timeScale(1.25).play(), '-=0.55')
+      tl.add(new GrowLeftHand().timeline.timeScale(3).play())
+      tl.add(new GrowLeftHand().timeline.timeScale(3).play())
+      tl.add(new GrowLeftHand().timeline.timeScale(3).play())
+      tl.add(new CloseEyes().timeline.play(), '-=0.5')
+      tl.add(new BendHead().timeline.play(), '-=0.5')
+      tl.add(new LookDown().timeline.play(), '-=0.5')
+      tl.add(new TiltHeadLeft().timeline.play(), '-=0.5')
+      tl.add(new TiltHeadRight().timeline.play())
+      tl.add(new TiltHeadLeft().timeline.play())
+      tl.add(new ShakeLeftHand().timeline.timeScale(1).play(), '-=1')
+      tl.add(new ShakeLeftHand().timeline.timeScale(1).play(), '-=1')
+      tl.add(new OpenEyes().timeline.play())
+      tl.add(new ResetHead().timeline.play())
+      tl.add(new RestLeftHand().timeline.timeScale(1).play())
     }
 
     if ( action === 'shake head' ) {
