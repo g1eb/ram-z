@@ -157,6 +157,9 @@ class Parser {
         return objects[0]
       }
     } else if ( objects.length > 1 ) {
+      if ( !!this.holdingObject && objects.indexOf(this.holdingObject) >= 0 ) {
+        return this.holdingObject
+      }
       if ( !this.holdingObject ) {
         reject({
           action: 'confused',
