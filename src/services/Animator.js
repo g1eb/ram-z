@@ -242,9 +242,9 @@ class Animator {
 
     if ( action === 'facepalm' ) {
       tl.add(new ResetPosition().timeline.play())
-      tl.add(new PullDownLeftHand().timeline.timeScale(1.25).play(), '-=0.55')
-      tl.add(new PullInLeftHand().timeline.timeScale(1.25).play(), '-=0.55')
-      tl.add(new PullUpLeftHand(-245).timeline.timeScale(1.25).play(), '-=0.55')
+      tl.add(new PullDownLeftHand().timeline.timeScale(2).play())
+      tl.add(new PullInLeftHand().timeline.timeScale(2).play(), '-=0.5')
+      tl.add(new PullUpLeftHand(-245).timeline.timeScale(2).play(), '-=0.5')
       tl.add(new GrowLeftHand().timeline.timeScale(3).play())
       tl.add(new GrowLeftHand().timeline.timeScale(3).play())
       tl.add(new GrowLeftHand().timeline.timeScale(3).play())
@@ -254,11 +254,11 @@ class Animator {
       tl.add(new TiltHeadLeft().timeline.play(), '-=0.5')
       tl.add(new TiltHeadRight().timeline.play())
       tl.add(new TiltHeadLeft().timeline.play())
-      tl.add(new ShakeLeftHand().timeline.timeScale(1).play(), '-=1')
-      tl.add(new ShakeLeftHand().timeline.timeScale(1).play(), '-=1')
+      tl.add(new ShakeLeftHand().timeline.timeScale(1.5).play(), '-=1.25')
+      tl.add(new ShakeLeftHand().timeline.timeScale(1.5).play(), '-=0.5')
       tl.add(new OpenEyes().timeline.play())
       tl.add(new ResetHead().timeline.play())
-      tl.add(new RestLeftHand().timeline.timeScale(1).play())
+      tl.add(new RestLeftHand().timeline.play())
     }
 
     if ( action === 'shake head' ) {
