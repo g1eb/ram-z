@@ -119,7 +119,7 @@ class Animator {
         'sleep',
       ]
       if ( !object ) {
-        gestures.push('think', 'move')
+        gestures.push('think', 'move', 'hesitate')
       }
       if ( object !== 'bread' ) {
         gestures.push('rub belly', 'scratch head')
@@ -172,6 +172,21 @@ class Animator {
       tl.add(new LookRight().timeline.play())
       tl.add(new OpenEyes().timeline.play())
       tl.add(new Blink().timeline.play())
+    }
+
+    if ( action === 'hesitate' ) {
+      tl.add(new ResetPosition().timeline.play())
+      tl.add(new PullInLeftHand().timeline.play(), '-=0.25')
+      tl.add(new PullInRightHand().timeline.play(), '-=0.5')
+      tl.add(new LookLeft().timeline.play(), '-=0.5')
+      tl.add(new LookRight().timeline.play(), '-=0.25')
+      tl.add(new FiddleLeftHand().timeline.play(), '-=0.5')
+      tl.add(new FiddleRightHand().timeline.play(), '-=0.5')
+      tl.add(new Talk().timeline.timeScale(1.25).play())
+      tl.add(new Talk().timeline.timeScale(1.25).play())
+      tl.add(new Blink().timeline.play())
+      tl.add(new RestLeftHand().timeline.play(), '-=0.5')
+      tl.add(new RestRightHand().timeline.play(), '-=0.5')
     }
 
     if ( action === 'sleep' ) {
