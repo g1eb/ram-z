@@ -118,7 +118,7 @@ class Animator {
         'fiddle',
       ]
       if ( !object ) {
-        gestures.push('think')
+        gestures.push('think', 'move')
       }
       if ( object !== 'bread' ) {
         gestures.push('rub belly', 'scratch head')
@@ -193,6 +193,30 @@ class Animator {
       tl.add(new RestLeftHand().timeline.timeScale(1).play(), '-=0.25')
       tl.add(new RestRightHand().timeline.timeScale(1).play(), '-=0.75')
       tl.add(new Blink().timeline.play(), '-=1')
+    }
+
+    if ( action === 'move' ) {
+      tl.add(new ResetPosition().timeline.play())
+      tl.add(new MoveLeft().timeline.timeScale(2).play())
+      tl.add(new MoveLeft().timeline.timeScale(2).play())
+      tl.add(new RestRightHand().timeline.timeScale(2).play(), '-=0.5')
+      tl.add(new RaiseLeftHand().timeline.timeScale(2).play(), '-=0.5')
+      tl.add(new ShakeLeftHand().timeline.timeScale(2).play(), '-=0.25')
+      tl.add(new MoveRight().timeline.timeScale(2).play())
+      tl.add(new MoveRight().timeline.timeScale(2).play())
+      tl.add(new MoveRight().timeline.timeScale(2).play())
+      tl.add(new MoveRight().timeline.timeScale(2).play())
+      tl.add(new RestLeftHand().timeline.timeScale(2).play(), '-=0.75')
+      tl.add(new RaiseRightHand().timeline.timeScale(2).play(), '-=0.75')
+      tl.add(new ShakeRightHand().timeline.timeScale(2).play(), '-=0.25')
+      tl.add(new MoveLeft().timeline.timeScale(2).play())
+      tl.add(new MoveLeft().timeline.timeScale(2).play())
+      tl.add(new RestRightHand().timeline.timeScale(2).play(), '-=0.5')
+      tl.add(new RaiseLeftHand().timeline.timeScale(2).play(), '-=0.5')
+      tl.add(new ShakeLeftHand().timeline.timeScale(2).play(), '-=0.25')
+      tl.add(new ResetHead().timeline.play())
+      tl.add(new ResetPosition().timeline.play())
+      tl.add(new RestLeftHand().timeline.timeScale(2).play(), '-=0.5')
     }
 
     if ( action === 'scratch head' ) {
