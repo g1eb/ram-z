@@ -152,6 +152,8 @@ class Parser {
         this.checkGetActions(object, resolve, reject)
       } else if ( object && new RegExp(this.putActions.join('|')).test(input) ) {
         this.checkPutActions(object, resolve, reject)
+      } else if ( object && new RegExp(this.dropActions.join('|')).test(input) ) {
+        this.checkDropActions(object, resolve, reject)
       } else {
         this.checkOtherActions(object, resolve, reject)
       }
@@ -234,6 +236,33 @@ class Parser {
       if ( this.holdingObject === object ) {
         resolve({
           action: 'put',
+          object: object,
+          message: this.getResponse('confirmation'),
+          question: this.getQuestion('next'),
+        })
+        this.holdingObject = ''
+      } else {
+        reject({
+          action: 'shake head',
+          object: this.holdingObject,
+          message: this.getResponse('other object'),
+          question: this.getQuestion('use object', object),
+        })
+      }
+    } else {
+      reject({
+        action: 'confused',
+        message: this.getResponse('empty hands'),
+        question: this.getQuestion('get object', object),
+      })
+    }
+  }
+
+  checkDropActions(object, resolve, reject) {
+    if ( !!this.holdingObject ) {
+      if ( this.holdingObject === object ) {
+        resolve({
+          action: 'drop',
           object: object,
           message: this.getResponse('confirmation'),
           question: this.getQuestion('next'),
