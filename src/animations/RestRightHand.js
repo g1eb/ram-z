@@ -27,6 +27,7 @@ class RestRightHand {
       }, 'action-rest-right-hand')
       .to('.chef .right-hand .arm-2 .right-arm-2', 0.5, {
         scaleX: 1,
+        rotation: 0,
         transformOrigin: '0% 50%',
         ease: Back.easeOut,
       }, 'action-rest-right-hand')
