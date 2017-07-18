@@ -13,10 +13,18 @@ class Parser {
       'them',
     ]
 
-    this.objects = [
+    this.cheese_objects = [
       'cheese',
+      'gouda',
+    ]
+    this.ham_objects = [
       'ham',
+      'bacon',
+      'meat',
+    ]
+    this.bread_objects = [
       'bread',
+      'toast',
     ]
 
     this.getActions = [
@@ -39,6 +47,7 @@ class Parser {
       'acquire',
       'snatch',
       'cut',
+      'slice',
       'secure',
       'snag',
       'reap',
@@ -60,11 +69,34 @@ class Parser {
       'rest',
       'situate',
       'plunk',
-      'drop',
       'place',
       'add',
-      'throw',
       'cover',
+      'slide',
+      'deliver',
+      'yield',
+    ]
+
+    this.dropActions = [
+      'drop',
+      'dump',
+      'throw',
+      'discard',
+      'release',
+      'let go',
+      'let fall',
+      'shoot',
+      'undo',
+      'go back',
+      'give up',
+      'put back',
+      'put down',
+      'free',
+      'empty',
+      'clear',
+      'discharge',
+      'dispense',
+      'loose',
     ]
 
     this.confirmations = [
@@ -120,6 +152,8 @@ class Parser {
         this.checkGetActions(object, resolve, reject)
       } else if ( object && new RegExp(this.putActions.join('|')).test(input) ) {
         this.checkPutActions(object, resolve, reject)
+      } else if ( object && new RegExp(this.dropActions.join('|')).test(input) ) {
+        this.checkDropActions(object, resolve, reject)
       } else {
         this.checkOtherActions(object, resolve, reject)
       }
@@ -127,7 +161,17 @@ class Parser {
   }
 
   checkObjects(input, resolve, reject) {
-    let objects = this.objects.filter((o) => input.indexOf(o) >= 0)
+
+    let objects = []
+    input.split(' ').map((token) => {
+       if ( this.ham_objects.indexOf(token) >= 0 ) {
+         objects.push('ham')
+       } else if ( this.cheese_objects.indexOf(token) >= 0 ) {
+         objects.push('cheese')
+       } else if ( this.bread_objects.indexOf(token) >= 0 ) {
+         objects.push('bread')
+       }
+    })
 
     let pronouns = this.pronouns.filter((p) => input.indexOf(p) >= 0)
     if ( objects.length === 0 && pronouns.length > 0 && !!this.holdingObject ) {
@@ -139,6 +183,9 @@ class Parser {
         return objects[0]
       }
     } else if ( objects.length > 1 ) {
+      if ( !!this.holdingObject && objects.indexOf(this.holdingObject) >= 0 ) {
+        return this.holdingObject
+      }
       if ( !this.holdingObject ) {
         reject({
           action: 'confused',
@@ -189,6 +236,33 @@ class Parser {
       if ( this.holdingObject === object ) {
         resolve({
           action: 'put',
+          object: object,
+          message: this.getResponse('confirmation'),
+          question: this.getQuestion('next'),
+        })
+        this.holdingObject = ''
+      } else {
+        reject({
+          action: 'shake head',
+          object: this.holdingObject,
+          message: this.getResponse('other object'),
+          question: this.getQuestion('use object', object),
+        })
+      }
+    } else {
+      reject({
+        action: 'confused',
+        message: this.getResponse('empty hands'),
+        question: this.getQuestion('get object', object),
+      })
+    }
+  }
+
+  checkDropActions(object, resolve, reject) {
+    if ( !!this.holdingObject ) {
+      if ( this.holdingObject === object ) {
+        resolve({
+          action: 'drop',
           object: object,
           message: this.getResponse('confirmation'),
           question: this.getQuestion('next'),
