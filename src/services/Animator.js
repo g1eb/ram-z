@@ -182,7 +182,7 @@ class Animator {
       tl.add(new PullInLeftHand().timeline.play(), '-=0.25')
       tl.add(new PullInRightHand().timeline.play(), '-=0.5')
       tl.add(new LookLeft().timeline.play(), '-=0.5')
-      tl.add(new LookRight().timeline.play(), '-=0.25')
+      tl.add(new LookRight().timeline.play())
       tl.add(new FiddleLeftHand().timeline.play(), '-=0.5')
       tl.add(new FiddleRightHand().timeline.play(), '-=0.5')
       tl.add(new Talk().timeline.timeScale(1.25).play())
