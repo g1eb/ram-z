@@ -75,6 +75,7 @@ import ResetBreadPosition from '../animations/ResetBreadPosition'
 
 // Sandwich
 import MoveSandwichUp from '../animations/MoveSandwichUp'
+import ResetSandwichPosition from '../animations/ResetSandwichPosition'
 
 class Animator {
 
