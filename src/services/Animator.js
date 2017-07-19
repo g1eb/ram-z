@@ -539,6 +539,21 @@ class Animator {
         tl.add(new RestRightHand().timeline.play(), '-=0.5')
         tl.add(new RestRightHand().timeline.play(), '-=0.5')
       }
+      if ( object === 'sandwich' ) {
+        tl.add(new Blink().timeline.play())
+        tl.add(new LookDown().timeline.play())
+        tl.add(new Talk().timeline.timeScale(1.25).play())
+        tl.add(new Talk().timeline.timeScale(1.25).play())
+        tl.add(new PullUpRightHand().timeline.timeScale(2).play(), '-=0.5')
+        tl.add(new PullUpLeftHand().timeline.timeScale(2).play(), '-=0.3')
+        tl.add(new MoveSandwichUp(800).timeline.timeScale(1.5).play(), '-=0.75')
+        tl.add(new ResetSandwichPosition().timeline.play(), '-=0.25')
+        tl.add(new ResetHead().timeline.play())
+        tl.add(new ResetPosition().timeline.play())
+        tl.add(new RestLeftHand().timeline.play(), '-=0.5')
+        tl.add(new RestRightHand().timeline.play(), '-=0.5')
+        tl.add(new RestRightHand().timeline.play(), '-=0.5')
+      }
     }
   }
 }
