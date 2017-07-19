@@ -73,6 +73,9 @@ import MoveBreadLeft from '../animations/MoveBreadLeft'
 import MoveBreadDiagonally from '../animations/MoveBreadDiagonally'
 import ResetBreadPosition from '../animations/ResetBreadPosition'
 
+// Sandwich
+import MoveSandwichUp from '../animations/MoveSandwichUp'
+
 class Animator {
 
   constructor() {
