@@ -436,6 +436,7 @@ class Animator {
         tl.add(new ShrinkLeftHand().timeline.play(), '-=0.75')
         tl.add(new ShrinkRightHand().timeline.play(), '-=0.75')
         tl.add(new MoveSandwichUp(125).timeline.play(), '-=0.7')
+        tl.add(new Blink().timeline.play(), '-=0.5')
         tl.add(new PullInLeftHand().timeline.timeScale(1).play(), '-=0.6')
         tl.add(new PullInRightHand().timeline.timeScale(1).play(), '-=1.1')
       }
