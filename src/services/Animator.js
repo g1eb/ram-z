@@ -109,6 +109,16 @@ class Animator {
   resetIdleAnimation(action, object, msg) {
     if ( action !== 'talk' ) {
       window.clearTimeout(this.timeoutId)
+      if ( !!this.idleAnimation ) {
+        this.idleAnimation.kill()
+        new ResetPosition().timeline.play()
+        new ResetHead().timeline.play()
+        new ResetEyePosition().timeline.play()
+        if ( !object ) {
+          new RestLeftHand().timeline.play()
+          new RestRightHand().timeline.play()
+        }
+      }
       this.timeoutId = window.setTimeout(() => {
         this.idleAnimation = new TimelineMax({
           paused: true,
