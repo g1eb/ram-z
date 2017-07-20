@@ -8,15 +8,10 @@ class LookRight {
     })
     this.timeline
       .add('action-look-right')
-      .to('.chef .head .left-eye .pupil, .chef .head .right-eye .pupil', 0.15, {
+      .to('.chef .head .left-eye .pupil, .chef .head .right-eye .pupil', 0.25, {
         x: '+=5',
         ease: Power2.easeOut,
       }, 'action-look-right')
-      .to('.chef .head .left-eye .pupil, .chef .head .right-eye .pupil', 0.15, {
-        x: 0,
-        transformOrigin: '0% 50%',
-        ease: Power2.easeOut,
-      }, 'action-look-right+=0.75')
   }
 
   play() {

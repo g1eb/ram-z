@@ -8,7 +8,8 @@ class ResetEyePosition {
     })
     this.timeline
       .add('action-reset-eye-position')
-      .to('.chef .head .left-eye .pupil, .chef .head .right-eye .pupil', 0.15, {
+      .to('.chef .head .left-eye .pupil, .chef .head .right-eye .pupil', 0.25, {
+        x: 0,
         y: 0,
         transformOrigin: '0% 50%',
         ease: Power2.easeOut,

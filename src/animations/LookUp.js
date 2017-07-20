@@ -8,7 +8,7 @@ class LookUp {
     })
     this.timeline
       .add('action-look-up')
-      .to('.chef .head .left-eye .pupil, .chef .head .right-eye .pupil', 0.15, {
+      .to('.chef .head .left-eye .pupil, .chef .head .right-eye .pupil', 0.25, {
         y: '-=5',
         ease: Power2.easeOut,
       }, 'action-look-up')
