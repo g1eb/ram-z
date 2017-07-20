@@ -2,7 +2,8 @@ import React from 'react'
 import {TimelineMax} from 'gsap'
 
 import TableTop from './TableTop'
-import Grill from './Grill'
+import GrillTop from './GrillTop'
+import GrillBottom from './GrillBottom'
 import Placemat from './Placemat'
 import Plate from './Plate'
 import Knife from './Knife'
@@ -31,7 +32,7 @@ class Table extends React.Component {
     return (
       <g className="table">
         <TableTop timeline={this.timeline} />
-        <Grill timeline={this.timeline}
+        <GrillBottom timeline={this.timeline}
           showTooltip={this.props.showTooltip}
           hideTooltip={this.props.hideTooltip} />
         <Placemat timeline={this.timeline} />
@@ -69,6 +70,9 @@ class Table extends React.Component {
         <BreadSlice />
         <CheeseSlice />
         <HamSlice />
+        <GrillTop timeline={this.timeline}
+          showTooltip={this.props.showTooltip}
+          hideTooltip={this.props.hideTooltip} />
       </g>
     )
   }
