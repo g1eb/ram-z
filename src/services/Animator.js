@@ -538,6 +538,7 @@ class Animator {
         tl.add(new GrowLeftHand().timeline.timeScale(2).play(), '-=0.8')
         tl.add(new MoveSandwichDown(80).timeline.timeScale(2).play(), '-=1')
         tl.add(new MoveSandwichRight(80).timeline.timeScale(2).play(), '-=0.8')
+        tl.add(new Blink().timeline.play(), '-=1')
         tl.add(new GrowLeftHand().timeline.play())
         tl.add(new MoveSandwichDown(20).timeline.play(), '-=0.5')
         tl.add(new MoveSandwichRight(50).timeline.play(), '-=0.5')
