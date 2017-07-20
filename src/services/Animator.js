@@ -134,10 +134,10 @@ class Animator {
       if ( !object ) {
         gestures.push('think', 'move', 'hesitate')
       }
-      if ( object !== 'bread' ) {
+      if ( ['bread', 'sandwich'].indexOf(object) === -1 ) {
         gestures.push('rub belly', 'scratch head')
       }
-      if ( object !== 'ham' && object !== 'cheese' ) {
+      if ( ['ham', 'cheese', 'sandwich'].indexOf(object) === -1 ) {
         gestures.push('check time', 'facepalm')
       }
       action = gestures[Math.floor(Math.random() * gestures.length)]
