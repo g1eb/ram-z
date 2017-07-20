@@ -5,12 +5,17 @@ class GrillTop extends React.Component {
 
   componentDidMount() {
     this.props.timeline
+      .from('.grill-top', 1, {
+        alpha: 0,
+        x: 1920,
+        ease: Power2.easeOut,
+      }, 'enter-table+=2.5')
       .to('.grill-top', 1, {
         alpha: 0,
         x: '+=50',
         y: '-=100',
         ease: Power2.easeOut,
-      }, 'enter-table+=3')
+      }, 'enter-table+=4')
   }
 
   render() {
