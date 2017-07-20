@@ -12,11 +12,6 @@ class LookDown {
         y: '+=5',
         ease: Power2.easeOut,
       }, 'action-look-down')
-      .to('.chef .head .left-eye .pupil, .chef .head .right-eye .pupil', 0.15, {
-        y: 0,
-        transformOrigin: '0% 50%',
-        ease: Power2.easeOut,
-      }, 'action-look-down+=0.75')
   }
 
   play() {
