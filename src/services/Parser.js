@@ -26,6 +26,18 @@ class Parser {
       'bread',
       'toast',
     ]
+    this.bread_objects = [
+      'bread',
+      'toast',
+    ]
+    this.sandwich_objects = [
+      'sandwich',
+      'sub',
+      'blt',
+      'club',
+      'hero',
+      'thing',
+    ]
 
     this.getActions = [
       'get',
@@ -170,6 +182,8 @@ class Parser {
          objects.push('cheese')
        } else if ( this.bread_objects.indexOf(token) >= 0 ) {
          objects.push('bread')
+       } else if ( this.sandwich_objects.indexOf(token) >= 0 ) {
+         objects.push('sandwich')
        }
     })
 
