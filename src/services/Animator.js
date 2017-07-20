@@ -110,13 +110,13 @@ class Animator {
     if ( action !== 'talk' ) {
       window.clearTimeout(this.timeoutId)
       this.timeoutId = window.setTimeout(() => {
-        let tl = new TimelineMax({
+        this.idleAnimation = new TimelineMax({
           paused: true,
           onComplete: this.resetIdleAnimation(action, object)
         })
-        this.setupAnimation(tl, 'hover', object)
-        this.setupAnimation(tl, 'processing', object)
-        tl.play()
+        this.setupAnimation(this.idleAnimation, 'hover', object)
+        this.setupAnimation(this.idleAnimation, 'processing', object)
+        this.idleAnimation.play()
       }, 20000)
     }
   }
