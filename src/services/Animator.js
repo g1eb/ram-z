@@ -166,6 +166,26 @@ class Animator {
 
   setupAnimation(tl, action, object) {
 
+    if ( action === 'idle' ) {
+      let gestures = [
+        'blink',
+        'shift eyes',
+        'squint eyes',
+        'fiddle',
+        'sleep',
+      ]
+      if ( !object ) {
+        gestures.push('move', 'hesitate')
+      }
+      if ( !this.hasObjectInLeftHand(object) ) {
+        gestures.push('check time')
+      }
+      if ( !this.hasObjectInRightHand(object) ) {
+        gestures.push('rub belly')
+      }
+      action = gestures[Math.floor(Math.random() * gestures.length)]
+    }
+
     if ( action === 'processing' ) {
       let gestures = [
         'blink',
@@ -175,13 +195,13 @@ class Animator {
         'sleep',
       ]
       if ( !object ) {
-        gestures.push('think', 'move', 'hesitate')
+        gestures.push('think', 'hesitate')
       }
       if ( !this.hasObjectInLeftHand(object) ) {
-        gestures.push('check time', 'facepalm')
+        gestures.push('scratch side')
       }
       if ( !this.hasObjectInRightHand(object) ) {
-        gestures.push('rub belly', 'scratch head')
+        gestures.push('scratch head')
       }
       action = gestures[Math.floor(Math.random() * gestures.length)]
     }
