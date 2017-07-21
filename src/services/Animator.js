@@ -106,7 +106,7 @@ class Animator {
     })
   }
 
-  resetIdleAnimation(action, object, msg) {
+  resetIdleAnimation(action, object) {
     if ( action !== 'talk' ) {
       window.clearTimeout(this.timeoutId)
       if ( !!this.idleAnimation ) {
@@ -118,23 +118,34 @@ class Animator {
           new RestLeftHand().timeline.play()
           new RestRightHand().timeline.play()
         }
+        if ( ['put', 'drop'].indexOf(action) >= 0 && this.hasObjectInLeftHand(object) ) {
+          new RestRightHand().timeline.play()
+        }
+        if ( ['put', 'drop'].indexOf(action) >= 0 && this.hasObjectInRightHand(object) ) {
+          new RestLeftHand().timeline.play()
+        }
+      }
+      if ( ['put', 'drop'].indexOf(action) >= 0 ) {
+        object = undefined
       }
       this.timeoutId = window.setTimeout(() => {
         this.idleAnimation = new TimelineMax({
           paused: true,
-          onComplete: () => {
-            if ( ['put', 'drop'].indexOf(action) >= 0 ) {
-              this.resetIdleAnimation(action)
-            } else {
-              this.resetIdleAnimation(action, object)
-            }
-          }
+          onComplete: this.resetIdleAnimation(action, object)
         })
         this.setupAnimation(this.idleAnimation, 'hover', object)
         this.setupAnimation(this.idleAnimation, 'processing', object)
         this.idleAnimation.play()
       }, 20000)
     }
+  }
+
+  hasObjectInLeftHand(object) {
+    return ['ham', 'cheese', 'sandwich'].indexOf(object) >= 0
+  }
+
+  hasObjectInRightHand(object) {
+    return ['bread', 'sandwich'].indexOf(object) >= 0
   }
 
   setupAnimation(tl, action, object) {
@@ -150,11 +161,11 @@ class Animator {
       if ( !object ) {
         gestures.push('think', 'move', 'hesitate')
       }
-      if ( ['bread', 'sandwich'].indexOf(object) === -1 ) {
-        gestures.push('rub belly', 'scratch head')
-      }
-      if ( ['ham', 'cheese', 'sandwich'].indexOf(object) === -1 ) {
+      if ( !this.hasObjectInLeftHand(object) ) {
         gestures.push('check time', 'facepalm')
+      }
+      if ( !this.hasObjectInRightHand(object) ) {
+        gestures.push('rub belly', 'scratch head')
       }
       action = gestures[Math.floor(Math.random() * gestures.length)]
     }
