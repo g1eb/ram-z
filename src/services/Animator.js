@@ -321,6 +321,17 @@ class Animator {
       tl.add(new RestLeftHand().timeline.timeScale(2).play(), '-=0.5')
     }
 
+    if ( action === 'scratch side' ) {
+      tl.add(new ResetPosition().timeline.play())
+      tl.add(new ShakeLeftHand().timeline.play(), '-=0.25')
+      tl.add(new TiltHeadLeft().timeline.timeScale(1.5).play(), '-=0.75')
+      tl.add(new LookLeft().timeline.timeScale(1.5).play(), '-=0.75')
+      tl.add(new Blink().timeline.play(), '-=0.5')
+      tl.add(new ResetHead().timeline.play())
+      tl.add(new ResetEyePosition().timeline.play(), '-=0.25')
+      tl.add(new RestLeftHand().timeline.play(), '-=0.25')
+    }
+
     if ( action === 'scratch head' ) {
       tl.add(new ResetPosition().timeline.play())
       tl.add(new StretchRightHand().timeline.timeScale(2).play(), '-=0.35')
