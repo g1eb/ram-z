@@ -96,7 +96,7 @@ class Animator {
 
   play(action, object) {
     return new Promise((resolve) => {
-      this.resetIdleAnimation(action, object)
+      this.resetPosition(action, object)
       let tl = new TimelineMax({
         paused: true,
         onComplete: resolve,
@@ -106,13 +106,13 @@ class Animator {
     })
   }
 
-  resetIdleAnimation(action, object) {
+  resetPosition(action, object) {
     if ( action !== 'talk' ) {
-      window.clearTimeout(this.timeoutId)
       if ( !!this.idleAnimation ) {
         this.idleAnimation.kill()
         new ResetPosition().timeline.play()
         new ResetHead().timeline.play()
+        new OpenEyes().timeline.play()
         new ResetEyePosition().timeline.play()
         if ( !object ) {
           new RestLeftHand().timeline.play()
@@ -125,19 +125,21 @@ class Animator {
           new RestLeftHand().timeline.play()
         }
       }
-      if ( ['put', 'drop'].indexOf(action) >= 0 ) {
-        object = undefined
-      }
-      this.timeoutId = window.setTimeout(() => {
-        this.idleAnimation = new TimelineMax({
-          paused: true,
-          onComplete: this.resetIdleAnimation(action, object)
-        })
-        this.setupAnimation(this.idleAnimation, 'hover', object)
-        this.setupAnimation(this.idleAnimation, 'processing', object)
-        this.idleAnimation.play()
-      }, 20000)
+      this.resetIdleAnimation(action, action === 'get' && object)
     }
+  }
+
+  resetIdleAnimation(action, object) {
+    window.clearTimeout(this.timeoutId)
+    this.timeoutId = window.setTimeout(() => {
+      this.idleAnimation = new TimelineMax({
+        paused: true,
+        onComplete: this.resetIdleAnimation(action, object)
+      })
+      this.setupAnimation(this.idleAnimation, 'hover', object)
+      this.setupAnimation(this.idleAnimation, 'processing', object)
+      this.idleAnimation.play()
+    }, 20000)
   }
 
   hasObjectInLeftHand(object) {
