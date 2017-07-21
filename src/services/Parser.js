@@ -146,6 +146,7 @@ class Parser {
 
   process(input) {
     return new Promise((resolve, reject) => {
+      input = input.toLowerCase()
       let object = this.checkObjects(input, resolve, reject)
 
       if ( object && new RegExp(this.getActions.join('|')).test(input) ) {
