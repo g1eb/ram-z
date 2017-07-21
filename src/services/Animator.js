@@ -77,6 +77,7 @@ import MoveBreadDiagonally from '../animations/MoveBreadDiagonally'
 import ResetBreadPosition from '../animations/ResetBreadPosition'
 
 // Sandwich
+import HoverSandwich from '../animations/HoverSandwich'
 import MoveSandwichUp from '../animations/MoveSandwichUp'
 import MoveSandwichDown from '../animations/MoveSandwichDown'
 import MoveSandwichRight from '../animations/MoveSandwichRight'
@@ -418,6 +419,9 @@ class Animator {
       }
       if ( object === 'bread' ) {
         tl.add(new HoverBread().timeline.play(), '-=15')
+      }
+      if ( object === 'sandwich' ) {
+        tl.add(new HoverSandwich().timeline.play(), '-=15')
       }
     }
 
