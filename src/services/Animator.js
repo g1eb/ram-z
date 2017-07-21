@@ -122,7 +122,13 @@ class Animator {
       this.timeoutId = window.setTimeout(() => {
         this.idleAnimation = new TimelineMax({
           paused: true,
-          onComplete: this.resetIdleAnimation(action, object)
+          onComplete: () => {
+            if ( ['put', 'drop'].indexOf(action) >= 0 ) {
+              this.resetIdleAnimation(action)
+            } else {
+              this.resetIdleAnimation(action, object)
+            }
+          }
         })
         this.setupAnimation(this.idleAnimation, 'hover', object)
         this.setupAnimation(this.idleAnimation, 'processing', object)
