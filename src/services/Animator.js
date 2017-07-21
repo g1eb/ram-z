@@ -96,37 +96,50 @@ class Animator {
 
   play(action, object) {
     return new Promise((resolve) => {
-      this.resetPosition(action, object)
-      let tl = new TimelineMax({
-        paused: true,
-        onComplete: resolve,
+      this.resetPosition(action, object).then(() => {
+        let tl = new TimelineMax({
+          paused: true,
+          onComplete: resolve,
+        })
+        this.setupAnimation(tl, action, object)
+        tl.play()
       })
-      this.setupAnimation(tl, action, object)
-      tl.play()
     })
   }
 
   resetPosition(action, object) {
-    if ( action !== 'talk' ) {
-      if ( !!this.idleAnimation ) {
-        this.idleAnimation.kill()
-        new ResetPosition().timeline.play()
-        new ResetHead().timeline.play()
-        new OpenEyes().timeline.play()
-        new ResetEyePosition().timeline.play()
-        if ( !object ) {
-          new RestLeftHand().timeline.play()
-          new RestRightHand().timeline.play()
-        }
-        if ( ['put', 'drop'].indexOf(action) >= 0 && this.hasObjectInLeftHand(object) ) {
-          new RestRightHand().timeline.play()
-        }
-        if ( ['put', 'drop'].indexOf(action) >= 0 && this.hasObjectInRightHand(object) ) {
-          new RestLeftHand().timeline.play()
+    return new Promise((resolve) => {
+      if ( action !== 'talk' ) {
+        if ( !!this.idleAnimation ) {
+          this.idleAnimation.kill()
+          let tl = new TimelineMax({
+            paused: true,
+            onComplete: () => {
+              this.resetIdleAnimation(action, action === 'get' && object)
+              resolve()
+            }
+          })
+          tl.add(new ResetPosition().timeline.play())
+          tl.add(new ResetHead().timeline.play())
+          tl.add(new OpenEyes().timeline.play())
+          tl.add(new ResetEyePosition().timeline.play())
+          if ( !object ) {
+            tl.add(new RestLeftHand().timeline.play())
+            tl.add(new RestRightHand().timeline.play())
+          }
+          if ( ['put', 'drop'].indexOf(action) >= 0 && this.hasObjectInLeftHand(object) ) {
+            tl.add(new RestRightHand().timeline.play())
+          }
+          if ( ['put', 'drop'].indexOf(action) >= 0 && this.hasObjectInRightHand(object) ) {
+            tl.add(new RestLeftHand().timeline.play())
+          }
+          tl.play()
+        } else {
+          this.resetIdleAnimation(action, action === 'get' && object)
+          resolve()
         }
       }
-      this.resetIdleAnimation(action, action === 'get' && object)
-    }
+    })
   }
 
   resetIdleAnimation(action, object) {
