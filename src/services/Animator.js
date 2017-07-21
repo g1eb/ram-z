@@ -186,6 +186,10 @@ class Animator {
       action = gestures[Math.floor(Math.random() * gestures.length)]
     }
 
+    if ( action === 'blink' ) {
+      tl.add(new Blink().timeline.play())
+    }
+
     if ( action === 'talk' ) {
       tl.add(new Talk().timeline.timeScale(1.25).play())
       tl.add(new Talk().timeline.timeScale(1.25).play())
@@ -238,14 +242,14 @@ class Animator {
       tl.add(new ResetPosition().timeline.play())
       tl.add(new PullInLeftHand().timeline.play(), '-=0.25')
       tl.add(new PullInRightHand().timeline.play(), '-=0.5')
-      tl.add(new LookLeft().timeline.play(), '-=0.5')
+      tl.add(new LookLeft().timeline.play(), '-=0.75')
       tl.add(new LookRight().timeline.play())
       tl.add(new LookRight().timeline.play())
       tl.add(new LookLeft().timeline.play(), '+=0.25')
+      tl.add(new Talk().timeline.timeScale(1.25).play(), '-=0.75')
+      tl.add(new Talk().timeline.timeScale(1.25).play(), '-=0.5')
       tl.add(new FiddleLeftHand().timeline.play(), '-=0.5')
       tl.add(new FiddleRightHand().timeline.play(), '-=0.5')
-      tl.add(new Talk().timeline.timeScale(1.25).play())
-      tl.add(new Talk().timeline.timeScale(1.25).play())
       tl.add(new Blink().timeline.play())
       tl.add(new RestLeftHand().timeline.play(), '-=0.5')
       tl.add(new RestRightHand().timeline.play(), '-=0.5')
@@ -254,19 +258,18 @@ class Animator {
     if ( action === 'sleep' ) {
       tl.add(new ResetPosition().timeline.play())
       tl.add(new BendHead().timeline.timeScale(0.25).play())
-      tl.add(new CloseEyes().timeline.timeScale(0.25).play(), '-=0.75')
-      tl.add(new LookDown().timeline.timeScale(0.25).play(), '-=0.75')
-      tl.add(new ResetHead().timeline.play(), '-=1.25')
-      tl.add(new ResetEyePosition().timeline.play(), '-=1.25')
-      tl.add(new OpenEyes().timeline.play(), '-=1')
+      tl.add(new LookDown().timeline.timeScale(0.5).play(), '-=1')
+      tl.add(new CloseEyes().timeline.timeScale(0.25).play(), '-=1')
+      tl.add(new ResetEyePosition().timeline.play(), '-=0.25')
+      tl.add(new OpenEyes().timeline.play(), '-=0.25')
+      tl.add(new ResetHead().timeline.play(), '-=0.25')
       tl.add(new BendHead().timeline.timeScale(0.25).play())
-      tl.add(new CloseEyes().timeline.timeScale(0.25).play(), '-=0.75')
-      tl.add(new LookDown().timeline.timeScale(0.25).play(), '-=0.75')
-      tl.add(new ResetHead().timeline.play(), '-=1.25')
-      tl.add(new ResetEyePosition().timeline.play(), '-=1.25')
-      tl.add(new OpenEyes().timeline.play(), '-=1')
-      tl.add(new ResetHead().timeline.play())
-      tl.add(new Blink().timeline.play(), '-=0.5')
+      tl.add(new LookDown().timeline.timeScale(0.5).play(), '-=1')
+      tl.add(new CloseEyes().timeline.timeScale(0.25).play(), '-=1')
+      tl.add(new ResetEyePosition().timeline.play(), '-=0.25')
+      tl.add(new OpenEyes().timeline.play(), '-=0.25')
+      tl.add(new ResetHead().timeline.play(), '-=0.25')
+      tl.add(new Blink().timeline.play())
       tl.add(new FiddleLeftHand().timeline.play())
       tl.add(new FiddleRightHand().timeline.play())
     }
@@ -288,6 +291,7 @@ class Animator {
       tl.add(new LookRight().timeline.play(), '+=0.25')
       tl.add(new LookLeft().timeline.play())
       tl.add(new ResetHead().timeline.play(), '+=0.25')
+      tl.add(new ResetEyePosition().timeline.play())
       tl.add(new RestLeftHand().timeline.timeScale(1).play(), '-=0.25')
       tl.add(new RestRightHand().timeline.timeScale(1).play(), '-=0.75')
       tl.add(new Blink().timeline.play(), '-=1')
