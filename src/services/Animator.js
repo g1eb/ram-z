@@ -554,6 +554,7 @@ class Animator {
     if ( action === 'put' ) {
       if ( object === 'cheese' ) {
         tl.add(new MoveDown().timeline.play())
+        tl.add(new LookDown().timeline.play(), '-=0.25')
         tl.add(new MoveCheeseDown(100).timeline.play(), '-=0.5')
         tl.add(new PullDownLeftHand().timeline.play())
         tl.add(new MoveCheeseRight(120).timeline.play(), '-=1.1')
@@ -567,11 +568,13 @@ class Animator {
         tl.add(new ShrinkLeftHand().timeline.play())
         tl.add(new ShrinkLeftHand().timeline.play())
         tl.add(new MoveUp().timeline.play())
+        tl.add(new LookUp().timeline.play(), '-=0.25')
         tl.add(new RestLeftHand().timeline.play(), '-=0.5')
         tl.add(new ResetPosition().timeline.play())
       }
       if ( object === 'ham' ) {
         tl.add(new MoveDown().timeline.play())
+        tl.add(new LookDown().timeline.play(), '-=0.25')
         tl.add(new MoveHamDown(90).timeline.play(), '-=0.5')
         tl.add(new PullDownLeftHand().timeline.play())
         tl.add(new MoveHamRight(90).timeline.play(), '-=1')
@@ -585,15 +588,17 @@ class Animator {
         tl.add(new ShrinkLeftHand().timeline.play())
         tl.add(new ShrinkLeftHand().timeline.play())
         tl.add(new MoveUp().timeline.play())
+        tl.add(new LookUp().timeline.play(), '-=0.25')
         tl.add(new RestLeftHand().timeline.play(), '-=0.5')
         tl.add(new ResetPosition().timeline.play())
       }
       if ( object === 'bread' ) {
         tl.add(new MoveDown().timeline.play())
+        tl.add(new LookDown().timeline.play(), '-=0.25')
         tl.add(new MoveBreadDown(80).timeline.play(), '-=0.5')
         tl.add(new PullDownRightHand().timeline.play())
         tl.add(new Blink().timeline.play(), '-=0.25')
-        tl.add(new MoveBreadLeft(100).timeline.play(), '-=1.55')
+        tl.add(new MoveBreadLeft(100).timeline.play(), '-=1')
         tl.add(new GrowRightHand().timeline.play(), '-=0.5')
         tl.add(new MoveBreadDiagonally(35).timeline.play(), '-=0.5')
         tl.add(new GrowRightHand().timeline.play())
@@ -603,6 +608,7 @@ class Animator {
         tl.add(new ShrinkRightHand().timeline.play())
         tl.add(new ShrinkRightHand().timeline.play())
         tl.add(new MoveUp().timeline.play())
+        tl.add(new LookUp().timeline.play(), '-=0.25')
         tl.add(new Blink().timeline.play(), '-=0.25')
         tl.add(new RestRightHand().timeline.play(), '-=0.5')
         tl.add(new ResetPosition().timeline.play())
