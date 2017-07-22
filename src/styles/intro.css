@@ -21,6 +21,8 @@
 }
 .intro .text p {
   font-size: 1em;
+  line-height: 1;
+  margin: 1em 0;
 }
 
 .intro .button {
