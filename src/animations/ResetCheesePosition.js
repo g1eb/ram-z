@@ -10,8 +10,8 @@ class ResetCheesePosition {
       .add('action-reset-cheese-position')
       .set('.cheese-slice', {
         alpha: 0,
-        x: 1068.5,
-        y: 1020.3,
+        x: 1051,
+        y: 963,
       })
   }
 

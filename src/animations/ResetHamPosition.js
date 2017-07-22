@@ -10,8 +10,8 @@ class ResetHamPosition {
       .add('action-reset-ham-position')
       .set('.ham-slice', {
         alpha: 0,
-        x: 969,
-        y: 1006,
+        x: 952.648237,
+        y: 1005.493151,
       })
   }
 
