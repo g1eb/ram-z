@@ -1,11 +1,29 @@
 import React from 'react'
+import {Power2} from 'gsap'
 
 class GrilledSandwich extends React.Component {
 
+  componentDidMount() {
+    this.props.timeline
+      .fromTo('.grilled-sandwich', 1, {
+        alpha: 0,
+        ease: Power2.easeOut,
+      }, {
+        alpha: 1,
+        ease: Power2.easeOut,
+      }, 'enter-table+=3')
+      .to('.grilled-sandwich', 1, {
+        alpha: 0,
+        x: 1920,
+        y: 960,
+        ease: Power2.easeOut,
+      }, 'enter-table+=7')
+  }
+
   render() {
     return (
-      <g className="grilled-sandwich" transform="translate(1801 875)">
-        <g className="bread-slice" transform="translate(0.000000, 10.000000)">
+      <g className="grilled-sandwich" transform="translate(1800 875)">
+        <g className="bread-slice" transform="translate(0 10)">
           <path d="M46.6818782,146.828837 C43.1734922,146.669212 40.1148235,145.946343 37.7577658,144.550575 C28.021034,138.627197 21.6373192,120.881153 29.8567535,107.492783 L23.0726448,20.6616461 C23.3708797,17.7917197 31.885018,13.5565072 34.651527,13.5565072 L100.49222,46.9344393 C103.258729,46.9344393 105.733075,49.2609744 106.018825,52.1309007 C107.855606,74.0084822 109.408971,90.0756031 110.678922,100.332264 C107.623738,102.551984 54.3750964,141.239387 46.6818782,146.828837 Z" fill="#A9692A" transform="translate(65.448146, 67.000614) rotate(-54.000000) translate(-65.448146, -67.000614) "></path>
           <path d="M53.1540142,142.126555 C49.6456282,141.96693 46.5869595,141.244061 44.2299018,139.848293 C34.4931699,133.924915 27.6669917,118.972475 35.8864259,105.584106 L29.1023172,18.7529686 C29.4005522,15.8830422 31.885018,13.5565072 34.651527,13.5565072 L101.155916,42.7440326 C103.922424,42.7440326 106.39677,45.0705676 106.68252,47.940494 C108.076837,72.6116799 109.408971,90.0756031 110.678922,100.332264 C107.623738,102.551984 60.8472323,136.537105 53.1540142,142.126555 Z" fill="#FFD98B" transform="translate(65.448146, 67.000614) rotate(-54.000000) translate(-65.448146, -67.000614) "></path>
         </g>
@@ -47,6 +65,10 @@ class GrilledSandwich extends React.Component {
       </g>
     )
   }
+}
+
+GrilledSandwich.defaultProps = {
+  timeline: undefined,
 }
 
 export default GrilledSandwich
