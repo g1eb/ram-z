@@ -86,6 +86,7 @@ import ResetSandwichPosition from '../animations/ResetSandwichPosition'
 // Misc
 import OpenGrill from '../animations/OpenGrill'
 import CloseGrill from '../animations/CloseGrill'
+import TurnOffGrill from '../animations/TurnOffGrill'
 
 class Animator {
 
@@ -204,6 +205,10 @@ class Animator {
         gestures.push('scratch head')
       }
       action = gestures[Math.floor(Math.random() * gestures.length)]
+    }
+
+    if ( action === 'grill-off' ) {
+      tl.add(new TurnOffGrill().timeline.play(), '+=5')
     }
 
     if ( action === 'blink' ) {
