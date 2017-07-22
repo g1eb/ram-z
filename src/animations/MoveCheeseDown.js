@@ -8,10 +8,10 @@ class MoveCheeseDown {
     })
     this.timeline
       .add('action-move-cheese-down')
-      .set('.slice-of-cheese', {
+      .set('.cheese-slice', {
         alpha: 1,
       })
-      .to('.slice-of-cheese', 0.5, {
+      .to('.cheese-slice', 0.5, {
         y: `+=${distance}`,
         ease: Back.easeOut,
       }, 'action-move-cheese-down')

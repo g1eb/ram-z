@@ -8,7 +8,7 @@ class ResetBreadPosition {
     })
     this.timeline
       .add('action-reset-bread-position')
-      .set('.slice-of-bread', {
+      .set('.bread-slice', {
         alpha: 0,
         x: 1639,
         y: 984,

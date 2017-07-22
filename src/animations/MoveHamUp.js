@@ -8,10 +8,10 @@ class MoveHamUp {
     })
     this.timeline
       .add('action-move-ham-up')
-      .set('.slice-of-ham', {
+      .set('.ham-slice', {
         alpha: 1,
       })
-      .to('.slice-of-ham', 0.5, {
+      .to('.ham-slice', 0.5, {
         y: `-=${distance}`,
         ease: Back.easeOut,
       }, 'action-move-ham-up')

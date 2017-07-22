@@ -8,11 +8,11 @@ class HoverBread {
     })
     this.timeline
       .add('action-hover-bread')
-      .to('.slice-of-bread', 5, {
+      .to('.bread-slice', 5, {
         y: '-=10',
         ease: Power1.easeOut,
       }, 'action-hover-bread')
-      .to('.slice-of-bread', 5, {
+      .to('.bread-slice', 5, {
         y: '+=10',
         ease: Power1.easeOut,
       }, 'action-hover-bread+=10')

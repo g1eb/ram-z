@@ -8,11 +8,11 @@ class HoverHam {
     })
     this.timeline
       .add('action-hover-ham')
-      .to('.slice-of-ham', 5, {
+      .to('.ham-slice', 5, {
         y: '-=10',
         ease: Power1.easeOut,
       }, 'action-hover-ham')
-      .to('.slice-of-ham', 5, {
+      .to('.ham-slice', 5, {
         y: '+=10',
         ease: Power1.easeOut,
       }, 'action-hover-ham+=10')

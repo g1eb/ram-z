@@ -8,7 +8,7 @@ class ResetHamPosition {
     })
     this.timeline
       .add('action-reset-ham-position')
-      .set('.slice-of-ham', {
+      .set('.ham-slice', {
         alpha: 0,
         x: 969,
         y: 1006,

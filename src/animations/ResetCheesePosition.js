@@ -8,7 +8,7 @@ class ResetCheesePosition {
     })
     this.timeline
       .add('action-reset-cheese-position')
-      .set('.slice-of-cheese', {
+      .set('.cheese-slice', {
         alpha: 0,
         x: 1068.5,
         y: 1020.3,

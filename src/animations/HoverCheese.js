@@ -8,11 +8,11 @@ class HoverCheese {
     })
     this.timeline
       .add('action-hover-cheese')
-      .to('.slice-of-cheese', 5, {
+      .to('.cheese-slice', 5, {
         y: '-=10',
         ease: Power1.easeOut,
       }, 'action-hover-cheese')
-      .to('.slice-of-cheese', 5, {
+      .to('.cheese-slice', 5, {
         y: '+=10',
         ease: Power1.easeOut,
       }, 'action-hover-cheese+=10')
