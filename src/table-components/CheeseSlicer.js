@@ -7,14 +7,14 @@ class CheeseSlicer extends React.Component {
     this.props.timeline
       .fromTo('.cheese-slicer', 1, {
         alpha: 0,
-        x: 1140,
+        x: 1130,
         y: 600,
         rotation: 25,
         transformOrigin: '50% 50%',
         ease: Bounce.easeOut,
       }, {
         alpha: 1,
-        y: 911,
+        y: 900,
         ease: Bounce.easeOut,
       }, 'enter-table+=1.75')
   }
