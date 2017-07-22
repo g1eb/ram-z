@@ -94,8 +94,14 @@ class App extends React.Component {
 
   updateSandwich(action, object) {
     if ( action === 'put' ) {
-      const sandwich = this.state.sandwich.concat(object)
-      this.setState({sandwich})
+      if ( object === 'sandwich' ) {
+        this.setState({grilled: true}, () => {
+          this.animator.play('grill-off')
+        })
+      } else {
+        const sandwich = this.state.sandwich.concat(object)
+        this.setState({sandwich})
+      }
     }
   }
 

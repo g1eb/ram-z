@@ -91,6 +91,8 @@ import TurnOffGrill from '../animations/TurnOffGrill'
 class Animator {
 
   constructor() {
+    this.grilled = false
+
     window.onblur = () => {
       window.clearTimeout(this.timeoutId)
     }
