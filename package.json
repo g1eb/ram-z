@@ -1,8 +1,8 @@
 {
-  "name": "grill",
+  "name": "ram-z",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://g1eb.github.io/grill",
+  "homepage": "https://g1eb.github.io/ram-z",
   "dependencies": {
     "gsap": "^1.20.1",
     "react": "^15.6.1",
