@@ -67,9 +67,7 @@ class Table extends React.Component {
           hideTooltip={this.props.hideTooltip} />
         <Sandwich
           stack={this.props.sandwich}
-          grilled={this.props.grilled}
-          showTooltip={this.props.showTooltip}
-          hideTooltip={this.props.hideTooltip} />
+          grilled={this.props.grilled} />
         <GrilledSandwich timeline={this.timeline} />
         <BreadSlice />
         <CheeseSlice />

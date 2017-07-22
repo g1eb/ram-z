@@ -34,11 +34,7 @@ class Sandwich extends React.Component {
 
   render() {
     return (
-      <g className="sandwich"
-        style={{cursor: 'pointer'}}
-        transform="translate(1336 927)"
-        onMouseEnter={() => this.props.showTooltip('sandwich')}
-        onMouseLeave={() => this.props.hideTooltip()}>
+      <g className="sandwich" style={{cursor: 'pointer'}} transform="translate(1336 927)">
         { this.renderSlices() }
       </g>
     )
@@ -46,10 +42,8 @@ class Sandwich extends React.Component {
 }
 
 Sandwich.defaultProps = {
-  showTooltip: undefined,
-  hideTooltip: undefined,
-  grilled: false,
   stack: [],
+  grilled: false,
 }
 
 export default Sandwich
