@@ -3,7 +3,7 @@ import React from 'react'
 class SandwichHamSlice extends React.Component {
 
   render() {
-    const yPos = 12 - (this.props.count % 3) * 5 - ((this.props.layer - 1) * 10)
+    const yPos = 12 - (this.props.count % 2) * 5 - ((this.props.layer - 1) * 10)
     return (
       <g className="sandwich-ham-slice" transform={`translate(3, ${yPos})`}>
         <ellipse fill="#E28E8E" cx="47.023556" cy="42.467154" rx="47.023556" ry="40.951529"></ellipse>
