@@ -15,7 +15,7 @@ class TurnOffGrill {
       .to('.grill-top .button-green .inner', 0.25, {
         fill: '#00ff00',
         ease: Power2.easeIn,
-      }, 'action-turn-off-grill+=1')
+      }, 'action-turn-off-grill+=0.5')
   }
 
   play() {
