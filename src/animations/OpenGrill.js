@@ -14,7 +14,14 @@ class OpenGrill {
         y: '-=100',
         ease: Power2.easeOut,
       }, 'action-open-grill')
-
+      .to('.grill-top .button-green .inner', 0.25, {
+        fill: '#3ebe20',
+        ease: Power2.easeIn,
+      }, 'action-open-grill')
+      .to('.grill-top .button-red .inner', 0.25, {
+        fill: '#df1616',
+        ease: Power2.easeIn,
+      }, 'action-open-grill')
   }
 
   play() {
