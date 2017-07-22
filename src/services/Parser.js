@@ -177,15 +177,16 @@ class Parser {
 
     let objects = []
     input.split(' ').map((token) => {
-       if ( this.ham_objects.indexOf(token) >= 0 ) {
-         objects.push('ham')
-       } else if ( this.cheese_objects.indexOf(token) >= 0 ) {
-         objects.push('cheese')
-       } else if ( this.bread_objects.indexOf(token) >= 0 ) {
-         objects.push('bread')
-       } else if ( this.sandwich_objects.indexOf(token) >= 0 ) {
-         objects.push('sandwich')
-       }
+      if ( this.ham_objects.indexOf(token) >= 0 ) {
+        objects.push('ham')
+      } else if ( this.cheese_objects.indexOf(token) >= 0 ) {
+        objects.push('cheese')
+      } else if ( this.bread_objects.indexOf(token) >= 0 ) {
+        objects.push('bread')
+      } else if ( this.sandwich_objects.indexOf(token) >= 0 ) {
+        objects.push('sandwich')
+      }
+      return token
     })
 
     let pronouns = this.pronouns.filter((p) => input.indexOf(p) >= 0)
