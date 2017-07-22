@@ -27,6 +27,7 @@ class App extends React.Component {
       processing: false,
       messages: [],
       sandwich: [],
+      grilled: false,
       tooltip: undefined,
     }
 
@@ -145,7 +146,9 @@ class App extends React.Component {
     if ( !this.state.intro ) {
       return (
         <Chef onEnter={this.greet.bind(this)}>
-          <Table sandwich={this.state.sandwich}
+          <Table
+            sandwich={this.state.sandwich}
+            grilled={this.state.grilled}
             showTooltip={this.showTooltip.bind(this)}
             hideTooltip={this.hideTooltip.bind(this)} />
         </Chef>
