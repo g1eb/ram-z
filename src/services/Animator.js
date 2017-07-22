@@ -211,6 +211,7 @@ class Animator {
 
     if ( action === 'grill-off' ) {
       tl.add(new TurnOffGrill().timeline.play(), '+=5')
+      this.grilled = true
     }
 
     if ( action === 'blink' ) {
@@ -692,6 +693,7 @@ class Animator {
         tl.add(new CloseGrill().timeline.play(), '-=1')
         tl.add(new LowerRightHand().timeline.play(), '-=1.25')
         tl.add(new ShakeLeftHand().timeline.play(), '-=0.5')
+        tl.add(callback)
         tl.add(new MoveUp().timeline.play())
         tl.add(new ResetEyePosition().timeline.play(), '-=0.25')
         tl.add(new RestLeftHand().timeline.play(), '-=0.5')
