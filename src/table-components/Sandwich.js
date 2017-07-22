@@ -23,7 +23,7 @@ class Sandwich extends React.Component {
         hamCount++
       }
       if ( this.props.stack[counter] === 'bread' ) {
-        slices.push(<SandwichBreadSlice key={counter} count={breadCount} />)
+        slices.push(<SandwichBreadSlice key={counter} count={breadCount} grilled={this.props.grilled} />)
         breadCount++
       }
       counter++
@@ -48,6 +48,7 @@ class Sandwich extends React.Component {
 Sandwich.defaultProps = {
   showTooltip: undefined,
   hideTooltip: undefined,
+  grilled: false,
   stack: [],
 }
 

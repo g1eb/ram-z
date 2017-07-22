@@ -65,7 +65,9 @@ class Table extends React.Component {
         <Bread timeline={this.timeline}
           showTooltip={this.props.showTooltip}
           hideTooltip={this.props.hideTooltip} />
-        <Sandwich stack={this.props.sandwich}
+        <Sandwich
+          stack={this.props.sandwich}
+          grilled={this.props.grilled}
           showTooltip={this.props.showTooltip}
           hideTooltip={this.props.hideTooltip} />
         <GrilledSandwich timeline={this.timeline} />
@@ -83,6 +85,7 @@ class Table extends React.Component {
 Table.defaultProps = {
   showTooltip: undefined,
   hideTooltip: undefined,
+  grilled: false,
   sandwich: [],
 }
 
