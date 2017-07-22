@@ -196,7 +196,6 @@ class Animator {
         'shift eyes',
         'squint eyes',
         'fiddle',
-        'sleep',
       ]
       if ( !object ) {
         gestures.push('think', 'hesitate')
