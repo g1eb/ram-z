@@ -5,9 +5,16 @@ class CheeseSlicer extends React.Component {
 
   componentDidMount() {
     this.props.timeline
-      .from('.cheese-slicer', 1, {
+      .fromTo('.cheese-slicer', 1, {
         alpha: 0,
+        x: 1140,
         y: 600,
+        rotation: 25,
+        transformOrigin: '50% 50%',
+        ease: Bounce.easeOut,
+      }, {
+        alpha: 1,
+        y: 911,
         ease: Bounce.easeOut,
       }, 'enter-table+=1.75')
   }
@@ -16,7 +23,6 @@ class CheeseSlicer extends React.Component {
     return (
       <g className="cheese-slicer"
         style={{cursor: 'pointer'}}
-        transform="translate(1160 956) rotate(25) translate(-1160 -956) translate(1140 911)"
         onMouseEnter={() => this.props.showTooltip('cheese-slicer')}
         onMouseLeave={() => this.props.hideTooltip()}>
         <path d="M6.76504844,55 L35.2349516,55 L35.2349516,55 C37.9963753,55 40.2349516,57.2385763 40.2349516,60 C40.2349516,60.2365943 40.2181585,60.4728903 40.184699,60.7071068 L37.2265409,81.4142136 L37.2265409,81.4142136 C36.522757,86.3407009 32.3035497,90 27.327046,90 L14.672954,90 L14.672954,90 C9.69645025,90 5.47724299,86.3407009 4.77345908,81.4142136 L1.81530097,60.7071068 L1.81530097,60.7071068 C1.42477668,57.9734367 3.32427161,55.4407768 6.05794166,55.0502525 C6.29215811,55.016793 6.52845409,55 6.76504844,55 Z" fill="#BBBBBB"></path>

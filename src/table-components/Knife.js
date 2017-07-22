@@ -5,9 +5,17 @@ class Knife extends React.Component {
 
   componentDidMount() {
     this.props.timeline
-      .from('.knife', 1, {
+      .fromTo('.knife', 1, {
         alpha: 0,
+        x: 1235,
         y: 800,
+        rotation: 5,
+        transformOrigin: '50% 50%',
+        ease: Bounce.easeOut,
+      }, {
+        alpha: 1,
+        y: 925,
+        transformOrigin: '50% 50%',
         ease: Bounce.easeOut,
       }, 'enter-table+=1.25')
   }
@@ -16,7 +24,6 @@ class Knife extends React.Component {
     return (
       <g className="knife"
         style={{cursor: 'pointer'}}
-        transform="translate(1242 975) rotate(3) translate(-1242 -975) translate(1235 925)"
         onMouseEnter={() => this.props.showTooltip('knife')}
         onMouseLeave={() => this.props.hideTooltip()}>
         <path d="M3.5,0 L3.5,0 L3.5,0 C4.88071187,-2.53632657e-16 6,1.11928813 6,2.5 L6,50 C11.2873601,52.1823718 13.9310401,57.3053524 13.9310401,65.3689418 C13.9310401,73.0018364 11.562228,83.7529961 6.82460383,97.6224208 L6.82461161,97.6224234 C6.33889062,99.0443747 5.00262115,100 3.5,100 L3.5,100 L3.5,100 C2.11928813,100 1,98.8807119 1,97.5 L1,2.5 L1,2.5 C1,1.11928813 2.11928813,2.53632657e-16 3.5,0 Z" fill="#CCCCCC"></path>
