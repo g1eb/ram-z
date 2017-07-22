@@ -94,10 +94,8 @@ class App extends React.Component {
 
   updateSandwich(action, object) {
     if ( action === 'put' ) {
-      window.setTimeout(() => {
-        const sandwich = this.state.sandwich.concat(object)
-        this.setState({sandwich})
-      }, 2250)
+      const sandwich = this.state.sandwich.concat(object)
+      this.setState({sandwich})
     }
   }
 
@@ -105,8 +103,9 @@ class App extends React.Component {
     this.responding = true;
     this.animator.play('processing', res.object).then(() => {
       this.say(res.message)
-      this.updateSandwich(res.action, res.object)
-      this.animator.play(res.action, res.object).then(() => {
+      this.animator.play(res.action, res.object, () => {
+        this.updateSandwich(res.action, res.object)
+      }).then(() => {
         this.say(res.question).then(() => {
           this.responding = false;
         })

@@ -95,14 +95,14 @@ class Animator {
     }
   }
 
-  play(action, object) {
+  play(action, object, callback) {
     return new Promise((resolve) => {
       this.resetPosition(action, object).then(() => {
         let tl = new TimelineMax({
           paused: true,
           onComplete: resolve,
         })
-        this.setupAnimation(tl, action, object)
+        this.setupAnimation(tl, action, object, callback)
         tl.play()
       })
     })
@@ -164,7 +164,7 @@ class Animator {
     return ['bread', 'sandwich'].indexOf(object) >= 0
   }
 
-  setupAnimation(tl, action, object) {
+  setupAnimation(tl, action, object, callback) {
 
     if ( action === 'idle' ) {
       let gestures = [
@@ -562,6 +562,7 @@ class Animator {
         tl.add(new MoveCheeseDiagonally(35).timeline.play(), '-=0.5')
         tl.add(new GrowLeftHand().timeline.play())
         tl.add(new MoveCheeseDiagonally(35).timeline.play(), '-=0.5')
+        tl.add(callback)
         tl.add(new ResetCheesePosition().timeline.play())
         tl.add(new ShakeLeftHand().timeline.play())
         tl.add(new Blink().timeline.play(), '-=0.25')
@@ -583,6 +584,7 @@ class Animator {
         tl.add(new MoveHamDiagonally(35).timeline.play(), '-=0.5')
         tl.add(new GrowLeftHand().timeline.play())
         tl.add(new MoveHamDiagonally(35).timeline.play(), '-=0.5')
+        tl.add(callback)
         tl.add(new ResetHamPosition().timeline.play())
         tl.add(new ShakeLeftHand().timeline.play())
         tl.add(new ShrinkLeftHand().timeline.play())
@@ -603,6 +605,7 @@ class Animator {
         tl.add(new MoveBreadDiagonally(35).timeline.play(), '-=0.5')
         tl.add(new GrowRightHand().timeline.play())
         tl.add(new MoveBreadDiagonally(35).timeline.play(), '-=0.5')
+        tl.add(callback)
         tl.add(new ResetBreadPosition().timeline.play())
         tl.add(new ShakeRightHand().timeline.play())
         tl.add(new ShrinkRightHand().timeline.play())
