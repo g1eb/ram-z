@@ -1,4 +1,3 @@
-
 import {TimelineMax, Back} from 'gsap'
 
 class MoveSandwichUp {

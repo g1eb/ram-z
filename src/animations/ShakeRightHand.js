@@ -1,6 +1,6 @@
 import {TimelineMax, Back} from 'gsap'
 
-class ShrinkRightHand {
+class ShakeRightHand {
 
   constructor() {
     this.timeline = new TimelineMax({
@@ -72,4 +72,4 @@ class ShrinkRightHand {
   }
 }
 
-export default ShrinkRightHand
+export default ShakeRightHand
