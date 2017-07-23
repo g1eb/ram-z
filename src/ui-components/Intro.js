@@ -44,10 +44,9 @@ class Intro extends React.Component {
         <div className="text">
           <p>hello world!</p>
           <p>RAM-z needs your help!</p>
-          <p>Teach him how to make grilled ham and cheese sandwiches and maybe his boss will let him keep his job, ha-ha.</p>
-          <p>This is a short and simple game where you chat with a robot.</p>
+          <p>Teach a robot chef how to make a grilled ham and cheese sandwich and maybe his boss will let him keep his job, ha-ha.</p>
           <p>Keep in mind that he's still a rookie, you might need to go slow and repeat things from time to time - be nice.</p>
-          <p>Ask him to share the sandwich with you when you're done.</p>
+          <p>Don't forget to ask RAM-z to share the sandwich with you when you're all done.</p>
           <p>Have fun! :)</p>
         </div>
         <div className="button" onClick={this.handleOnClick.bind(this)}>
