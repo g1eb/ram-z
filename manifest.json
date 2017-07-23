@@ -1,10 +1,10 @@
 {
-  "short_name": "Grill",
-  "name": "Grill",
+  "short_name": "RAM-z",
+  "name": "RAM-z",
   "icons": [
     {
       "src": "icon.png",
-      "sizes": "192x192",
+      "sizes": "1024x1024",
       "type": "image/png"
     }
   ],
