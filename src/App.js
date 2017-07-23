@@ -58,7 +58,7 @@ class App extends React.Component {
   introduce(player) {
     this.player = player
     window.setTimeout(() => {
-      this.say(`hello ${player}!`)
+      this.say(`hii ${player}!`)
     }, 1000)
     window.setTimeout(() => {
       this.animator.play('wave')
@@ -67,11 +67,20 @@ class App extends React.Component {
       this.say('can you help me out?')
     }, 3000)
     window.setTimeout(() => {
-      this.say('i really want to make a grilled cheese sandwich..')
+      this.say('i want to make a grilled ham and cheese sandwich..')
     }, 5000)
     window.setTimeout(() => {
-      this.say('where should i start?')
-    }, 7500)
+      this.say('and i think i\'ve got all the ingredients here somewhere')
+    }, 7000)
+    window.setTimeout(() => {
+      this.say('you can move your mouse over the table to see what we have')
+    }, 9000)
+    window.setTimeout(() => {
+      this.say('if you could give me the instructions to make a sandwich i\'m sure we can work it out!')
+    }, 12000)
+    window.setTimeout(() => {
+      this.say('uhm, where should i start?')
+    }, 15000)
   }
 
   say(text) {
