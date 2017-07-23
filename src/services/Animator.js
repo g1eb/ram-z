@@ -92,7 +92,7 @@ import TurnOffGrill from '../animations/TurnOffGrill'
 class Animator {
 
   constructor() {
-    this.grilled = false
+    this.isGrilled = false
 
     window.onblur = () => {
       window.clearTimeout(this.timeoutId)
@@ -211,7 +211,6 @@ class Animator {
 
     if ( action === 'grill-off' ) {
       tl.add(new TurnOffGrill().timeline.play(), '+=5')
-      this.grilled = true
     }
 
     if ( action === 'blink' ) {
@@ -533,7 +532,7 @@ class Animator {
         tl.add(new MoveBreadLeft(100).timeline.play(), '-=0.5')
       }
       if ( object === 'sandwich' ) {
-        if ( this.grilled ) {
+        if ( this.isGrilled ) {
           tl.add(new MoveRight().timeline.play())
           tl.add(new MoveRight().timeline.play())
           tl.add(new MoveRight().timeline.play())
@@ -591,7 +590,6 @@ class Animator {
           tl.add(new ShrinkRightHand().timeline.timeScale(2).play(), '-=0.5')
           tl.add(new MoveSandwichUp(135).timeline.timeScale(1.5).play(), '-=0.55')
           tl.add(new ResetEyePosition().timeline.play(), '-=0.25')
-          tl.timeScale(3)
         }
       }
     }
@@ -664,47 +662,70 @@ class Animator {
         tl.add(new ResetPosition().timeline.play())
       }
       if ( object === 'sandwich' ) {
-        tl.add(new MoveRight().timeline.play())
-        tl.add(new MoveSandwichRight(100).timeline.play(), '-=0.5')
-        tl.add(new MoveRight().timeline.play())
-        tl.add(new MoveSandwichRight(100).timeline.play(), '-=0.5')
-        tl.add(new MoveRight().timeline.play())
-        tl.add(new MoveSandwichRight(100).timeline.play(), '-=0.5')
-        tl.add(new LookDown().timeline.play())
-        tl.add(new LookRight().timeline.play(), '-=0.25')
-        tl.add(new MoveDown().timeline.play())
-        tl.add(new MoveSandwichDown(100).timeline.play(), '-=0.5')
-        tl.add(new LowerRightHand().timeline.play())
-        tl.add(new ExtendLeftHand().timeline.play(), '-=0.75')
-        tl.add(new GrowLeftHand().timeline.timeScale(2).play(), '-=1')
-        tl.add(new GrowLeftHand().timeline.timeScale(2).play(), '-=0.9')
-        tl.add(new GrowLeftHand().timeline.timeScale(2).play(), '-=0.8')
-        tl.add(new MoveSandwichDown(80).timeline.timeScale(2).play(), '-=1')
-        tl.add(new MoveSandwichRight(80).timeline.timeScale(2).play(), '-=0.8')
-        tl.add(new Blink().timeline.play(), '-=1')
-        tl.add(new GrowLeftHand().timeline.play())
-        tl.add(new MoveSandwichDown(20).timeline.play(), '-=0.5')
-        tl.add(new MoveSandwichRight(50).timeline.play(), '-=0.5')
-        tl.add(new GrowLeftHand().timeline.play())
-        tl.add(new MoveSandwichDown(20).timeline.play(), '-=0.5')
-        tl.add(new MoveSandwichRight(50).timeline.play(), '-=0.5')
-        tl.add(new StretchRightHand().timeline.play(), '-=0.5')
-        tl.add(new FiddleLeftHand().timeline.play(), '-=0.25')
-        tl.add(new ShrinkLeftHand().timeline.timeScale(2).play())
-        tl.add(new ShrinkLeftHand().timeline.timeScale(2).play())
-        tl.add(new CloseGrill().timeline.play(), '-=1')
-        tl.add(new LowerRightHand().timeline.play(), '-=1.25')
-        tl.add(new ShakeLeftHand().timeline.play(), '-=0.5')
-        tl.add(callback)
-        tl.add(new MoveUp().timeline.play())
-        tl.add(new ResetEyePosition().timeline.play(), '-=0.25')
-        tl.add(new RestLeftHand().timeline.play(), '-=0.5')
-        tl.add(new RestRightHand().timeline.play(), '-=0.5')
-        tl.add(new MoveLeft().timeline.play(), '-=0.5')
-        tl.add(new MoveLeft().timeline.play())
-        tl.add(new MoveLeft().timeline.play())
-        tl.add(new Blink().timeline.play(), '-=0.5')
-        tl.add(new ResetPosition().timeline.play())
+        if ( this.isGrilled ) {
+          tl.add(new ResetPosition().timeline.play())
+          tl.add(new Blink().timeline.play(), '-=0.25')
+          tl.add(new MoveDown().timeline.play(), '-=0.25')
+          tl.add(new MoveSandwichDown(100).timeline.play(), '-=0.5')
+          tl.add(new LookDown().timeline.play(), '-=0.25')
+          tl.add(new PullDownLeftHand().timeline.timeScale(2).play())
+          tl.add(new PullDownRightHand().timeline.timeScale(2).play(), '-=0.6')
+          tl.add(new GrowLeftHand().timeline.timeScale(2).play(), '-=0.65')
+          tl.add(new GrowRightHand().timeline.timeScale(2).play(), '-=0.65')
+          tl.add(new GrowLeftHand().timeline.timeScale(2).play(), '-=0.5')
+          tl.add(new GrowRightHand().timeline.timeScale(2).play(), '-=0.5')
+          tl.add(new MoveSandwichDown(135).timeline.timeScale(1.5).play(), '-=0.55')
+          tl.add(new FiddleLeftHand().timeline.play(), '-=0.5')
+          tl.add(new FiddleRightHand().timeline.play(), '-=1')
+          tl.add(new Blink().timeline.play())
+          tl.add(new MoveUp().timeline.play())
+          tl.add(new RestLeftHand().timeline.play(), '-=0.5')
+          tl.add(new RestRightHand().timeline.play(), '-=0.5')
+          tl.add(new ResetEyePosition().timeline.play(), '-=0.5')
+        } else {
+          tl.add(new MoveRight().timeline.play())
+          tl.add(new MoveSandwichRight(100).timeline.play(), '-=0.5')
+          tl.add(new MoveRight().timeline.play())
+          tl.add(new MoveSandwichRight(100).timeline.play(), '-=0.5')
+          tl.add(new MoveRight().timeline.play())
+          tl.add(new MoveSandwichRight(100).timeline.play(), '-=0.5')
+          tl.add(new LookDown().timeline.play())
+          tl.add(new LookRight().timeline.play(), '-=0.25')
+          tl.add(new MoveDown().timeline.play())
+          tl.add(new MoveSandwichDown(100).timeline.play(), '-=0.5')
+          tl.add(new LowerRightHand().timeline.play())
+          tl.add(new ExtendLeftHand().timeline.play(), '-=0.75')
+          tl.add(new GrowLeftHand().timeline.timeScale(2).play(), '-=1')
+          tl.add(new GrowLeftHand().timeline.timeScale(2).play(), '-=0.9')
+          tl.add(new GrowLeftHand().timeline.timeScale(2).play(), '-=0.8')
+          tl.add(new MoveSandwichDown(80).timeline.timeScale(2).play(), '-=1')
+          tl.add(new MoveSandwichRight(80).timeline.timeScale(2).play(), '-=0.8')
+          tl.add(new Blink().timeline.play(), '-=1')
+          tl.add(new GrowLeftHand().timeline.play())
+          tl.add(new MoveSandwichDown(20).timeline.play(), '-=0.5')
+          tl.add(new MoveSandwichRight(50).timeline.play(), '-=0.5')
+          tl.add(new GrowLeftHand().timeline.play())
+          tl.add(new MoveSandwichDown(20).timeline.play(), '-=0.5')
+          tl.add(new MoveSandwichRight(50).timeline.play(), '-=0.5')
+          tl.add(new StretchRightHand().timeline.play(), '-=0.5')
+          tl.add(new FiddleLeftHand().timeline.play(), '-=0.25')
+          tl.add(new ShrinkLeftHand().timeline.timeScale(2).play())
+          tl.add(new ShrinkLeftHand().timeline.timeScale(2).play())
+          tl.add(new CloseGrill().timeline.play(), '-=1')
+          tl.add(new LowerRightHand().timeline.play(), '-=1.25')
+          tl.add(new ShakeLeftHand().timeline.play(), '-=0.5')
+          tl.add(callback)
+          tl.add(new MoveUp().timeline.play())
+          tl.add(new ResetEyePosition().timeline.play(), '-=0.25')
+          tl.add(new RestLeftHand().timeline.play(), '-=0.5')
+          tl.add(new RestRightHand().timeline.play(), '-=0.5')
+          tl.add(new MoveLeft().timeline.play(), '-=0.5')
+          tl.add(new MoveLeft().timeline.play())
+          tl.add(new MoveLeft().timeline.play())
+          tl.add(new Blink().timeline.play(), '-=0.5')
+          tl.add(new ResetPosition().timeline.play())
+          this.isGrilled = true
+        }
       }
     }
 
