@@ -182,7 +182,7 @@ class Animator {
         'sleep',
       ]
       if ( !object ) {
-        gestures.push('move', 'hesitate')
+        gestures.push('wave', 'move', 'hesitate')
       }
       if ( !this.hasObjectInLeftHand(object) ) {
         gestures.push('check time')
