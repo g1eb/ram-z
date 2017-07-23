@@ -1,6 +1,7 @@
 import {TimelineMax} from 'gsap'
 
 // Body movements
+import Hide from '../animations/Hide'
 import MoveUp from '../animations/MoveUp'
 import MoveDown from '../animations/MoveDown'
 import MoveLeft from '../animations/MoveLeft'
@@ -82,6 +83,8 @@ import MoveSandwichUp from '../animations/MoveSandwichUp'
 import MoveSandwichDown from '../animations/MoveSandwichDown'
 import MoveSandwichLeft from '../animations/MoveSandwichLeft'
 import MoveSandwichRight from '../animations/MoveSandwichRight'
+import RotateSandwich from '../animations/RotateSandwich'
+import ShakeSandwich from '../animations/ShakeSandwich'
 import ResetSandwichPosition from '../animations/ResetSandwichPosition'
 
 // Misc
@@ -799,6 +802,51 @@ class Animator {
         tl.add(new RestLeftHand().timeline.play(), '-=0.5')
         tl.add(new RestRightHand().timeline.play(), '-=0.5')
       }
+    }
+
+    if ( action === 'exit' ) {
+      tl.add(new ResetPosition().timeline.play())
+      tl.add(new RestLeftHand().timeline.play())
+      tl.add(new PullDownRightHand().timeline.play(), '-=1')
+      tl.add(new MoveSandwichDown(50).timeline.play(), '-=1')
+      tl.add(new MoveSandwichRight(100).timeline.play(), '-=1')
+      tl.add(new LowerRightHand().timeline.play(), '-=0.9')
+      tl.add(new MoveSandwichRight(75).timeline.play(), '-=1')
+      tl.add(new StretchRightHand().timeline.play(), '-=0.9')
+      tl.add(new MoveSandwichUp(150).timeline.play(), '-=1')
+      tl.add(new MoveSandwichRight(135).timeline.play(), '-=1')
+      tl.add(new RotateSandwich(-90).timeline.play(), '-=1')
+      tl.add(new RaiseRightHand().timeline.play(), '-=0.9')
+      tl.add(new MoveSandwichUp(200).timeline.play(), '-=1')
+      tl.add(new MoveSandwichLeft(125).timeline.play(), '-=1')
+      tl.add(new RotateSandwich(-90).timeline.play(), '-=1')
+      tl.add(new Blink().timeline.play())
+      tl.add(new ShakeRightHand().timeline.play(), '-=1')
+      tl.add(new ShakeSandwich().timeline.play(), '-=1.25')
+      tl.add(new Talk().timeline.timeScale(1.25).play())
+      tl.add(new Talk().timeline.timeScale(1.25).play())
+      tl.add(new MoveRight().timeline.timeScale(2).play())
+      tl.add(new MoveSandwichRight(100).timeline.timeScale(2).play(), '-=0.25')
+      tl.add(new MoveRight().timeline.timeScale(2).play(), '-=0.15')
+      tl.add(new MoveSandwichRight(100).timeline.timeScale(2).play(), '-=0.25')
+      tl.add(new MoveRight().timeline.timeScale(2).play(), '-=0.15')
+      tl.add(new MoveSandwichRight(100).timeline.timeScale(2).play(), '-=0.25')
+      tl.add(new MoveRight().timeline.timeScale(2).play(), '-=0.15')
+      tl.add(new MoveSandwichRight(100).timeline.timeScale(2).play(), '-=0.25')
+      tl.add(new MoveRight().timeline.timeScale(2).play(), '-=0.15')
+      tl.add(new MoveSandwichRight(100).timeline.timeScale(2).play(), '-=0.25')
+      tl.add(new MoveRight().timeline.timeScale(2).play(), '-=0.15')
+      tl.add(new MoveSandwichRight(100).timeline.timeScale(2).play(), '-=0.25')
+      tl.add(new MoveRight().timeline.timeScale(2).play(), '-=0.15')
+      tl.add(new MoveSandwichRight(100).timeline.timeScale(2).play(), '-=0.25')
+      tl.add(new MoveRight().timeline.timeScale(2).play(), '-=0.15')
+      tl.add(new MoveSandwichRight(100).timeline.timeScale(2).play(), '-=0.25')
+      tl.add(new StretchLeftHand().timeline.timeScale(2).play(), '-=1')
+      tl.add(new RaiseLeftHand().timeline.timeScale(2).play(), '-=0.85')
+      tl.add(new StretchLeftHand().timeline.timeScale(2).play(), '-=0.7')
+      tl.add(new RaiseLeftHand().timeline.timeScale(2).play(), '-=0.55')
+      tl.add(new RestLeftHand().timeline.timeScale(2).play(), '-=0.4')
+      tl.add(new Hide().timeline.play())
     }
   }
 }
