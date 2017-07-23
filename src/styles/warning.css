@@ -1,0 +1,20 @@
+.warning {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5vh;
+  background: #ff4500;
+  color: whitesmoke;
+  line-height: 5vh;
+  text-align: center;
+  font-size: 1em;
+  display: none;
+  z-index: 10;
+}
+
+@media screen and (orientation:portrait) {
+  .warning {
+    display: block;
+  }
+}
