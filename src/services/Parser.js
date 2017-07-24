@@ -112,7 +112,7 @@ class Parser {
     ]
   }
 
-  process(input) {
+  process(input, grilled) {
     return new Promise((resolve, reject) => {
       input = input.toLowerCase()
       let object = this.checkObjects(input, resolve, reject)

@@ -134,7 +134,7 @@ class App extends React.Component {
     this.addMessage('user', text).then(() => {
       if ( !!this.player ) {
         if ( !this.responding ) {
-          this.parser.process(text).then((res) => {
+          this.parser.process(text, this.state.grilled).then((res) => {
             this.respond(res)
           }, (err) => {
             this.respond(err)
