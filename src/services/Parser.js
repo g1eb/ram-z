@@ -117,13 +117,19 @@ class Parser {
       'finish',
       'done',
       'wrap',
+      'wind',
       'over',
       'exit',
       'eat',
+      'bag',
+      'yield',
+      'settle',
       'success',
+      'achieve',
       'conclude',
       'the end',
       'finalize',
+      'terminate',
     ]
   }
 
@@ -288,7 +294,7 @@ class Parser {
 
     if ( this.condition === 2 ) {
       if ( action === 'finish' ) {
-        return `that looks delicious! Thanks :)`
+        return 'that looks delicious!'
       }
 
       return 'okay.. hold on'
@@ -296,7 +302,7 @@ class Parser {
 
     if ( this.condition === 3 ) {
       if ( action === 'finish' ) {
-        return `that looks delicious! Thanks :)`
+        return 'that looks delicious!'
       }
 
       return 'okay.. hold on'
