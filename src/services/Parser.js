@@ -103,12 +103,26 @@ class Parser {
       'give up',
       'put back',
       'put down',
+      'toss',
       'free',
       'empty',
       'clear',
       'discharge',
       'dispense',
       'loose',
+    ]
+
+    this.finishActions = [
+      'finish',
+      'done',
+      'wrap',
+      'over',
+      'exit',
+      'eat it',
+      'success',
+      'conclude',
+      'the end',
+      'finalize',
     ]
   }
 
