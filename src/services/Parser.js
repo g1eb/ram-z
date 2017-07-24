@@ -6,6 +6,7 @@ class Parser {
 
     this.holdingObject = ''
     this.isGrilled = false
+    this.isComplete = false
 
     this.pronouns  = [
       'it',
@@ -223,16 +224,25 @@ class Parser {
 
   checkGetActions(object, resolve, reject) {
     if ( !this.holdingObject ) {
-      this.holdingObject = object
-      resolve({
-        action: 'get',
-        object: object,
-        message: this.getResolveMessage('get', object),
-        question: this.getResolveQuestion('get', object),
-      })
+      if ( object === 'sandwich' && !this.isComplete ) {
+        reject({
+          action: !!this.holdingObject ? 'shake head' : 'confused',
+          object: this.holdingObject,
+          message: this.getRejectMessage('get', object),
+          question: this.getRejectQuestion('get', object),
+        })
+      } else {
+        this.holdingObject = object
+        resolve({
+          action: 'get',
+          object: object,
+          message: this.getResolveMessage('get', object),
+          question: this.getResolveQuestion('get', object),
+        })
+      }
     } else {
       reject({
-        action: !!this.holdingObject ? 'shake head' : 'confused',
+        action: 'shake head',
         object: this.holdingObject,
         message: this.getRejectMessage('get', object),
         question: this.getRejectQuestion('get', object),
@@ -378,6 +388,9 @@ class Parser {
     }
 
     if ( action === 'finish' ) {
+      if ( object === 'sandwich' && !this.isComplete ) {
+        return `that does not look like a finished sandwich yet`
+      }
       if ( !!object ) {
         if ( this.holdingObject !== object ) {
           return `i'm already holding ${this.holdingObject} here`
@@ -389,6 +402,9 @@ class Parser {
 
     if ( action === 'get' ) {
       if ( !!object ) {
+        if ( object === 'sandwich' && !this.isComplete ) {
+          return `that does not look like a finished sandwich yet`
+        }
         if ( this.holdingObject === object ) {
           return `i already have the ${object} right here`
         } else {
@@ -436,7 +452,10 @@ class Parser {
         }
       }
 
-      if ( action === 'put' ) {
+      if ( action === 'finish' ) {
+        if ( !this.isComplete ) {
+          return `isn't there something i need to add to it?`
+        }
         if ( !!object ) {
           if ( this.holdingObject !== object ) {
             return `what should I do with what I'm already holding?`
@@ -448,6 +467,9 @@ class Parser {
 
       if ( action === 'get' ) {
         if ( !!object ) {
+          if ( object === 'sandwich' && !this.isComplete ) {
+            return `isn't there something i need to add to it?`
+          }
           if ( this.holdingObject === object ) {
             return `what should I do with that?`
           } else {
@@ -491,6 +513,9 @@ class Parser {
       }
 
       if ( action === 'finish' ) {
+        if ( !this.isComplete ) {
+          return `isn't there something i need to add to the sandwich?`
+        }
         if ( !!object ) {
           if ( this.holdingObject !== object ) {
             return `what should I do with the ${this.holdingObject}?`
@@ -498,11 +523,13 @@ class Parser {
         } else {
           return `maybe I need to go get that first?`
         }
-        //return `isn't there something i need to add to the sandwich?`
       }
 
       if ( action === 'get' ) {
         if ( !!object ) {
+          if ( object === 'sandwich' && !this.isComplete ) {
+            return `isn't there something i need to add to it?`
+          }
           if ( this.holdingObject === object ) {
             return `what should I do with the ${object}?`
           } else {
