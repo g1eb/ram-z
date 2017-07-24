@@ -5,6 +5,7 @@ class Parser {
     this.condition = condition
 
     this.holdingObject = ''
+    this.grillded = false
 
     this.pronouns  = [
       'it',
@@ -126,13 +127,13 @@ class Parser {
     ]
   }
 
-  process(input, grilled) {
+  process(input) {
     return new Promise((resolve, reject) => {
       input = input.toLowerCase()
       let object = this.checkObjects(input, resolve, reject)
 
       if ( new RegExp(this.finishActions.join('|')).test(input) ) {
-        this.checkFinishActions(object, grilled, resolve, reject)
+        this.checkFinishActions(object, resolve, reject)
       } else if ( object && new RegExp(this.getActions.join('|')).test(input) ) {
         this.checkGetActions(object, resolve, reject)
       } else if ( object && new RegExp(this.putActions.join('|')).test(input) ) {
@@ -191,8 +192,8 @@ class Parser {
     }
   }
 
-  checkFinishActions(object, grilled, resolve, reject) {
-    if ( this.holdingObject === 'sandwich' && grilled ) {
+  checkFinishActions(object, resolve, reject) {
+    if ( this.holdingObject === 'sandwich' && this.grilled ) {
       this.holdingObject = object
       resolve({
         action: 'exit',

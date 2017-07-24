@@ -106,6 +106,7 @@ class App extends React.Component {
   updateSandwich(action, object) {
     if ( action === 'put' ) {
       if ( object === 'sandwich' ) {
+        this.parser.grilled = true
         this.setState({grilled: true}, () => {
           this.animator.play('grill-off')
         })
@@ -134,7 +135,7 @@ class App extends React.Component {
     this.addMessage('user', text).then(() => {
       if ( !!this.player ) {
         if ( !this.responding ) {
-          this.parser.process(text, this.state.grilled).then((res) => {
+          this.parser.process(text).then((res) => {
             this.respond(res)
           }, (err) => {
             this.respond(err)
