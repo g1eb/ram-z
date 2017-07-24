@@ -95,8 +95,12 @@ class App extends React.Component {
 
   say(text) {
     return new Promise((resolve, reject) => {
-      this.animator.play('talk')
-      this.addMessage('ram-z', text).then(resolve)
+      if ( !text ) {
+        resolve()
+      } else {
+        this.animator.play('talk')
+        this.addMessage('ram-z', text).then(resolve)
+      }
     })
   }
 
