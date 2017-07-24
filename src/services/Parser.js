@@ -131,7 +131,9 @@ class Parser {
       input = input.toLowerCase()
       let object = this.checkObjects(input, resolve, reject)
 
-      if ( object && new RegExp(this.getActions.join('|')).test(input) ) {
+      if ( new RegExp(this.finishActions.join('|')).test(input) ) {
+        this.checkFinishActions(object, grilled, resolve, reject)
+      } else if ( object && new RegExp(this.getActions.join('|')).test(input) ) {
         this.checkGetActions(object, resolve, reject)
       } else if ( object && new RegExp(this.putActions.join('|')).test(input) ) {
         this.checkPutActions(object, resolve, reject)
@@ -186,6 +188,25 @@ class Parser {
           question: this.getRejectQuestion('', this.holdingObject),
         })
       }
+    }
+  }
+
+  checkFinishActions(object, grilled, resolve, reject) {
+    if ( this.holdingObject === 'sandwich' && grilled ) {
+      this.holdingObject = object
+      resolve({
+        action: 'exit',
+        object: object,
+        message: this.getResolveMessage('finish', object),
+        question: this.getResolveQuestion('finish', object),
+      })
+    } else {
+      reject({
+        action: !!this.holdingObject ? 'shake head' : 'confused',
+        object: this.holdingObject,
+        message: this.getRejectMessage('finish', object),
+        question: this.getRejectQuestion('finish', object),
+      })
     }
   }
 
@@ -261,10 +282,18 @@ class Parser {
     }
 
     if ( this.condition === 2 ) {
+      if ( action === 'finish' ) {
+        return `that looks delicious! Thanks :)`
+      }
+
       return 'okay.. hold on'
     }
 
     if ( this.condition === 3 ) {
+      if ( action === 'finish' ) {
+        return `that looks delicious! Thanks :)`
+      }
+
       return 'okay.. hold on'
     }
   }
@@ -277,6 +306,10 @@ class Parser {
     if ( this.condition === 2 ) {
       if ( !action ) {
         return `what should i do next?`
+      }
+
+      if ( action === 'finish' ) {
+        return `i hope i don't get fired over this one`
       }
 
       if ( action === 'get' ) {
@@ -303,6 +336,10 @@ class Parser {
         return `what should i do next?`
       }
 
+      if ( action === 'finish' ) {
+        return `i hope i don't get fired over this one`
+      }
+
       if ( action === 'get' ) {
         if ( !!object ) {
           return `what should i do with the ${object} now?`
@@ -327,6 +364,16 @@ class Parser {
   getRejectMessage(action, object) {
     if ( !action ) {
       return 'i\'m sorry.. i don\'t understand that'
+    }
+
+    if ( action === 'finish' ) {
+      if ( !!object ) {
+        if ( this.holdingObject !== object ) {
+          return `i'm already holding ${this.holdingObject} here`
+        }
+      } else {
+        return `i'm sorry.. i don't think I have that yet`
+      }
     }
 
     if ( action === 'get' ) {
@@ -378,6 +425,16 @@ class Parser {
         }
       }
 
+      if ( action === 'put' ) {
+        if ( !!object ) {
+          if ( this.holdingObject !== object ) {
+            return `what should I do with what I'm already holding?`
+          }
+        } else {
+          return `maybe I need to go get that first?`
+        }
+      }
+
       if ( action === 'get' ) {
         if ( !!object ) {
           if ( this.holdingObject === object ) {
@@ -389,6 +446,7 @@ class Parser {
           return `would you like me to use something else instead?`
         }
       }
+
       if ( action === 'put' ) {
         if ( !!object ) {
           if ( this.holdingObject !== object ) {
@@ -398,6 +456,7 @@ class Parser {
           return `maybe I need to go get that first?`
         }
       }
+
       if ( action === 'drop' ) {
         if ( !!object ) {
           if ( this.holdingObject !== object ) {
@@ -418,6 +477,17 @@ class Parser {
         } else {
           return `what ingredient would you like me to use?`
         }
+      }
+
+      if ( action === 'finish' ) {
+        if ( !!object ) {
+          if ( this.holdingObject !== object ) {
+            return `what should I do with the ${this.holdingObject}?`
+          }
+        } else {
+          return `maybe I need to go get that first?`
+        }
+        //return `isn't there something i need to add to the sandwich?`
       }
 
       if ( action === 'get' ) {
@@ -451,6 +521,7 @@ class Parser {
           return `maybe I need to go get that first?`
         }
       }
+
     }
   }
 }
