@@ -200,7 +200,7 @@ class Parser {
       })
     } else {
       reject({
-        action: 'shake head',
+        action: !!this.holdingObject ? 'shake head' : 'confused',
         object: this.holdingObject,
         message: this.getRejectMessage('get', object),
         question: this.getRejectQuestion('get', object),
