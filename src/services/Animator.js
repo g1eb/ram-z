@@ -95,7 +95,7 @@ import TurnOffGrill from '../animations/TurnOffGrill'
 class Animator {
 
   constructor() {
-    this.isGrilled = false
+    this.isGrilling = false
 
     window.onblur = () => {
       window.clearTimeout(this.timeoutId)
@@ -535,7 +535,7 @@ class Animator {
         tl.add(new MoveBreadLeft(100).timeline.play(), '-=0.5')
       }
       if ( object === 'sandwich' ) {
-        if ( this.isGrilled ) {
+        if ( this.isGrilling ) {
           tl.add(new MoveRight().timeline.play())
           tl.add(new MoveRight().timeline.play())
           tl.add(new MoveRight().timeline.play())
@@ -665,7 +665,7 @@ class Animator {
         tl.add(new ResetPosition().timeline.play())
       }
       if ( object === 'sandwich' ) {
-        if ( this.isGrilled ) {
+        if ( this.isGrilling ) {
           tl.add(new ResetPosition().timeline.play())
           tl.add(new Blink().timeline.play(), '-=0.25')
           tl.add(new MoveDown().timeline.play(), '-=0.25')
@@ -685,6 +685,7 @@ class Animator {
           tl.add(new RestLeftHand().timeline.play(), '-=0.5')
           tl.add(new RestRightHand().timeline.play(), '-=0.5')
           tl.add(new ResetEyePosition().timeline.play(), '-=0.5')
+          this.isGrilling = false
         } else {
           tl.add(new MoveRight().timeline.play())
           tl.add(new MoveSandwichRight(100).timeline.play(), '-=0.5')
@@ -727,7 +728,7 @@ class Animator {
           tl.add(new MoveLeft().timeline.play())
           tl.add(new Blink().timeline.play(), '-=0.5')
           tl.add(new ResetPosition().timeline.play())
-          this.isGrilled = true
+          this.isGrilling = true
         }
       }
     }
