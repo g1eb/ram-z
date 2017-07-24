@@ -163,8 +163,12 @@ class Parser {
     })
 
     let pronouns = this.pronouns.filter((p) => input.indexOf(p) >= 0)
-    if ( objects.length === 0 && pronouns.length > 0 && !!this.holdingObject ) {
-      return this.holdingObject
+    if ( objects.length === 0 && pronouns.length > 0 ) {
+      if ( !!this.holdingObject ) {
+        return this.holdingObject
+      } else if ( this.grilled ) {
+        return 'sandwich'
+      }
     } else if ( objects.length === 1 ) {
       if ( pronouns.length === 1 && !!this.holdingObject ) {
         return this.holdingObject
