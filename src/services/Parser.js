@@ -110,50 +110,6 @@ class Parser {
       'dispense',
       'loose',
     ]
-
-    this.confirmations = [
-      'okay.. hold on',
-      'give me a second',
-      'i got ya',
-      'i got this',
-      'brrrrr brbrbr..',
-      '!@#$!@#$!@#',
-    ]
-
-    this.emptyHands = [
-      'i don\'t think i have that',
-      'maybe i can get that somewhere',
-      'yeah, i\'ve seen that around here somewhere',
-    ]
-
-    this.currentObject = [
-      'uhhm.. i already have that',
-      'do you mean this thing right here?',
-      'i\'ve got it right here',
-    ]
-
-    this.otherObjects = [
-      'err.. i\'m already holding something else',
-      'err.. i can\'t do two things at once',
-      'i\'m busy with something else right now',
-    ]
-
-    this.errorMessages = [
-      'error.. does not compute..',
-      'error.. i don\'t understand',
-      'i\'m sorry what now?',
-    ]
-
-    this.retryQuestions = [
-      'try again, please',
-      'could you try that again?',
-    ]
-
-    this.nextQuestions = [
-      'what should i do next?',
-      'okay, what\'s next?',
-      'i\'m done, now what?',
-    ]
   }
 
   process(input) {
@@ -205,150 +161,282 @@ class Parser {
       if ( !this.holdingObject ) {
         reject({
           action: 'confused',
-          message: this.getResponse('other object'),
-          question: this.getQuestion('retry'),
+          message: this.getRejectMessage('', objects[0]),
+          question: this.getRejectQuestion('', objects[0]),
         })
       } else {
         reject({
           action: 'shake head',
           object: this.holdingObject,
-          message: this.getResponse('other object'),
-          question: this.getQuestion('retry'),
+          message: this.getRejectMessage('', this.holdingObject),
+          question: this.getRejectQuestion('', this.holdingObject),
         })
       }
     }
   }
 
   checkGetActions(object, resolve, reject) {
-    if ( !!this.holdingObject ) {
-      if ( this.holdingObject === object ) {
-        reject({
-          action: 'shake head',
-          object: this.holdingObject,
-          message: this.getResponse('current object'),
-          question: this.getQuestion('use object', object),
-        })
-      } else {
-        reject({
-          action: 'shake head',
-          object: this.holdingObject,
-          message: this.getResponse('other object'),
-          question: this.getQuestion('use object', this.holdingObject),
-        })
-      }
-    } else {
+    if ( !this.holdingObject ) {
       this.holdingObject = object
       resolve({
         action: 'get',
         object: object,
-        message: this.getResponse('confirmation'),
-        question: this.getQuestion('next'),
+        message: this.getResolveMessage('get', object),
+        question: this.getResolveQuestion('get', object),
+      })
+    } else {
+      reject({
+        action: 'shake head',
+        object: this.holdingObject,
+        message: this.getRejectMessage('get', object),
+        question: this.getRejectQuestion('get', object),
       })
     }
   }
 
   checkPutActions(object, resolve, reject) {
-    if ( !!this.holdingObject ) {
-      if ( this.holdingObject === object ) {
-        resolve({
-          action: 'put',
-          object: object,
-          message: this.getResponse('confirmation'),
-          question: this.getQuestion('next'),
-        })
-        this.holdingObject = ''
-      } else {
-        reject({
-          action: 'shake head',
-          object: this.holdingObject,
-          message: this.getResponse('other object'),
-          question: this.getQuestion('use object', object),
-        })
-      }
+    if ( this.holdingObject === object ) {
+      resolve({
+        action: 'put',
+        object: object,
+        message: this.getResolveMessage('put', object),
+        question: this.getResolveQuestion('put', object),
+      })
+      this.holdingObject = ''
     } else {
       reject({
-        action: 'confused',
-        message: this.getResponse('empty hands'),
-        question: this.getQuestion('get object', object),
+        action: !!this.holdingObject ? 'shake head' : 'confused',
+        object: this.holdingObject,
+        message: this.getRejectMessage('put', object),
+        question: this.getRejectQuestion('put', object),
       })
     }
   }
 
   checkDropActions(object, resolve, reject) {
-    if ( !!this.holdingObject ) {
-      if ( this.holdingObject === object ) {
-        resolve({
-          action: 'drop',
-          object: object,
-          message: this.getResponse('confirmation'),
-          question: this.getQuestion('next'),
-        })
-        this.holdingObject = ''
-      } else {
-        reject({
-          action: 'shake head',
-          object: this.holdingObject,
-          message: this.getResponse('other object'),
-          question: this.getQuestion('use object', object),
-        })
-      }
+    if ( this.holdingObject === object ) {
+      resolve({
+        action: 'drop',
+        object: object,
+        message: this.getResolveMessage('drop', object),
+        question: this.getResolveQuestion('drop', object),
+      })
+      this.holdingObject = ''
     } else {
       reject({
-        action: 'confused',
-        message: this.getResponse('empty hands'),
-        question: this.getQuestion('get object', object),
+        action: !!this.holdingObject ? 'shake head' : 'confused',
+        object: this.holdingObject,
+        message: this.getRejectMessage('drop', object),
+        question: this.getRejectQuestion('drop', object),
       })
     }
   }
 
   checkOtherActions(object, resolve, reject) {
-    if ( !!object ) {
-      reject({
-        action: !!this.holdingObject ? 'shake head' : 'confused',
-        object: this.holdingObject,
-        message: this.getResponse('error'),
-        question: this.getQuestion('use object', object),
-      })
-    } else {
-      reject({
-        action: !!this.holdingObject ? 'shake head' : 'confused',
-        object: this.holdingObject,
-        message: this.getResponse('error'),
-        question: this.getQuestion('retry'),
-      })
+    reject({
+      action: !!this.holdingObject ? 'shake head' : 'confused',
+      object: this.holdingObject,
+      message: this.getRejectMessage('', object),
+      question: this.getRejectQuestion('', object),
+    })
+  }
+
+  getResolveMessage(action, object) {
+    if ( this.condition === 1 ) {
+      return 'okay.. hold on'
+    }
+
+    if ( this.condition === 2 ) {
+      return 'okay.. hold on'
+    }
+
+    if ( this.condition === 3 ) {
+      return 'okay.. hold on'
     }
   }
 
-  getResponse(type) {
-    if ( type === 'confirmation' ) {
-      return this.confirmations[Math.floor(Math.random() * this.confirmations.length)]
+  getResolveQuestion(action, object) {
+    if ( this.condition === 1 ) {
+      return
     }
-    if ( type === 'current object' ) {
-      return this.currentObject[Math.floor(Math.random() * this.currentObject.length)]
+
+    if ( this.condition === 2 ) {
+      if ( !action ) {
+        return `what should i do next?`
+      }
+
+      if ( action === 'get' ) {
+        if ( !!object ) {
+          return `what should i do with the that now?`
+        }
+      }
+
+      if ( action === 'put' ) {
+        if ( !!object ) {
+          return `i've added it, what should i do next?`
+        }
+      }
+
+      if ( action === 'drop' ) {
+        if ( !!object ) {
+          return `it's gone, what should i do next?`
+        }
+      }
     }
-    if ( type === 'other object' ) {
-      return this.otherObjects[Math.floor(Math.random() * this.otherObjects.length)]
-    }
-    if ( type === 'empty hands' ) {
-      return this.emptyHands[Math.floor(Math.random() * this.emptyHands.length)]
-    }
-    if ( type === 'error' ) {
-      return this.errorMessages[Math.floor(Math.random() * this.errorMessages.length)]
+
+    if ( this.condition === 3 ) {
+      if ( !action ) {
+        return `what should i do next?`
+      }
+
+      if ( action === 'get' ) {
+        if ( !!object ) {
+          return `what should i do with the ${object} now?`
+        }
+      }
+
+      if ( action === 'put' ) {
+        if ( !!object ) {
+          return `i've added the ${object}, what should i do next?`
+        }
+      }
+
+      if ( action === 'drop' ) {
+        if ( !!object ) {
+          return `i threw away the ${object}, what should i do next?`
+        }
+      }
+
     }
   }
 
-  getQuestion(type, object) {
-    if ( type === 'retry' ) {
-      return this.retryQuestions[Math.floor(Math.random() * this.retryQuestions.length)]
+  getRejectMessage(action, object) {
+    if ( !action ) {
+      return 'i\'m sorry.. i don\'t understand that'
     }
-    if ( type === 'use object' ) {
-      return `what should i do with ${object ? 'the ' + object : 'it'}?`
+
+    if ( action === 'get' ) {
+      if ( !!object ) {
+        if ( this.holdingObject === object ) {
+          return `i already have the ${object} right here`
+        } else {
+          return `i'm already holding ${this.holdingObject} here`
+        }
+      } else {
+        return `i'm sorry.. i don't know where to get that`
+      }
     }
-    if ( type === 'get object' ) {
-      return `where can i get ${object ? 'the ' + object : 'it'}?`
+
+    if ( action === 'put' ) {
+      if ( !!object ) {
+        if ( this.holdingObject !== object ) {
+          return `i'm already holding ${this.holdingObject} here`
+        }
+      } else {
+        return `i'm sorry.. i don't think I have that yet`
+      }
     }
-    if ( type === 'next' ) {
-      return this.nextQuestions[Math.floor(Math.random() * this.nextQuestions.length)]
+
+    if ( action === 'drop' ) {
+      if ( !!object ) {
+        if ( this.holdingObject !== object ) {
+          return `i'm already holding ${this.holdingObject} here`
+        }
+      } else {
+        return `i'm sorry.. i don't think I have that yet`
+      }
+    }
+  }
+
+  getRejectQuestion(action, object) {
+    if ( this.condition === 1 ) {
+      return
+    }
+
+    if ( this.condition === 2 ) {
+      if ( !action ) {
+        if ( !!object ) {
+          if ( this.holdingObject !== object ) {
+            return `what should I do with that?`
+          }
+        } else {
+          return `what ingredient would you like me to use?`
+        }
+      }
+
+      if ( action === 'get' ) {
+        if ( !!object ) {
+          if ( this.holdingObject === object ) {
+            return `what should I do with that?`
+          } else {
+            return `what should I do with what I'm already holding?`
+          }
+        } else {
+          return `would you like me to use something else instead?`
+        }
+      }
+      if ( action === 'put' ) {
+        if ( !!object ) {
+          if ( this.holdingObject !== object ) {
+            return `what should I do with what I'm already holding?`
+          }
+        } else {
+          return `maybe I need to go get that first?`
+        }
+      }
+      if ( action === 'drop' ) {
+        if ( !!object ) {
+          if ( this.holdingObject !== object ) {
+            return `what should I do with what I'm already holding?`
+          }
+        } else {
+          return `maybe I need to go get that first?`
+        }
+      }
+    }
+
+    if ( this.condition === 3 ) {
+      if ( !action ) {
+        if ( !!object ) {
+          if ( this.holdingObject !== object ) {
+            return `what should I do with the ${this.holdingObject}?`
+          }
+        } else {
+          return `what ingredient would you like me to use?`
+        }
+      }
+
+      if ( action === 'get' ) {
+        if ( !!object ) {
+          if ( this.holdingObject === object ) {
+            return `what should I do with the ${object}?`
+          } else {
+            return `what should I do with the ${this.holdingObject}?`
+          }
+        } else {
+          return `would you like me to use something else instead?`
+        }
+      }
+
+      if ( action === 'put' ) {
+        if ( !!object ) {
+          if ( this.holdingObject !== object ) {
+            return `what should I do with the ${this.holdingObject}?`
+          }
+        } else {
+          return `maybe I need to go get that first?`
+        }
+      }
+
+      if ( action === 'drop' ) {
+        if ( !!object ) {
+          if ( this.holdingObject !== object ) {
+            return `what should I do with the ${this.holdingObject}?`
+          }
+        } else {
+          return `maybe I need to go get that first?`
+        }
+      }
     }
   }
 }
