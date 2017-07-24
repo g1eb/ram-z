@@ -119,7 +119,7 @@ class Parser {
       'wrap',
       'over',
       'exit',
-      'eat it',
+      'eat',
       'success',
       'conclude',
       'the end',
