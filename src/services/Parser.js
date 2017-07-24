@@ -206,7 +206,7 @@ class Parser {
     if ( this.holdingObject === 'sandwich' && this.grilled ) {
       this.holdingObject = object
       resolve({
-        action: 'exit',
+        action: 'finish',
         object: object,
         message: this.getResolveMessage('finish', object),
         question: this.getResolveQuestion('finish', object),
