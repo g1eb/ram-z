@@ -5,7 +5,7 @@ class Parser {
     this.condition = condition
 
     this.holdingObject = ''
-    this.grillded = false
+    this.isGrilled = false
 
     this.pronouns  = [
       'it',
@@ -172,7 +172,7 @@ class Parser {
     if ( objects.length === 0 && pronouns.length > 0 ) {
       if ( !!this.holdingObject ) {
         return this.holdingObject
-      } else if ( this.grilled ) {
+      } else if ( this.isGrilled ) {
         return 'sandwich'
       }
     } else if ( objects.length === 1 ) {
@@ -203,7 +203,7 @@ class Parser {
   }
 
   checkFinishActions(object, resolve, reject) {
-    if ( this.holdingObject === 'sandwich' && this.grilled ) {
+    if ( this.holdingObject === 'sandwich' && this.isGrilled ) {
       this.holdingObject = object
       resolve({
         action: 'finish',
