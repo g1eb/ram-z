@@ -55,6 +55,16 @@ class App extends React.Component {
     })
   }
 
+  finish() {
+    this.say(`thanks ${this.player} :)`).then(() => {
+      this.say(`byee`)
+      this.setState({
+        outro: true,
+        input: false,
+      })
+    })
+  }
+
   introduce(player) {
     this.player = player
     window.setTimeout(() => {
@@ -125,7 +135,11 @@ class App extends React.Component {
         this.updateSandwich(res.action, res.object)
       }).then(() => {
         this.say(res.question).then(() => {
-          this.responding = false;
+          if ( res.action === 'finish' ) {
+            this.finish()
+          } else {
+            this.responding = false;
+          }
         })
       })
     })
