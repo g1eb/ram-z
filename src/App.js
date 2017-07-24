@@ -35,7 +35,7 @@ class App extends React.Component {
     this.player = ''
     this.responding = false;
 
-    this.condition = Math.floor(Math.random() * 2) + 1
+    this.condition = Math.floor(Math.random() * 3) + 1
     this.parser = new Parser(this.condition)
 
     this.animator = new Animator()
