@@ -436,8 +436,12 @@ class Parser {
     }
 
     if ( action === 'put' || action === 'drop' ) {
-      if ( !!this.holdingObject && this.holdingObject !== object ) {
-        return `i'm holding something else in my hands now`
+      if ( !!this.holdingObject ) {
+        if ( this.holdingObject !== object ) {
+          return `i'm holding something else in my hands now`
+        } else {
+          return `i don't think that's possible`
+        }
       } else {
         return `i'm sorry.. i don't think I have that yet`
       }
@@ -490,7 +494,19 @@ class Parser {
         }
       }
 
-      if ( action === 'put' || action === 'drop' ) {
+      if ( action === 'put' ) {
+        if ( !!this.holdingObject ) {
+          if ( this.holdingObject !== object ) {
+            return `what should I do with that?`
+          } else {
+            return `is there anything else i can do instead?`
+          }
+        } else {
+          return `maybe I should go get that first?`
+        }
+      }
+
+      if ( action === 'drop' ) {
         if ( !!this.holdingObject && this.holdingObject !== object ) {
           return `what should I do with that?`
         } else {
@@ -544,7 +560,23 @@ class Parser {
         }
       }
 
-      if ( action === 'put' || action === 'drop' ) {
+      if ( action === 'put' ) {
+        if ( !!this.holdingObject ) {
+          if ( this.holdingObject !== object ) {
+            return `what should I do with the ${this.holdingObject}?`
+          } else {
+            return `is there anything else i can do instead?`
+          }
+        } else {
+          if ( !!object ) {
+            return `maybe I should go get the ${object} first?`
+          } else {
+            return `maybe I should go get that first?`
+          }
+        }
+      }
+
+      if ( action === 'drop' ) {
         if ( !!this.holdingObject && this.holdingObject !== object ) {
           return `what should I do with the ${this.holdingObject}?`
         } else {
