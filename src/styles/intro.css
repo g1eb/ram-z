@@ -10,8 +10,8 @@
 
 .intro .text {
   width: 100%;
-  height: 80%;
-  padding: 25px;
+  height: 25em;
+  padding: 1em;
   background: rgba(255, 255, 255, 0.5);
 }
 
@@ -22,16 +22,16 @@
 .intro .text p {
   font-size: 1em;
   line-height: 1;
-  margin: 1em 0;
+  margin: 2em 0;
 }
 
 .intro .button {
   position: relative;
   width: 100%;
-  height: 5vw;
+  height: 2em;
   margin-top: 1vw;
   font-size: 2em;
-  line-height: 5vw;
+  line-height: 2em;
   text-align: center;
   background: rgba(255, 255, 255, 0.5);
   outline: none;

@@ -15,7 +15,6 @@ import Cheese from './Cheese'
 import Ham from './Ham'
 import Bread from './Bread'
 import Sandwich from './Sandwich'
-import GrilledSandwich from './GrilledSandwich'
 import BreadSlice from './BreadSlice'
 import CheeseSlice from './CheeseSlice'
 import HamSlice from './HamSlice'
@@ -37,21 +36,11 @@ class Table extends React.Component {
           showTooltip={this.props.showTooltip}
           hideTooltip={this.props.hideTooltip} />
         <Placemat timeline={this.timeline} />
-        <Plate timeline={this.timeline}
-          showTooltip={this.props.showTooltip}
-          hideTooltip={this.props.hideTooltip} />
-        <Knife timeline={this.timeline}
-          showTooltip={this.props.showTooltip}
-          hideTooltip={this.props.hideTooltip} />
-        <Fork timeline={this.timeline}
-          showTooltip={this.props.showTooltip}
-          hideTooltip={this.props.hideTooltip} />
-        <CheeseSlicer timeline={this.timeline}
-          showTooltip={this.props.showTooltip}
-          hideTooltip={this.props.hideTooltip} />
-        <CheeseWedge timeline={this.timeline}
-          showTooltip={this.props.showTooltip}
-          hideTooltip={this.props.hideTooltip} />
+        <Plate timeline={this.timeline} />
+        <Knife timeline={this.timeline} />
+        <Fork timeline={this.timeline} />
+        <CheeseSlicer timeline={this.timeline} />
+        <CheeseWedge timeline={this.timeline} />
         <Cheese
           timeline={this.timeline}
           showTooltip={this.props.showTooltip}
@@ -68,7 +57,6 @@ class Table extends React.Component {
         <Sandwich
           stack={this.props.sandwich}
           grilled={this.props.grilled} />
-        <GrilledSandwich timeline={this.timeline} />
         <BreadSlice />
         <CheeseSlice />
         <HamSlice />

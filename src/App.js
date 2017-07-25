@@ -98,7 +98,7 @@ class App extends React.Component {
       if ( !text ) {
         resolve()
       } else {
-        this.animator.play('talk')
+        this.animator.talk()
         this.addMessage('ram-z', text).then(resolve)
       }
     })
@@ -130,7 +130,7 @@ class App extends React.Component {
       if ( object === 'sandwich' ) {
         this.parser.isGrilled = true
         this.setState({grilled: true}, () => {
-          this.animator.play('grill-off')
+          this.animator.grillOff()
         })
       } else {
         const sandwich = this.state.sandwich.concat(object)

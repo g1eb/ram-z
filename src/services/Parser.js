@@ -5,6 +5,7 @@ class Parser {
     this.condition = condition
 
     this.holdingObject = ''
+    this.isFinished = false
     this.isGrilled = false
     this.isComplete = false
 
@@ -94,24 +95,41 @@ class Parser {
     this.dropActions = [
       'drop',
       'dump',
+      'chuck',
       'throw',
       'discard',
       'release',
       'let go',
       'let fall',
+      'eject',
       'shoot',
       'undo',
       'go back',
       'give up',
-      'put back',
-      'put down',
       'toss',
       'free',
       'empty',
       'clear',
-      'discharge',
+      'dismiss',
       'dispense',
+      'discharge',
       'loose',
+      'purge',
+    ]
+
+    this.removeActions = [
+      'remove',
+      'delete',
+      'detach',
+      'extract',
+      'pull off',
+      'take off',
+      'take out',
+      'get rid of',
+      'pull off',
+      'withdraw',
+      'expel',
+      'erase',
     ]
 
     this.finishActions = [
@@ -204,8 +222,8 @@ class Parser {
   }
 
   checkFinishActions(object, resolve, reject) {
-    if ( this.holdingObject === 'sandwich' && this.isGrilled ) {
-      this.holdingObject = object
+    if ( this.isFinished && this.isComplete && this.isGrilled
+      && ( !this.holdingObject || this.holdingObject === 'sandwich' ) ) {
       resolve({
         action: 'finish',
         object: object,
@@ -233,6 +251,9 @@ class Parser {
         })
       } else {
         this.holdingObject = object
+        if ( this.isGrilled && object === 'sandwich' ) {
+          this.isFinished = true
+        }
         resolve({
           action: 'get',
           object: object,
@@ -298,138 +319,90 @@ class Parser {
   }
 
   getResolveMessage(action, object) {
-    if ( this.condition === 1 ) {
-      return 'okay.. hold on'
+    if ( action === 'finish' ) {
+      return 'that looks delicious!'
     }
-
-    if ( this.condition === 2 ) {
-      if ( action === 'finish' ) {
-        return 'that looks delicious!'
-      }
-
-      return 'okay.. hold on'
-    }
-
-    if ( this.condition === 3 ) {
-      if ( action === 'finish' ) {
-        return 'that looks delicious!'
-      }
-
-      return 'okay.. hold on'
-    }
+    const responses = [
+      'okay.. hold on',
+      'yess.. on my way',
+      'aha, i got this..',
+      'sure, just a second',
+    ]
+    return responses[Math.floor(Math.random() * responses.length)]
   }
 
   getResolveQuestion(action, object) {
-    if ( this.condition === 1 ) {
-      return
-    }
-
     if ( this.condition === 2 ) {
-      if ( !action ) {
-        return `what should i do next?`
-      }
-
       if ( action === 'finish' ) {
         return `i hope i don't get fired over this one`
-      }
-
-      if ( action === 'get' ) {
-        if ( !!object ) {
-          return `what should i do with the that now?`
-        }
-      }
-
-      if ( action === 'put' ) {
-        if ( !!object ) {
-          return `i've added it, what should i do next?`
-        }
-      }
-
-      if ( action === 'drop' ) {
-        if ( !!object ) {
-          return `it's gone, what should i do next?`
-        }
+      } else {
+        const questions = [
+          `what should i do next?`,
+          `what should i do now?`,
+          `what's next?`,
+        ]
+        return questions[Math.floor(Math.random() * questions.length)]
       }
     }
 
     if ( this.condition === 3 ) {
-      if ( !action ) {
-        return `what should i do next?`
-      }
-
       if ( action === 'finish' ) {
         return `i hope i don't get fired over this one`
       }
-
       if ( action === 'get' ) {
-        if ( !!object ) {
-          return `what should i do with the ${object} now?`
-        }
+        return `what should i do with the ${object} now?`
       }
-
       if ( action === 'put' ) {
-        if ( !!object ) {
-          return `i've added the ${object}, what should i do next?`
-        }
+        return `i've added the ${object}, what should i do next?`
       }
-
-      if ( action === 'drop' ) {
-        if ( !!object ) {
-          return `i threw away the ${object}, what should i do next?`
-        }
+      if ( action === 'drop' || action === 'remove' ) {
+        return `i threw away the ${object}, what's next?`
       }
-
     }
   }
 
   getRejectMessage(action, object) {
     if ( !action ) {
-      return 'i\'m sorry.. i don\'t understand that'
+      const responses = [
+        `i'm sorry.. i don't understand`,
+        `sorry, i did not catch that`,
+        `excuse me, i didn't get it`,
+        `ehhh, that went right over my head`,
+      ]
+      return responses[Math.floor(Math.random() * responses.length)]
     }
 
     if ( action === 'finish' ) {
-      if ( object === 'sandwich' && !this.isComplete ) {
+      if ( !!this.holdingObject && this.holdingObject !== 'sandwich' ) {
+        return `i'm holding something else in my hands now`
+      }
+      if ( !this.isComplete || !this.isGrilled ) {
         return `that does not look like a finished sandwich yet`
       }
-      if ( !!object ) {
-        if ( this.holdingObject !== object ) {
-          return `i'm already holding ${this.holdingObject} here`
-        }
-      } else {
-        return `i'm sorry.. i don't think I have that yet`
+      if ( !this.isFinished ) {
+        return `the sandwich is still on the grill..`
       }
     }
 
     if ( action === 'get' ) {
-      if ( !!object ) {
-        if ( object === 'sandwich' && !this.isComplete ) {
-          return `that does not look like a finished sandwich yet`
-        }
+      if ( !!this.holdingObject ) {
         if ( this.holdingObject === object ) {
           return `i already have the ${object} right here`
         } else {
-          return `i'm already holding ${this.holdingObject} here`
+          return `i'm holding something else in my hands now`
         }
       } else {
-        return `i'm sorry.. i don't know where to get that`
+        if ( object === 'sandwich' && !this.isComplete ) {
+          return `that does not look like a finished sandwich yet`
+        } else {
+          return `i'm sorry.. i don't know where to get that`
+        }
       }
     }
 
-    if ( action === 'put' ) {
-      if ( !!object ) {
-        if ( this.holdingObject !== object ) {
-          return `i'm already holding ${this.holdingObject} here`
-        }
-      } else {
-        return `i'm sorry.. i don't think I have that yet`
-      }
-    }
-
-    if ( action === 'drop' ) {
-      if ( !!object ) {
-        if ( this.holdingObject !== object ) {
-          return `i'm already holding ${this.holdingObject} here`
-        }
+    if ( action === 'put' || action === 'drop' ) {
+      if ( !!this.holdingObject && this.holdingObject !== object ) {
+        return `i'm holding something else in my hands now`
       } else {
         return `i'm sorry.. i don't think I have that yet`
       }
@@ -437,129 +410,100 @@ class Parser {
   }
 
   getRejectQuestion(action, object) {
-    if ( this.condition === 1 ) {
-      return
-    }
-
     if ( this.condition === 2 ) {
       if ( !action ) {
-        if ( !!object ) {
-          if ( this.holdingObject !== object ) {
-            return `what should I do with that?`
-          }
+        if ( !!object && this.holdingObject !== object ) {
+          return `what should I do with that?`
         } else {
           return `what ingredient would you like me to use?`
         }
       }
 
       if ( action === 'finish' ) {
-        if ( !this.isComplete ) {
-          return `isn't there something i need to add to it?`
+        if ( !!this.holdingObject && this.holdingObject !== 'sandwich' ) {
+          return `what should I do with what I'm already holding?`
         }
-        if ( !!object ) {
-          if ( this.holdingObject !== object ) {
-            return `what should I do with what I'm already holding?`
-          }
-        } else {
-          return `maybe I need to go get that first?`
+        if ( !this.isComplete || !this.isGrilled ) {
+          return `isn't there something else i still need to do?`
+        }
+        if ( !this.isFinished ) {
+          return `what should I do next?`
         }
       }
 
       if ( action === 'get' ) {
-        if ( !!object ) {
-          if ( object === 'sandwich' && !this.isComplete ) {
-            return `isn't there something i need to add to it?`
-          }
+        if ( !!this.holdingObject ) {
           if ( this.holdingObject === object ) {
-            return `what should I do with that?`
+            return `what do you want me to do with it?`
           } else {
-            return `what should I do with what I'm already holding?`
+            return `what should I do with that?`
           }
         } else {
-          return `would you like me to use something else instead?`
+          if ( object === 'sandwich' && !this.isComplete ) {
+            return `isn't there something else i still need to do?`
+          } else {
+            return `would you like me to use something else instead?`
+          }
         }
       }
 
-      if ( action === 'put' ) {
-        if ( !!object ) {
-          if ( this.holdingObject !== object ) {
-            return `what should I do with what I'm already holding?`
-          }
+      if ( action === 'put' || action === 'drop' ) {
+        if ( !!this.holdingObject && this.holdingObject !== object ) {
+          return `what should I do with that?`
         } else {
-          return `maybe I need to go get that first?`
-        }
-      }
-
-      if ( action === 'drop' ) {
-        if ( !!object ) {
-          if ( this.holdingObject !== object ) {
-            return `what should I do with what I'm already holding?`
-          }
-        } else {
-          return `maybe I need to go get that first?`
+          return `maybe I should go get that first?`
         }
       }
     }
 
     if ( this.condition === 3 ) {
       if ( !action ) {
-        if ( !!object ) {
-          if ( this.holdingObject !== object ) {
-            return `what should I do with the ${this.holdingObject}?`
-          }
+        if ( !!object && this.holdingObject !== object ) {
+          return `what should I do with that?`
         } else {
           return `what ingredient would you like me to use?`
         }
       }
 
       if ( action === 'finish' ) {
-        if ( !this.isComplete ) {
-          return `isn't there something i need to add to the sandwich?`
+        if ( !!this.holdingObject && this.holdingObject !== 'sandwich' ) {
+          return `what should I do with the ${this.holdingObject}?`
         }
-        if ( !!object ) {
-          if ( this.holdingObject !== object ) {
-            return `what should I do with the ${this.holdingObject}?`
-          }
-        } else {
-          return `maybe I need to go get that first?`
+        if ( !this.isComplete || !this.isGrilled ) {
+          return `isn't there something else i still need to do?`
+        }
+        if ( !this.isFinished ) {
+          return `maybe i should go get it out?`
         }
       }
 
       if ( action === 'get' ) {
-        if ( !!object ) {
-          if ( object === 'sandwich' && !this.isComplete ) {
-            return `isn't there something i need to add to it?`
-          }
+        if ( !!this.holdingObject ) {
           if ( this.holdingObject === object ) {
-            return `what should I do with the ${object}?`
+            return `what do you want me to do with the ${this.holdingObject}?`
           } else {
             return `what should I do with the ${this.holdingObject}?`
           }
         } else {
-          return `would you like me to use something else instead?`
-        }
-      }
-
-      if ( action === 'put' ) {
-        if ( !!object ) {
-          if ( this.holdingObject !== object ) {
-            return `what should I do with the ${this.holdingObject}?`
+          if ( object === 'sandwich' && !this.isComplete ) {
+            return `isn't there something else i still need to do?`
+          } else {
+            return `would you like me to use something else instead?`
           }
-        } else {
-          return `maybe I need to go get that first?`
         }
       }
 
-      if ( action === 'drop' ) {
-        if ( !!object ) {
-          if ( this.holdingObject !== object ) {
-            return `what should I do with the ${this.holdingObject}?`
+      if ( action === 'put' || action === 'drop' ) {
+        if ( !!this.holdingObject && this.holdingObject !== object ) {
+          return `what should I do with the ${this.holdingObject}?`
+        } else {
+          if ( !!object ) {
+            return `maybe I should go get the ${object} first?`
+          } else {
+            return `maybe I should go get that first?`
           }
-        } else {
-          return `maybe I need to go get that first?`
         }
       }
-
     }
   }
 }
