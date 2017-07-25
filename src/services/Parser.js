@@ -315,25 +315,16 @@ class Parser {
   }
 
   getResolveMessage(action, object) {
-    if ( this.condition === 1 ) {
-      return 'okay.. hold on'
+    if ( action === 'finish' ) {
+      return 'that looks delicious!'
     }
-
-    if ( this.condition === 2 ) {
-      if ( action === 'finish' ) {
-        return 'that looks delicious!'
-      }
-
-      return 'okay.. hold on'
-    }
-
-    if ( this.condition === 3 ) {
-      if ( action === 'finish' ) {
-        return 'that looks delicious!'
-      }
-
-      return 'okay.. hold on'
-    }
+    const responses = [
+      'okay.. hold on',
+      'yess.. on my way',
+      'aha, i got this..',
+      'sure, just a second',
+    ]
+    return responses[Math.floor(Math.random() * responses.length)]
   }
 
   getResolveQuestion(action, object) {
