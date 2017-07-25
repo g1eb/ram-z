@@ -410,13 +410,21 @@ class Parser {
       }
     }
 
-    if ( action === 'put' || action === 'drop' ) {
+    if ( action === 'put' ) {
       if ( !!this.holdingObject ) {
         if ( this.holdingObject !== object ) {
           return `i'm holding something else in my hands now`
         } else {
           return `i don't think that's possible`
         }
+      } else {
+        return `i'm sorry.. i don't think I have that yet`
+      }
+    }
+
+    if ( action === 'drop' ) {
+      if ( !!this.holdingObject && this.holdingObject !== object ) {
+        return `i'm holding something else in my hands now`
       } else {
         return `i'm sorry.. i don't think I have that yet`
       }
