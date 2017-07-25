@@ -44,7 +44,7 @@ class Intro extends React.Component {
         <div className="text">
           <p>hello world!</p>
           <p>RAM-z needs your help!</p>
-          <p>Teach a robot chef how to make a grilled ham and cheese sandwich and maybe his boss will let him keep his job, ha-ha.</p>
+          <p>Teach a robot chef how to make a grilled ham and cheese sandwich and maybe his boss will let him keep his job.</p>
           <p>Keep in mind that he's still a rookie, you might need to go slow and repeat things from time to time - be nice.</p>
           <p>Have fun! :)</p>
         </div>
