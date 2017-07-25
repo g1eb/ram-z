@@ -90,6 +90,20 @@ class Parser {
       'yield',
     ]
 
+    this.grillActions = [
+      'fry',
+      'melt',
+      'cook',
+      'bake',
+      'sear',
+      'burn',
+      'heat',
+      'grill',
+      'roast',
+      'toast',
+      'broil',
+    ]
+
     this.dropActions = [
       'drop',
       'dump',
