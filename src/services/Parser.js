@@ -381,7 +381,7 @@ class Parser {
             return `sandwich is on the grill, what should i do next?`
           }
         } else {
-          return `i've added the ${object}, what should i do next?`
+          return `i'm done with the ${object}, what should i do next?`
         }
       }
       if ( action === 'drop' || action === 'remove' ) {
