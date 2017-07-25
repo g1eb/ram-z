@@ -102,6 +102,20 @@ class Animator {
     }
   }
 
+  talk() {
+    let tl = new TimelineMax()
+    tl.add(new Talk().timeline.timeScale(1.25).play())
+    tl.add(new Talk().timeline.timeScale(1.25).play())
+    tl.add(new Talk().timeline.timeScale(1.25).play())
+    tl.add(new Talk().timeline.timeScale(1.25).play())
+    tl.add(new Talk().timeline.timeScale(1.25).play())
+  }
+
+  grillOff() {
+    let tl = new TimelineMax()
+    tl.add(new TurnOffGrill().timeline.play(), '+=5')
+  }
+
   play(action, object, callback) {
     return new Promise((resolve) => {
       this.resetPosition(action, object).then(() => {
@@ -117,39 +131,37 @@ class Animator {
 
   resetPosition(action, object) {
     return new Promise((resolve) => {
-      if ( action !== 'talk' ) {
-        if ( !!this.idleAnimation ) {
-          this.idleAnimation.kill()
-          let tl = new TimelineMax({
-            paused: true,
-            onComplete: () => {
-              this.resetIdleAnimation(action, action === 'get' && object)
-              resolve()
-            }
-          })
-          tl.add(new ResetPosition().timeline.play())
-          tl.add(new ResetHead().timeline.play())
-          tl.add(new OpenEyes().timeline.play())
-          tl.add(new ResetEyePosition().timeline.play())
-          if ( !object ) {
-            tl.add(new RestLeftHand().timeline.play())
-            tl.add(new RestRightHand().timeline.play())
+      if ( !!this.idleAnimation ) {
+        this.idleAnimation.kill()
+        let tl = new TimelineMax({
+          paused: true,
+          onComplete: () => {
+            this.resetIdleAnimation(action, action === 'get' && object)
+            resolve()
           }
-          if ( ['put', 'drop'].indexOf(action) >= 0
-            && this.hasObjectInLeftHand(object)
-            && !this.hasObjectInRightHand(object) ) {
-            tl.add(new RestRightHand().timeline.play())
-          }
-          if ( ['put', 'drop'].indexOf(action) >= 0
-            && this.hasObjectInRightHand(object)
-            && !this.hasObjectInLeftHand(object) ) {
-            tl.add(new RestLeftHand().timeline.play())
-          }
-          tl.play()
-        } else {
-          this.resetIdleAnimation(action, action === 'get' && object)
-          resolve()
+        })
+        tl.add(new ResetPosition().timeline.play())
+        tl.add(new ResetHead().timeline.play())
+        tl.add(new OpenEyes().timeline.play())
+        tl.add(new ResetEyePosition().timeline.play())
+        if ( !object ) {
+          tl.add(new RestLeftHand().timeline.play())
+          tl.add(new RestRightHand().timeline.play())
         }
+        if ( ['put', 'drop'].indexOf(action) >= 0
+          && this.hasObjectInLeftHand(object)
+          && !this.hasObjectInRightHand(object) ) {
+          tl.add(new RestRightHand().timeline.play())
+        }
+        if ( ['put', 'drop'].indexOf(action) >= 0
+          && this.hasObjectInRightHand(object)
+          && !this.hasObjectInLeftHand(object) ) {
+          tl.add(new RestLeftHand().timeline.play())
+        }
+        tl.play()
+      } else {
+        this.resetIdleAnimation(action, action === 'get' && object)
+        resolve()
       }
     })
   }
@@ -216,20 +228,8 @@ class Animator {
       action = gestures[Math.floor(Math.random() * gestures.length)]
     }
 
-    if ( action === 'grill-off' ) {
-      tl.add(new TurnOffGrill().timeline.play(), '+=5')
-    }
-
     if ( action === 'blink' ) {
       tl.add(new Blink().timeline.play())
-    }
-
-    if ( action === 'talk' ) {
-      tl.add(new Talk().timeline.timeScale(1.25).play())
-      tl.add(new Talk().timeline.timeScale(1.25).play())
-      tl.add(new Talk().timeline.timeScale(1.25).play())
-      tl.add(new Talk().timeline.timeScale(1.25).play())
-      tl.add(new Talk().timeline.timeScale(1.25).play())
     }
 
     if ( action === 'wave' ) {
