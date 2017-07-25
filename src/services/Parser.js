@@ -169,13 +169,13 @@ class Parser {
       input = input.toLowerCase()
       let object = this.checkObjects(input, resolve, reject)
 
-      if ( object && new RegExp(this.getActions.join('|')).test(input) ) {
+      if ( new RegExp(this.getActions.join('|')).test(input) ) {
         this.checkGetActions(object, resolve, reject)
-      } else if ( object && new RegExp(this.putActions.join('|')).test(input) ) {
+      } else if ( new RegExp(this.putActions.join('|')).test(input) ) {
         this.checkPutActions(object, resolve, reject)
-      } else if ( object && new RegExp(this.grillActions.join('|')).test(input) ) {
+      } else if ( new RegExp(this.grillActions.join('|')).test(input) ) {
         this.checkGrillActions(object, resolve, reject)
-      } else if ( object && new RegExp(this.dropActions.join('|')).test(input) ) {
+      } else if ( new RegExp(this.dropActions.join('|')).test(input) ) {
         this.checkDropActions(object, resolve, reject)
       } else if ( new RegExp(this.finishActions.join('|')).test(input) ) {
         this.checkFinishActions(object, resolve, reject)
@@ -241,7 +241,7 @@ class Parser {
   }
 
   checkGetActions(object, resolve, reject) {
-    if ( !this.holdingObject ) {
+    if ( !!object && !this.holdingObject ) {
       if ( ( object === 'sandwich' && !this.isComplete )
         || ( this.isGrilled && object !== 'sandwich' ) ) {
         reject({
@@ -273,7 +273,7 @@ class Parser {
   }
 
   checkPutActions(object, resolve, reject) {
-    if ( this.holdingObject === object ) {
+    if ( !!object && this.holdingObject === object ) {
       resolve({
         action: 'put',
         object: object,
@@ -292,7 +292,7 @@ class Parser {
   }
 
   checkGrillActions(object, resolve, reject) {
-    if ( this.holdingObject === object && object === 'sandwich' ) {
+    if ( !!object && this.holdingObject === object && object === 'sandwich' ) {
       resolve({
         action: 'put',
         object: object,
@@ -311,7 +311,7 @@ class Parser {
   }
 
   checkDropActions(object, resolve, reject) {
-    if ( this.holdingObject === object ) {
+    if ( !!object && this.holdingObject === object ) {
       resolve({
         action: 'drop',
         object: object,
