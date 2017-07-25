@@ -373,11 +373,14 @@ class Parser {
     }
 
     if ( action === 'finish' ) {
-      if ( !this.isComplete ) {
-        return `that does not look like a finished sandwich yet`
-      }
       if ( !!this.holdingObject && this.holdingObject !== 'sandwich' ) {
         return `i'm holding something else in my hands now`
+      }
+      if ( !this.isComplete || !this.isGrilled ) {
+        return `that does not look like a finished sandwich yet`
+      }
+      if ( !this.isFinished ) {
+        return `the sandwich is still on the grill..`
       }
     }
 
@@ -417,11 +420,14 @@ class Parser {
       }
 
       if ( action === 'finish' ) {
-        if ( !this.isComplete ) {
-          return `isn't there something else i still need to do?`
-        }
         if ( !!this.holdingObject && this.holdingObject !== 'sandwich' ) {
           return `what should I do with what I'm already holding?`
+        }
+        if ( !this.isComplete || !this.isGrilled ) {
+          return `isn't there something else i still need to do?`
+        }
+        if ( !this.isFinished ) {
+          return `what should I do next?`
         }
       }
 
@@ -460,11 +466,14 @@ class Parser {
       }
 
       if ( action === 'finish' ) {
-        if ( !this.isComplete ) {
-          return `isn't there something else i still need to do?`
-        }
         if ( !!this.holdingObject && this.holdingObject !== 'sandwich' ) {
           return `what should I do with the ${this.holdingObject}?`
+        }
+        if ( !this.isComplete || !this.isGrilled ) {
+          return `isn't there something else i still need to do?`
+        }
+        if ( !this.isFinished ) {
+          return `maybe i should go get it out?`
         }
       }
 
