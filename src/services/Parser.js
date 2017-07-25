@@ -164,20 +164,26 @@ class Parser {
     ]
   }
 
+  contains(actions, input) {
+    return actions.some((token) => {
+      return (new RegExp('\\b'+token+'\\b')).test(input)
+    })
+  }
+
   process(input) {
     return new Promise((resolve, reject) => {
       input = input.toLowerCase()
       let object = this.checkObjects(input, resolve, reject)
 
-      if ( new RegExp(this.getActions.join('|')).test(input) ) {
+      if ( this.contains(this.getActions, input) ) {
         this.checkGetActions(object, resolve, reject)
-      } else if ( new RegExp(this.putActions.join('|')).test(input) ) {
+      } else if ( this.contains(this.putActions, input) ) {
         this.checkPutActions(object, resolve, reject)
-      } else if ( new RegExp(this.grillActions.join('|')).test(input) ) {
+      } else if ( this.contains(this.grillActions, input) ) {
         this.checkGrillActions(object, resolve, reject)
-      } else if ( new RegExp(this.dropActions.join('|')).test(input) ) {
+      } else if ( this.contains(this.dropActions, input) ) {
         this.checkDropActions(object, resolve, reject)
-      } else if ( new RegExp(this.finishActions.join('|')).test(input) ) {
+      } else if ( this.contains(this.finishActions, input) ) {
         this.checkFinishActions(object, resolve, reject)
       } else {
         reject({
