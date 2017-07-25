@@ -199,6 +199,7 @@ class Parser {
   }
 
   checkObjects(input, resolve, reject) {
+    let hasPronoun = this.contains(this.pronouns, input)
 
     let objects = []
     input.split(' ').map((token) => {
@@ -214,15 +215,14 @@ class Parser {
       return token
     })
 
-    let pronouns = this.pronouns.filter((p) => input.indexOf(p) >= 0)
-    if ( objects.length === 0 && pronouns.length > 0 ) {
+    if ( objects.length === 0 && hasPronoun ) {
       if ( !!this.holdingObject ) {
         return this.holdingObject
       } else if ( this.isGrilled ) {
         return 'sandwich'
       }
     } else if ( objects.length === 1 ) {
-      if ( pronouns.length === 1 && !!this.holdingObject ) {
+      if ( !!this.holdingObject && hasPronoun) {
         return this.holdingObject
       } else {
         return objects[0]
