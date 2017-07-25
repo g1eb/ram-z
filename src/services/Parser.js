@@ -175,6 +175,8 @@ class Parser {
         this.checkGetActions(object, resolve, reject)
       } else if ( object && new RegExp(this.putActions.join('|')).test(input) ) {
         this.checkPutActions(object, resolve, reject)
+      } else if ( object && new RegExp(this.grillActions.join('|')).test(input) ) {
+        this.checkGrillActions(object, resolve, reject)
       } else if ( object && new RegExp(this.dropActions.join('|')).test(input) ) {
         this.checkDropActions(object, resolve, reject)
       } else {
@@ -286,6 +288,25 @@ class Parser {
 
   checkPutActions(object, resolve, reject) {
     if ( this.holdingObject === object ) {
+      resolve({
+        action: 'put',
+        object: object,
+        message: this.getResolveMessage('put', object),
+        question: this.getResolveQuestion('put', object),
+      })
+      this.holdingObject = ''
+    } else {
+      reject({
+        action: !!this.holdingObject ? 'shake head' : 'confused',
+        object: this.holdingObject,
+        message: this.getRejectMessage('put', object),
+        question: this.getRejectQuestion('put', object),
+      })
+    }
+  }
+
+  checkGrillActions(object, resolve, reject) {
+    if ( this.holdingObject === object && object === 'sandwich' ) {
       resolve({
         action: 'put',
         object: object,
