@@ -135,10 +135,14 @@ class Animator {
             tl.add(new RestLeftHand().timeline.play())
             tl.add(new RestRightHand().timeline.play())
           }
-          if ( ['put', 'drop'].indexOf(action) >= 0 && this.hasObjectInLeftHand(object) ) {
+          if ( ['put', 'drop'].indexOf(action) >= 0
+            && this.hasObjectInLeftHand(object)
+            && !this.hasObjectInRightHand(object) ) {
             tl.add(new RestRightHand().timeline.play())
           }
-          if ( ['put', 'drop'].indexOf(action) >= 0 && this.hasObjectInRightHand(object) ) {
+          if ( ['put', 'drop'].indexOf(action) >= 0
+            && this.hasObjectInRightHand(object)
+            && !this.hasObjectInLeftHand(object) ) {
             tl.add(new RestLeftHand().timeline.play())
           }
           tl.play()
