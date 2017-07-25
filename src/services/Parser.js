@@ -363,48 +363,33 @@ class Parser {
     }
 
     if ( action === 'finish' ) {
-      if ( object === 'sandwich' && !this.isComplete ) {
+      if ( !this.isComplete ) {
         return `that does not look like a finished sandwich yet`
       }
-      if ( !!object ) {
-        if ( this.holdingObject !== object ) {
-          return `i'm already holding ${this.holdingObject} here`
-        }
-      } else {
-        return `i'm sorry.. i don't think I have that yet`
+      if ( !!this.holdingObject && this.holdingObject !== 'sandwich' ) {
+        return `i'm holding something else in my hands now`
       }
     }
 
     if ( action === 'get' ) {
-      if ( !!object ) {
-        if ( object === 'sandwich' && !this.isComplete ) {
-          return `that does not look like a finished sandwich yet`
-        }
+      if ( !!this.holdingObject ) {
         if ( this.holdingObject === object ) {
           return `i already have the ${object} right here`
         } else {
-          return `i'm already holding ${this.holdingObject} here`
+          return `i'm holding something else in my hands now`
         }
       } else {
-        return `i'm sorry.. i don't know where to get that`
+        if ( object === 'sandwich' && !this.isComplete ) {
+          return `that does not look like a finished sandwich yet`
+        } else {
+          return `i'm sorry.. i don't know where to get that`
+        }
       }
     }
 
-    if ( action === 'put' ) {
-      if ( !!object ) {
-        if ( this.holdingObject !== object ) {
-          return `i'm already holding ${this.holdingObject} here`
-        }
-      } else {
-        return `i'm sorry.. i don't think I have that yet`
-      }
-    }
-
-    if ( action === 'drop' ) {
-      if ( !!object ) {
-        if ( this.holdingObject !== object ) {
-          return `i'm already holding ${this.holdingObject} here`
-        }
+    if ( action === 'put' || action === 'drop' ) {
+      if ( !!this.holdingObject && this.holdingObject !== object ) {
+        return `i'm holding something else in my hands now`
       } else {
         return `i'm sorry.. i don't think I have that yet`
       }
