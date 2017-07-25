@@ -364,10 +364,9 @@ class Parser {
   getRejectMessage(action, object) {
     if ( !action ) {
       const responses = [
+        `ehh, i didn't get it`,
+        `sorry, did not catch that`,
         `i'm sorry.. i don't understand`,
-        `sorry, i did not catch that`,
-        `excuse me, i didn't get it`,
-        `ehhh, that went right over my head`,
       ]
       return responses[Math.floor(Math.random() * responses.length)]
     }
