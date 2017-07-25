@@ -240,7 +240,8 @@ class Parser {
 
   checkGetActions(object, resolve, reject) {
     if ( !this.holdingObject ) {
-      if ( object === 'sandwich' && !this.isComplete ) {
+      if ( ( object === 'sandwich' && !this.isComplete )
+        || ( this.isGrilled && object !== 'sandwich' ) ) {
         reject({
           action: !!this.holdingObject ? 'shake head' : 'confused',
           object: this.holdingObject,
@@ -391,6 +392,8 @@ class Parser {
       } else {
         if ( object === 'sandwich' && !this.isComplete ) {
           return `that does not look like a finished sandwich yet`
+        } else if ( this.isGrilled && object !== 'sandwich' ) {
+          return `i don't think that is necessary`
         } else {
           return `i'm sorry.. i don't know where to get that`
         }
