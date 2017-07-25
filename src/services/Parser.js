@@ -380,7 +380,15 @@ class Parser {
         return `what should i do with the ${object} now?`
       }
       if ( action === 'put' ) {
-        return `i've added the ${object}, what should i do next?`
+        if ( object === 'sandwich' ) {
+          if ( this.isGrilled ) {
+            return `all done, what should i do with the sandwich next?`
+          } else {
+            return `sandwich is on the grill, what should i do next?`
+          }
+        } else {
+          return `i've added the ${object}, what should i do next?`
+        }
       }
       if ( action === 'drop' || action === 'remove' ) {
         return `i threw away the ${object}, what's next?`
