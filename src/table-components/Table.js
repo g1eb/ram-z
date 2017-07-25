@@ -15,7 +15,6 @@ import Cheese from './Cheese'
 import Ham from './Ham'
 import Bread from './Bread'
 import Sandwich from './Sandwich'
-import GrilledSandwich from './GrilledSandwich'
 import BreadSlice from './BreadSlice'
 import CheeseSlice from './CheeseSlice'
 import HamSlice from './HamSlice'
@@ -58,7 +57,6 @@ class Table extends React.Component {
         <Sandwich
           stack={this.props.sandwich}
           grilled={this.props.grilled} />
-        <GrilledSandwich timeline={this.timeline} />
         <BreadSlice />
         <CheeseSlice />
         <HamSlice />
