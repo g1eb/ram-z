@@ -415,7 +415,11 @@ class Parser {
         if ( !!object && this.holdingObject !== object ) {
           return `what should I do with that?`
         } else {
-          return `what ingredient would you like me to use?`
+          if ( this.isComplete ) {
+            return `what should I do next?`
+          } else {
+            return `what ingredient would you like me to use?`
+          }
         }
       }
 
@@ -442,7 +446,11 @@ class Parser {
           if ( object === 'sandwich' && !this.isComplete ) {
             return `isn't there something else i still need to do?`
           } else {
-            return `would you like me to use something else instead?`
+            if ( this.isGrilled ) {
+              return `is there anything else i can do instead?`
+            } else {
+              return `would you like me to use something else instead?`
+            }
           }
         }
       }
@@ -461,7 +469,11 @@ class Parser {
         if ( !!object && this.holdingObject !== object ) {
           return `what should I do with that?`
         } else {
-          return `what ingredient would you like me to use?`
+          if ( this.isComplete ) {
+            return `what should I do next?`
+          } else {
+            return `what ingredient would you like me to use?`
+          }
         }
       }
 
@@ -488,7 +500,11 @@ class Parser {
           if ( object === 'sandwich' && !this.isComplete ) {
             return `isn't there something else i still need to do?`
           } else {
-            return `would you like me to use something else instead?`
+            if ( this.isGrilled ) {
+              return `is there anything else i can do instead?`
+            } else {
+              return `would you like me to use something else instead?`
+            }
           }
         }
       }
