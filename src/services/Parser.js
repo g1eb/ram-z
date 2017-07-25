@@ -222,20 +222,8 @@ class Parser {
     } else if ( objects.length > 1 ) {
       if ( !!this.holdingObject && objects.indexOf(this.holdingObject) >= 0 ) {
         return this.holdingObject
-      }
-      if ( !this.holdingObject ) {
-        reject({
-          action: 'confused',
-          message: this.getRejectMessage('', objects[0]),
-          question: this.getRejectQuestion('', objects[0]),
-        })
       } else {
-        reject({
-          action: 'shake head',
-          object: this.holdingObject,
-          message: this.getRejectMessage('', this.holdingObject),
-          question: this.getRejectQuestion('', this.holdingObject),
-        })
+        return objects[0]
       }
     }
   }
