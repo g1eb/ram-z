@@ -5,6 +5,7 @@ class Parser {
     this.condition = condition
 
     this.holdingObject = ''
+    this.isFinished = false
     this.isGrilled = false
     this.isComplete = false
 
@@ -221,8 +222,8 @@ class Parser {
   }
 
   checkFinishActions(object, resolve, reject) {
-    if ( this.holdingObject === 'sandwich' && this.isGrilled ) {
-      this.holdingObject = object
+    if ( this.isFinished && this.isComplete && this.isGrilled
+      && ( !this.holdingObject || this.holdingObject === 'sandwich' ) ) {
       resolve({
         action: 'finish',
         object: object,
@@ -250,6 +251,9 @@ class Parser {
         })
       } else {
         this.holdingObject = object
+        if ( this.isGrilled && object === 'sandwich' ) {
+          this.isFinished = true
+        }
         resolve({
           action: 'get',
           object: object,
