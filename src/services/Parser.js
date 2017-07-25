@@ -94,6 +94,7 @@ class Parser {
     this.dropActions = [
       'drop',
       'dump',
+      'chuck',
       'throw',
       'discard',
       'release',
