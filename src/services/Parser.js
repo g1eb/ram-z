@@ -169,9 +169,7 @@ class Parser {
       input = input.toLowerCase()
       let object = this.checkObjects(input, resolve, reject)
 
-      if ( new RegExp(this.finishActions.join('|')).test(input) ) {
-        this.checkFinishActions(object, resolve, reject)
-      } else if ( object && new RegExp(this.getActions.join('|')).test(input) ) {
+      if ( object && new RegExp(this.getActions.join('|')).test(input) ) {
         this.checkGetActions(object, resolve, reject)
       } else if ( object && new RegExp(this.putActions.join('|')).test(input) ) {
         this.checkPutActions(object, resolve, reject)
@@ -179,6 +177,8 @@ class Parser {
         this.checkGrillActions(object, resolve, reject)
       } else if ( object && new RegExp(this.dropActions.join('|')).test(input) ) {
         this.checkDropActions(object, resolve, reject)
+      } else if ( new RegExp(this.finishActions.join('|')).test(input) ) {
+        this.checkFinishActions(object, resolve, reject)
       } else {
         this.checkOtherActions(object, resolve, reject)
       }
