@@ -1,3 +1,5 @@
+import levenshtein from 'js-levenshtein'
+
 class Parser {
 
   constructor(condition) {
@@ -200,13 +202,13 @@ class Parser {
 
     let objects = []
     input.split(' ').map((token) => {
-      if ( this.ham_objects.indexOf(token) >= 0 ) {
+      if ( this.ham_objects.some((object) => levenshtein(object, token) <= 1) ) {
         objects.push('ham')
-      } else if ( this.cheese_objects.indexOf(token) >= 0 ) {
+      } else if ( this.cheese_objects.some((object) => levenshtein(object, token) <= 1) ) {
         objects.push('cheese')
-      } else if ( this.bread_objects.indexOf(token) >= 0 ) {
+      } else if ( this.bread_objects.some((object) => levenshtein(object, token) <= 1) ) {
         objects.push('bread')
-      } else if ( this.sandwich_objects.indexOf(token) >= 0 ) {
+      } else if ( this.sandwich_objects.some((object) => levenshtein(object, token) <= 1) ) {
         objects.push('sandwich')
       }
       return token
