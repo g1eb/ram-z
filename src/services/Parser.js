@@ -328,65 +328,32 @@ class Parser {
   }
 
   getResolveQuestion(action, object) {
-    if ( this.condition === 1 ) {
-      return
-    }
-
     if ( this.condition === 2 ) {
-      if ( !action ) {
-        return `what should i do next?`
-      }
-
       if ( action === 'finish' ) {
         return `i hope i don't get fired over this one`
-      }
-
-      if ( action === 'get' ) {
-        if ( !!object ) {
-          return `what should i do with the that now?`
-        }
-      }
-
-      if ( action === 'put' ) {
-        if ( !!object ) {
-          return `i've added it, what should i do next?`
-        }
-      }
-
-      if ( action === 'drop' ) {
-        if ( !!object ) {
-          return `it's gone, what should i do next?`
-        }
+      } else {
+        const questions = [
+          `what should i do next?`,
+          `what should i do now?`,
+          `what's next?`,
+        ]
+        return questions[Math.floor(Math.random() * questions.length)]
       }
     }
 
     if ( this.condition === 3 ) {
-      if ( !action ) {
-        return `what should i do next?`
-      }
-
       if ( action === 'finish' ) {
         return `i hope i don't get fired over this one`
       }
-
       if ( action === 'get' ) {
-        if ( !!object ) {
-          return `what should i do with the ${object} now?`
-        }
+        return `what should i do with the ${object} now?`
       }
-
       if ( action === 'put' ) {
-        if ( !!object ) {
-          return `i've added the ${object}, what should i do next?`
-        }
+        return `i've added the ${object}, what should i do next?`
       }
-
-      if ( action === 'drop' ) {
-        if ( !!object ) {
-          return `i threw away the ${object}, what should i do next?`
-        }
+      if ( action === 'drop' || action === 'remove' ) {
+        return `i threw away the ${object}, what's next?`
       }
-
     }
   }
 
