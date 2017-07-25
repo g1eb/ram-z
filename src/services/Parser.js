@@ -100,19 +100,35 @@ class Parser {
       'release',
       'let go',
       'let fall',
+      'eject',
       'shoot',
       'undo',
       'go back',
       'give up',
-      'put back',
-      'put down',
       'toss',
       'free',
       'empty',
       'clear',
-      'discharge',
+      'dismiss',
       'dispense',
+      'discharge',
       'loose',
+      'purge',
+    ]
+
+    this.removeActions = [
+      'remove',
+      'delete',
+      'detach',
+      'extract',
+      'pull off',
+      'take off',
+      'take out',
+      'get rid of',
+      'pull off',
+      'withdraw',
+      'expel',
+      'erase',
     ]
 
     this.finishActions = [
