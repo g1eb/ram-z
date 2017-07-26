@@ -29,8 +29,12 @@ class Bubble extends React.Component {
   render() {
     return (
       <div className='bubble'>
-        <div className='text'>
-          {this.renderText()}
+        <div className='bubble-sm'></div>
+        <div className='bubble-md'></div>
+        <div className='bubble-lg'>
+          <div className='text'>
+            {this.renderText()}
+          </div>
         </div>
       </div>
     )
