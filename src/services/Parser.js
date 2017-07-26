@@ -175,18 +175,18 @@ class Parser {
   process(input) {
     return new Promise((resolve, reject) => {
       input = input.toLowerCase()
-      let object = this.checkObjects(input, resolve, reject)
+      let object = this.processObjects(input, resolve, reject)
 
       if ( this.contains(this.getActions, input) ) {
-        this.checkGetActions(object, resolve, reject)
+        this.processGet(object, resolve, reject)
       } else if ( this.contains(this.putActions, input) ) {
-        this.checkPutActions(object, resolve, reject)
+        this.processPut(object, resolve, reject)
       } else if ( this.contains(this.grillActions, input) ) {
-        this.checkGrillActions(object, resolve, reject)
+        this.processGrill(object, resolve, reject)
       } else if ( this.contains(this.dropActions, input) ) {
-        this.checkDropActions(object, resolve, reject)
+        this.processDrop(object, resolve, reject)
       } else if ( this.contains(this.finishActions, input) ) {
-        this.checkFinishActions(object, resolve, reject)
+        this.processFinish(object, resolve, reject)
       } else {
         reject({
           action: !!this.holdingObject ? 'shake head' : 'confused',
@@ -198,7 +198,7 @@ class Parser {
     })
   }
 
-  checkObjects(input, resolve, reject) {
+  processObjects(input, resolve, reject) {
     let hasPronoun = this.contains(this.pronouns, input)
 
     let objects = []
@@ -236,7 +236,7 @@ class Parser {
     }
   }
 
-  checkGetActions(object, resolve, reject) {
+  processGet(object, resolve, reject) {
     if ( !!object && !this.holdingObject ) {
       if ( ( object === 'sandwich' && !this.isComplete )
         || ( this.isGrilled && object !== 'sandwich' ) ) {
@@ -268,7 +268,7 @@ class Parser {
     }
   }
 
-  checkPutActions(object, resolve, reject) {
+  processPut(object, resolve, reject) {
     if ( !!object && this.holdingObject === object ) {
       resolve({
         action: 'put',
@@ -287,7 +287,7 @@ class Parser {
     }
   }
 
-  checkGrillActions(object, resolve, reject) {
+  processGrill(object, resolve, reject) {
     if ( !!object && this.holdingObject === object && object === 'sandwich' ) {
       resolve({
         action: 'put',
@@ -306,7 +306,7 @@ class Parser {
     }
   }
 
-  checkDropActions(object, resolve, reject) {
+  processDrop(object, resolve, reject) {
     if ( !!object && this.holdingObject === object ) {
       resolve({
         action: 'drop',
@@ -325,7 +325,7 @@ class Parser {
     }
   }
 
-  checkFinishActions(object, resolve, reject) {
+  processFinish(object, resolve, reject) {
     if ( this.isFinished && this.isComplete && this.isGrilled
       && ( !this.holdingObject || this.holdingObject === 'sandwich' ) ) {
       resolve({
