@@ -1,5 +1,5 @@
 import levenshtein from 'js-levenshtein'
-import vocabulary from './vocabulary.json'
+import vocab from './vocab.json'
 
 class Parser {
 
@@ -22,21 +22,21 @@ class Parser {
       input = input.toLowerCase()
       let object = this.processObjects(input, resolve, reject)
 
-      if ( this.contains(vocabulary.get, input) ) {
-        if ( this.contains(vocabulary.remove, input) ) {
+      if ( this.contains(vocab.get, input) ) {
+        if ( this.contains(vocab.remove, input) ) {
           this.processRemove(object, sandwich, resolve, reject)
         } else {
           this.processGet(object, resolve, reject)
         }
-      } else if ( this.contains(vocabulary.put, input) ) {
+      } else if ( this.contains(vocab.put, input) ) {
         this.processPut(object, resolve, reject)
-      } else if ( this.contains(vocabulary.grill, input) ) {
+      } else if ( this.contains(vocab.grill, input) ) {
         this.processGrill(object, resolve, reject)
-      } else if ( this.contains(vocabulary.drop, input) ) {
+      } else if ( this.contains(vocab.drop, input) ) {
         this.processDrop(object, resolve, reject)
-      } else if ( this.contains(vocabulary.remove, input) ) {
+      } else if ( this.contains(vocab.remove, input) ) {
         this.processRemove(object, sandwich, resolve, reject)
-      } else if ( this.contains(vocabulary.finish, input) ) {
+      } else if ( this.contains(vocab.finish, input) ) {
         this.processFinish(object, resolve, reject)
       } else {
         reject({
@@ -50,17 +50,17 @@ class Parser {
   }
 
   processObjects(input, resolve, reject) {
-    let hasPronoun = this.contains(vocabulary.pronouns, input)
+    let hasPronoun = this.contains(vocab.pronouns, input)
 
     let objects = []
     input.split(' ').map((token) => {
-      if ( vocabulary.ham.some((object) => levenshtein(object, token) <= 1) ) {
+      if ( vocab.ham.some((object) => levenshtein(object, token) <= 1) ) {
         objects.push('ham')
-      } else if ( vocabulary.cheese.some((object) => levenshtein(object, token) <= 1) ) {
+      } else if ( vocab.cheese.some((object) => levenshtein(object, token) <= 1) ) {
         objects.push('cheese')
-      } else if ( vocabulary.bread.some((object) => levenshtein(object, token) <= 1) ) {
+      } else if ( vocab.bread.some((object) => levenshtein(object, token) <= 1) ) {
         objects.push('bread')
-      } else if ( vocabulary.sandwich.some((object) => levenshtein(object, token) <= 1) ) {
+      } else if ( vocab.sandwich.some((object) => levenshtein(object, token) <= 1) ) {
         objects.push('sandwich')
       }
       return token

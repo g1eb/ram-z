@@ -150,6 +150,22 @@
     "the end",
     "finalize",
     "terminate"
+  ],
+
+  "responses": [
+    "all right",
+    "okay.. hold on",
+    "of course, 1 sec",
+    "aha, i got this..",
+    "sure, just a second"
+  ],
+
+  "questions": [
+    "is there something else i can do?",
+    "what should i do next?",
+    "what should i do now?",
+    "what's the next step?",
+    "what's next?"
   ]
 
 }
