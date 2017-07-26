@@ -229,14 +229,7 @@ class Parser {
     if ( action === 'finish' ) {
       return 'that looks delicious!'
     }
-    const responses = [
-      'all right',
-      'okay.. hold on',
-      'of course, 1 sec',
-      'aha, i got this..',
-      'sure, just a second',
-    ]
-    return responses[Math.floor(Math.random() * responses.length)]
+    return vocab.responses[Math.floor(Math.random() * vocab.responses.length)]
   }
 
   getResolveQuestion(action, object) {
@@ -244,14 +237,7 @@ class Parser {
       if ( action === 'finish' ) {
         return `i hope i don't get fired over this one`
       } else {
-        const questions = [
-          `is there something else i can do?`,
-          `what should i do next?`,
-          `what should i do now?`,
-          `what's the next step?`,
-          `what's next?`,
-        ]
-        return questions[Math.floor(Math.random() * questions.length)]
+        return vocab.questions[Math.floor(Math.random() * vocab.questions.length)]
       }
     }
 
