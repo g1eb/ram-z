@@ -542,6 +542,18 @@ class Parser {
         }
       }
 
+      if ( action === 'remove' ) {
+        if ( !!this.holdingObject && this.holdingObject !== object ) {
+          return `what should i do with that?`
+        } else {
+          if ( !!object ) {
+            return `are you sure that is the top slice?`
+          } else {
+            return `is there anything else i can do instead?`
+          }
+        }
+      }
+
       if ( action === 'finish' ) {
         if ( !!this.holdingObject && this.holdingObject !== 'sandwich' ) {
           return `what should i do with what i'm already holding?`
@@ -612,6 +624,18 @@ class Parser {
             return `maybe i should go get the ${object} first?`
           } else {
             return `maybe i should go get that first?`
+          }
+        }
+      }
+
+      if ( action === 'remove' ) {
+        if ( !!this.holdingObject && this.holdingObject !== object ) {
+          return `what should i do with that?`
+        } else {
+          if ( !!object ) {
+            return `are you sure the ${object} is the top slice?`
+          } else {
+            return `is there anything else i can do instead?`
           }
         }
       }
