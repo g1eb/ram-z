@@ -55,21 +55,9 @@ class App extends React.Component {
     })
   }
 
-  finish() {
-    this.say(`thanks ${this.player} :)`).then(() => {
-      this.say(`byee`)
-      this.setState({
-        outro: true,
-        input: false,
-      })
-    })
-  }
-
-  introduce(player) {
-    this.player = player
-    this.isProcessing = true;
+  introduce() {
     window.setTimeout(() => {
-      this.say(`hii ${player}!`)
+      this.say(`hii ${this.player}!`)
     }, 1000)
     window.setTimeout(() => {
       this.animator.play('wave')
@@ -91,8 +79,23 @@ class App extends React.Component {
     }, 12000)
     window.setTimeout(() => {
       this.say('uhm, where should i start?')
-      this.isProcessing = false;
+      this.isProcessing = false
     }, 15000)
+  }
+
+  finish() {
+    window.setTimeout(() => {
+      this.say(`thanks ${this.player}! :)`)
+    }, 1000)
+    window.setTimeout(() => {
+      this.say(`byeee`)
+    }, 2000)
+    window.setTimeout(() => {
+      this.setState({
+        outro: true,
+        input: false,
+      })
+    }, 5000)
   }
 
   say(text) {
@@ -162,7 +165,9 @@ class App extends React.Component {
           })
         }
       } else {
-        this.introduce(text)
+        this.isProcessing = true
+        this.player = text
+        this.introduce()
       }
     })
   }
