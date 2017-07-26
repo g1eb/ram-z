@@ -86,7 +86,7 @@ class App extends React.Component {
   finish() {
     window.setTimeout(() => {
       this.say(`thanks ${this.player}! :)`)
-    }, 1000)
+    }, 500)
     window.setTimeout(() => {
       this.say(`byeee`)
     }, 2000)
