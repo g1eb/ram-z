@@ -60,6 +60,7 @@ import MoveCheeseDown from '../animations/MoveCheeseDown'
 import MoveCheeseLeft from '../animations/MoveCheeseLeft'
 import MoveCheeseRight from '../animations/MoveCheeseRight'
 import MoveCheeseDiagonally from '../animations/MoveCheeseDiagonally'
+import RotateCheese from '../animations/RotateCheese'
 import ResetCheesePosition from '../animations/ResetCheesePosition'
 
 // Ham movements
@@ -69,6 +70,7 @@ import MoveHamDown from '../animations/MoveHamDown'
 import MoveHamLeft from '../animations/MoveHamLeft'
 import MoveHamRight from '../animations/MoveHamRight'
 import MoveHamDiagonally from '../animations/MoveHamDiagonally'
+import RotateHam from '../animations/RotateHam'
 import ResetHamPosition from '../animations/ResetHamPosition'
 
 // Bread movements
@@ -78,6 +80,7 @@ import MoveBreadDown from '../animations/MoveBreadDown'
 import MoveBreadLeft from '../animations/MoveBreadLeft'
 import MoveBreadRight from '../animations/MoveBreadRight'
 import MoveBreadDiagonally from '../animations/MoveBreadDiagonally'
+import RotateBread from '../animations/RotateBread'
 import ResetBreadPosition from '../animations/ResetBreadPosition'
 
 // Sandwich
@@ -754,6 +757,7 @@ class Animator {
         tl.add(new LookUp().timeline.play(), '-=0.5')
         tl.add(new MoveCheeseUp(500).timeline.timeScale(1.5).play(), '-=0.5')
         tl.add(new MoveCheeseLeft(1300).timeline.timeScale(1.5).play(), '-=0.5')
+        tl.add(new RotateCheese(180).timeline.timeScale(1.5).play(), '-=0.5')
         tl.add(new ResetCheesePosition().timeline.play())
         tl.add(new ResetHead().timeline.play())
         tl.add(new Blink().timeline.play())
@@ -772,6 +776,7 @@ class Animator {
         tl.add(new LookUp().timeline.play(), '-=0.5')
         tl.add(new MoveHamUp(250).timeline.timeScale(1.5).play(), '-=0.5')
         tl.add(new MoveHamLeft(1250).timeline.timeScale(1.5).play(), '-=0.5')
+        tl.add(new RotateHam(180).timeline.timeScale(1.5).play(), '-=0.5')
         tl.add(new ResetHamPosition().timeline.play())
         tl.add(new ResetHead().timeline.play())
         tl.add(new Blink().timeline.play())
@@ -790,6 +795,7 @@ class Animator {
         tl.add(new LookUp().timeline.play(), '-=0.5')
         tl.add(new MoveBreadUp(250).timeline.timeScale(1.5).play(), '-=0.5')
         tl.add(new MoveBreadRight(400).timeline.timeScale(1.5).play(), '-=0.5')
+        tl.add(new RotateBread(-180).timeline.timeScale(1.5).play(), '-=0.5')
         tl.add(new ResetBreadPosition().timeline.play())
         tl.add(new ResetHead().timeline.play())
         tl.add(new Blink().timeline.play())
