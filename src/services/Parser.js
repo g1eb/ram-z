@@ -252,9 +252,7 @@ class Parser {
 
   getResolveQuestion(action, object) {
     if ( this.condition === 2 ) {
-      if ( action === 'finish' ) {
-        return `i hope i don't get fired over this one`
-      } else {
+      if ( action !== 'finish' ) {
         return vocab.questions[Math.floor(Math.random() * vocab.questions.length)]
       }
     }
@@ -279,9 +277,6 @@ class Parser {
       }
       if ( action === 'remove' ) {
         return `i removed the ${object}, what's next?`
-      }
-      if ( action === 'finish' ) {
-        return `i hope i don't get fired over this one`
       }
     }
   }
