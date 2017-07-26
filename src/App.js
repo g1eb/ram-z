@@ -84,10 +84,10 @@ class App extends React.Component {
       this.say('and i think i\'ve got all the ingredients here somewhere')
     }, 7000)
     window.setTimeout(() => {
-      this.say('you can move your mouse over the table to see what we have')
+      this.say('move your mouse over the table to see what we\'ve got')
     }, 9000)
     window.setTimeout(() => {
-      this.say('if you could give me the instructions to make a sandwich i\'m sure we can work it out!')
+      this.say('if you could give me the instructions - i\'m sure we can work it out!')
     }, 12000)
     window.setTimeout(() => {
       this.say('uhm, where should i start?')
