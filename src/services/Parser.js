@@ -185,6 +185,8 @@ class Parser {
         this.processGrill(object, resolve, reject)
       } else if ( this.contains(this.dropActions, input) ) {
         this.processDrop(object, resolve, reject)
+      } else if ( this.contains(this.removeActions, input) ) {
+        this.processRemove(object, resolve, reject)
       } else if ( this.contains(this.finishActions, input) ) {
         this.processFinish(object, resolve, reject)
       } else {
@@ -321,6 +323,34 @@ class Parser {
         object: this.holdingObject,
         message: this.getRejectMessage('drop', object),
         question: this.getRejectQuestion('drop', object),
+      })
+    }
+  }
+
+  processRemove(object, resolve, reject) {
+    if ( !!object && this.holdingObject === object ) {
+      resolve({
+        action: 'drop',
+        object: object,
+        message: this.getResolveMessage('drop', object),
+        question: this.getResolveQuestion('drop', object),
+      })
+      this.holdingObject = ''
+    }
+    if ( ( !this.holdingObject && !object )
+      || ( !this.holdingObject && !!object && object === 'last slice' ) ) {
+      resolve({
+        action: 'remove',
+        object: object,
+        message: this.getResolveMessage('remove', object),
+        question: this.getResolveQuestion('remove', object),
+      })
+    } else {
+      reject({
+        action: !!this.holdingObject ? 'shake head' : 'confused',
+        object: this.holdingObject,
+        message: this.getRejectMessage('remove', object),
+        question: this.getRejectQuestion('remove', object),
       })
     }
   }
