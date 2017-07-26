@@ -809,6 +809,33 @@ class Animator {
       }
     }
 
+    if ( action === 'take-finish' ) {
+      tl.add(new ResetPosition().timeline.play())
+      tl.add(new Blink().timeline.play(), '-=0.25')
+      tl.add(new MoveDown().timeline.play(), '-=0.25')
+      tl.add(new LookDown().timeline.play(), '-=0.25')
+      tl.add(new PullDownLeftHand().timeline.play())
+      tl.add(new PullDownRightHand().timeline.play(), '-=0.75')
+      tl.add(new GrowLeftHand().timeline.play())
+      tl.add(new GrowRightHand().timeline.play(), '-=0.5')
+      tl.add(new GrowLeftHand().timeline.play())
+      tl.add(new GrowRightHand().timeline.play(), '-=0.5')
+      tl.add(new FiddleLeftHand().timeline.play(), '-=0.5')
+      tl.add(new FiddleRightHand().timeline.play(), '-=1')
+      tl.add(new MoveUp().timeline.play())
+      tl.add(new MoveSandwichUp(100).timeline.play(), '-=0.5')
+      tl.add(new Blink().timeline.play())
+      tl.add(new PullInLeftHand().timeline.timeScale(2).play())
+      tl.add(new PullInRightHand().timeline.timeScale(2).play(), '-=0.5')
+      tl.add(new ShrinkLeftHand().timeline.timeScale(2).play(), '-=0.65')
+      tl.add(new ShrinkRightHand().timeline.timeScale(2).play(), '-=0.65')
+      tl.add(new ShrinkLeftHand().timeline.timeScale(2).play(), '-=0.5')
+      tl.add(new ShrinkRightHand().timeline.timeScale(2).play(), '-=0.5')
+      tl.add(new MoveSandwichUp(135).timeline.timeScale(1.5).play(), '-=0.55')
+      tl.add(new ResetEyePosition().timeline.play(), '-=0.25')
+      action = 'finish'
+    }
+
     if ( action === 'finish' ) {
       tl.add(new ResetPosition().timeline.play())
       tl.add(new RestLeftHand().timeline.play())
