@@ -57,6 +57,7 @@ import ShakeRightHand from '../animations/ShakeRightHand'
 import HoverCheese from '../animations/HoverCheese'
 import MoveCheeseUp from '../animations/MoveCheeseUp'
 import MoveCheeseDown from '../animations/MoveCheeseDown'
+import MoveCheeseLeft from '../animations/MoveCheeseLeft'
 import MoveCheeseRight from '../animations/MoveCheeseRight'
 import MoveCheeseDiagonally from '../animations/MoveCheeseDiagonally'
 import ResetCheesePosition from '../animations/ResetCheesePosition'
@@ -65,6 +66,7 @@ import ResetCheesePosition from '../animations/ResetCheesePosition'
 import HoverHam from '../animations/HoverHam'
 import MoveHamUp from '../animations/MoveHamUp'
 import MoveHamDown from '../animations/MoveHamDown'
+import MoveHamLeft from '../animations/MoveHamLeft'
 import MoveHamRight from '../animations/MoveHamRight'
 import MoveHamDiagonally from '../animations/MoveHamDiagonally'
 import ResetHamPosition from '../animations/ResetHamPosition'
@@ -74,6 +76,7 @@ import HoverBread from '../animations/HoverBread'
 import MoveBreadUp from '../animations/MoveBreadUp'
 import MoveBreadDown from '../animations/MoveBreadDown'
 import MoveBreadLeft from '../animations/MoveBreadLeft'
+import MoveBreadRight from '../animations/MoveBreadRight'
 import MoveBreadDiagonally from '../animations/MoveBreadDiagonally'
 import ResetBreadPosition from '../animations/ResetBreadPosition'
 
@@ -747,9 +750,10 @@ class Animator {
         tl.add(new Talk().timeline.timeScale(1.25).play())
         tl.add(new Talk().timeline.timeScale(1.25).play())
         tl.add(new ResetEyePosition().timeline.play())
-        tl.add(new RaiseLeftHand().timeline.timeScale(2).play(), '-=0.5')
+        tl.add(new StretchLeftHand().timeline.timeScale(2).play(), '-=0.5')
         tl.add(new LookUp().timeline.play(), '-=0.5')
-        tl.add(new MoveCheeseUp(900).timeline.timeScale(1.5).play(), '-=0.5')
+        tl.add(new MoveCheeseUp(500).timeline.timeScale(1.5).play(), '-=0.5')
+        tl.add(new MoveCheeseLeft(1300).timeline.timeScale(1.5).play(), '-=0.5')
         tl.add(new ResetCheesePosition().timeline.play())
         tl.add(new ResetHead().timeline.play())
         tl.add(new Blink().timeline.play())
@@ -764,9 +768,10 @@ class Animator {
         tl.add(new Talk().timeline.timeScale(1.25).play())
         tl.add(new Talk().timeline.timeScale(1.25).play())
         tl.add(new ResetEyePosition().timeline.play())
-        tl.add(new RaiseLeftHand().timeline.timeScale(2).play(), '-=0.5')
+        tl.add(new StretchLeftHand().timeline.timeScale(2).play(), '-=0.5')
         tl.add(new LookUp().timeline.play(), '-=0.5')
-        tl.add(new MoveHamUp(900).timeline.timeScale(1.5).play(), '-=0.5')
+        tl.add(new MoveHamUp(250).timeline.timeScale(1.5).play(), '-=0.5')
+        tl.add(new MoveHamLeft(1250).timeline.timeScale(1.5).play(), '-=0.5')
         tl.add(new ResetHamPosition().timeline.play())
         tl.add(new ResetHead().timeline.play())
         tl.add(new Blink().timeline.play())
@@ -781,9 +786,10 @@ class Animator {
         tl.add(new Talk().timeline.timeScale(1.25).play())
         tl.add(new Talk().timeline.timeScale(1.25).play())
         tl.add(new ResetEyePosition().timeline.play())
-        tl.add(new RaiseRightHand().timeline.timeScale(2).play(), '-=0.5')
+        tl.add(new StretchRightHand().timeline.timeScale(2).play(), '-=0.5')
         tl.add(new LookUp().timeline.play(), '-=0.5')
-        tl.add(new MoveBreadUp(900).timeline.timeScale(1.5).play(), '-=0.5')
+        tl.add(new MoveBreadUp(250).timeline.timeScale(1.5).play(), '-=0.5')
+        tl.add(new MoveBreadRight(400).timeline.timeScale(1.5).play(), '-=0.5')
         tl.add(new ResetBreadPosition().timeline.play())
         tl.add(new ResetHead().timeline.play())
         tl.add(new Blink().timeline.play())
