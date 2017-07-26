@@ -207,14 +207,22 @@ class Parser {
   }
 
   processFinish(object, resolve, reject) {
-    if ( this.isFinished && this.isComplete && this.isGrilled
-      && ( !this.holdingObject || this.holdingObject === 'sandwich' ) ) {
-      resolve({
-        action: 'finish',
-        object: object,
-        message: this.getResolveMessage('finish', object),
-        question: this.getResolveQuestion('finish', object),
-      })
+    if ( this.isFinished && this.isComplete && this.isGrilled ) {
+      if ( !!this.holdingObject && this.holdingObject === 'sandwich' ) {
+        resolve({
+          action: 'finish',
+          object: 'sandwich',
+          message: this.getResolveMessage('finish', 'sandwich'),
+          question: this.getResolveQuestion('finish', 'sandwich'),
+        })
+      } else {
+        resolve({
+          action: 'take-finish',
+          object: 'sandwich',
+          message: this.getResolveMessage('finish', 'sandwich'),
+          question: this.getResolveQuestion('finish', 'sandwich'),
+        })
+      }
     } else {
       reject({
         action: !!this.holdingObject ? 'shake head' : 'confused',
