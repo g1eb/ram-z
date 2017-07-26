@@ -33,7 +33,7 @@ class App extends React.Component {
     }
 
     this.player = ''
-    this.responding = false;
+    this.isProcessing = false;
 
     this.condition = Math.floor(Math.random() * 3) + 1
     this.parser = new Parser(this.condition)
@@ -67,6 +67,7 @@ class App extends React.Component {
 
   introduce(player) {
     this.player = player
+    this.isProcessing = true;
     window.setTimeout(() => {
       this.say(`hii ${player}!`)
     }, 1000)
@@ -90,6 +91,7 @@ class App extends React.Component {
     }, 12000)
     window.setTimeout(() => {
       this.say('uhm, where should i start?')
+      this.isProcessing = false;
     }, 15000)
   }
 
@@ -141,7 +143,7 @@ class App extends React.Component {
   }
 
   respond(res) {
-    this.responding = true;
+    this.isProcessing = true;
     this.animator.play('processing', res.object).then(() => {
       this.say(res.message)
       this.animator.play(res.action, res.object, () => {
@@ -151,7 +153,7 @@ class App extends React.Component {
           if ( res.action === 'finish' ) {
             this.finish()
           } else {
-            this.responding = false;
+            this.isProcessing = false;
           }
         })
       })
@@ -161,7 +163,7 @@ class App extends React.Component {
   process(text) {
     this.addMessage('user', text).then(() => {
       if ( !!this.player ) {
-        if ( !this.responding ) {
+        if ( !this.isProcessing ) {
           this.parser.process(text, this.state.sandwich).then((res) => {
             this.respond(res)
           }, (err) => {
