@@ -379,8 +379,9 @@ class Parser {
       return 'that looks delicious!'
     }
     const responses = [
+      'all right',
       'okay.. hold on',
-      'yess.. on my way',
+      'of course, 1 sec',
       'aha, i got this..',
       'sure, just a second',
     ]
@@ -393,8 +394,10 @@ class Parser {
         return `i hope i don't get fired over this one`
       } else {
         const questions = [
+          `is there something else i can do?`
           `what should i do next?`,
           `what should i do now?`,
+          `what's the next step?`,
           `what's next?`,
         ]
         return questions[Math.floor(Math.random() * questions.length)]
