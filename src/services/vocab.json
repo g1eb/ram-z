@@ -159,6 +159,14 @@
     "sure, just a second"
   ],
 
+  "ack_responses": [
+    "done",
+    "ready",
+    "all set",
+    "you're on",
+    "ready when you are"
+  ],
+
   "questions": [
     "is there something else i can do?",
     "what should i do next?",

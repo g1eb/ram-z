@@ -251,6 +251,12 @@ class Parser {
   }
 
   getResolveQuestion(action, object) {
+    if ( this.condition === 1 ) {
+      if ( action !== 'finish' ) {
+        return vocab.ack_responses[Math.floor(Math.random() * vocab.ack_responses.length)]
+      }
+    }
+
     if ( this.condition === 2 ) {
       if ( action !== 'finish' ) {
         return vocab.questions[Math.floor(Math.random() * vocab.questions.length)]
