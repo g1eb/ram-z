@@ -34,7 +34,7 @@ class Sandwich extends React.Component {
 
   render() {
     return (
-      <g className="sandwich" style={{cursor: 'pointer'}} transform="translate(1336 927)">
+      <g className="sandwich" transform="translate(1336 927)">
         { this.renderSlices() }
       </g>
     )
