@@ -178,7 +178,11 @@ class Parser {
       let object = this.processObjects(input, resolve, reject)
 
       if ( this.contains(this.getActions, input) ) {
-        this.processGet(object, resolve, reject)
+        if ( this.contains(this.removeActions, input) ) {
+          this.processRemove(object, sandwich, resolve, reject)
+        } else {
+          this.processGet(object, resolve, reject)
+        }
       } else if ( this.contains(this.putActions, input) ) {
         this.processPut(object, resolve, reject)
       } else if ( this.contains(this.grillActions, input) ) {
