@@ -328,7 +328,7 @@ class Parser {
   }
 
   processRemove(object, sandwich, resolve, reject) {
-    if ( !!object && this.holdingObject === object ) {
+    if ( !!this.holdingObject && this.holdingObject === object ) {
       resolve({
         action: 'drop',
         object: object,
@@ -337,13 +337,15 @@ class Parser {
       })
       this.holdingObject = ''
     }
+    const topSlice = sandwich[sandwich.length-1]
     if ( ( !this.holdingObject && !object )
-      || ( !this.holdingObject && !!object && object === sandwich[sandwich.length-1] ) ) {
+      || ( !this.holdingObject && !!object && object === topSlice )
+      || ( !this.holdingObject && !!object && object === 'sandwich' ) ) {
       resolve({
         action: 'remove',
-        object: object,
-        message: this.getResolveMessage('remove', object),
-        question: this.getResolveQuestion('remove', object),
+        object: topSlice,
+        message: this.getResolveMessage('remove', topSlice),
+        question: this.getResolveQuestion('remove', topSlice),
       })
     } else {
       reject({
@@ -394,7 +396,7 @@ class Parser {
         return `i hope i don't get fired over this one`
       } else {
         const questions = [
-          `is there something else i can do?`
+          `is there something else i can do?`,
           `what should i do next?`,
           `what should i do now?`,
           `what's the next step?`,
@@ -419,7 +421,7 @@ class Parser {
           return `i'm done with the ${object}, what should i do next?`
         }
       }
-      if ( action === 'drop' || action === 'remove' ) {
+      if ( action === 'drop' ) {
         return `i threw away the ${object}, what's next?`
       }
       if ( action === 'remove' ) {
@@ -547,7 +549,7 @@ class Parser {
           return `what should i do with that?`
         } else {
           if ( !!object ) {
-            return `are you sure that is the top slice?`
+            return `are you sure that is on my sandwich?`
           } else {
             return `is there anything else i can do instead?`
           }
@@ -633,7 +635,7 @@ class Parser {
           return `what should i do with that?`
         } else {
           if ( !!object ) {
-            return `are you sure the ${object} is the top slice?`
+            return `are you sure the ${object} is on my sandwich?`
           } else {
             return `is there anything else i can do instead?`
           }
