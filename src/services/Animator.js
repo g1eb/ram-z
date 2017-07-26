@@ -837,6 +837,7 @@ class Animator {
     }
 
     if ( action === 'finish' ) {
+      tl.add(callback)
       tl.add(new ResetPosition().timeline.play())
       tl.add(new RestLeftHand().timeline.play())
       tl.add(new PullDownRightHand().timeline.play(), '-=1')

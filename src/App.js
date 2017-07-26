@@ -133,6 +133,8 @@ class App extends React.Component {
         const sandwich = this.state.sandwich.concat(object)
         this.setState({sandwich})
       }
+    } else if ( action.indexOf('finish') >= 0 ) {
+      this.finish()
     }
   }
 
@@ -144,11 +146,7 @@ class App extends React.Component {
         this.updateSandwich(res.action, res.object)
       }).then(() => {
         this.say(res.question).then(() => {
-          if ( ['finish', 'take-finish'].indexOf(res.action) >= 0) {
-            this.finish()
-          } else {
-            this.isProcessing = false
-          }
+          this.isProcessing = false
         })
       })
     })
