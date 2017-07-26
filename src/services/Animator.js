@@ -230,6 +230,7 @@ class Animator {
 
     if ( action === 'blink' ) {
       tl.add(new Blink().timeline.play())
+      tl.add(new Blink().timeline.play(), '+=2')
     }
 
     if ( action === 'wave' ) {
@@ -242,12 +243,13 @@ class Animator {
       tl.add(new RestRightHand().timeline.play(), '-=0.15')
       tl.add(new RestLeftHand().timeline.play(), '-=0.25')
       tl.add(new MoveDown().timeline.timeScale(2).play(), '-=2')
-      tl.add(new Blink().timeline.play(), '+=1')
+      tl.add(new Blink().timeline.play())
     }
 
     if ( action === 'fiddle' ) {
       tl.add(new FiddleLeftHand().timeline.play())
       tl.add(new FiddleRightHand().timeline.play())
+      tl.add(new Blink().timeline.play(), '+=1')
     }
 
     if ( action === 'shift eyes' ) {
@@ -258,7 +260,7 @@ class Animator {
       tl.add(new LookLeft().timeline.play(), '+=0.25')
       tl.add(new Talk().timeline.timeScale(1.25).play())
       tl.add(new Talk().timeline.timeScale(1.25).play())
-      tl.add(new Blink().timeline.play(), '+=0.25')
+      tl.add(new Blink().timeline.play())
     }
 
     if ( action === 'squint eyes' ) {
@@ -443,7 +445,7 @@ class Animator {
       tl.add(new TiltHeadLeft().timeline.play(), '+=0.25')
       tl.add(new ResetHead().timeline.play(), '-=0.25')
       tl.add(new ResetEyePosition().timeline.play(), '-=0.25')
-      tl.add(new Blink().timeline.play(), '+=1')
+      tl.add(new Blink().timeline.play())
     }
 
     if ( action === 'confused' ) {
@@ -455,7 +457,7 @@ class Animator {
       tl.add(new LookLeft().timeline.play(), '+=0.25')
       tl.add(new RestLeftHand().timeline.play())
       tl.add(new RestRightHand().timeline.play(), '-=1')
-      tl.add(new Blink().timeline.play(), '+=2')
+      tl.add(new Blink().timeline.play())
     }
 
     if ( action === 'hover' ) {
