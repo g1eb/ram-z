@@ -33,7 +33,7 @@ class App extends React.Component {
     }
 
     this.player = ''
-    this.isProcessing = false;
+    this.isProcessing = false
 
     this.condition = Math.floor(Math.random() * 3) + 1
     this.parser = new Parser(this.condition)
@@ -137,7 +137,7 @@ class App extends React.Component {
   }
 
   respond(res) {
-    this.isProcessing = true;
+    this.isProcessing = true
     this.animator.play('processing', res.object).then(() => {
       this.say(res.message)
       this.animator.play(res.action, res.object, () => {
@@ -147,7 +147,7 @@ class App extends React.Component {
           if ( ['finish', 'take-finish'].indexOf(res.action) >= 0) {
             this.finish()
           } else {
-            this.isProcessing = false;
+            this.isProcessing = false
           }
         })
       })
