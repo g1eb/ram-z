@@ -11,159 +11,161 @@ class Parser {
     this.isGrilled = false
     this.isComplete = false
 
-    this.pronouns  = [
-      'it',
-      'this',
-      'that',
-      'them',
-    ]
+    this.vocab = {
 
-    this.cheese_objects = [
-      'cheese',
-      'gouda',
-    ]
-    this.ham_objects = [
-      'ham',
-      'bacon',
-      'meat',
-    ]
-    this.bread_objects = [
-      'bread',
-      'toast',
-    ]
-    this.bread_objects = [
-      'bread',
-      'toast',
-    ]
-    this.sandwich_objects = [
-      'sandwich',
-      'sub',
-      'blt',
-      'club',
-      'hero',
-      'thing',
-    ]
+      pronouns: [
+        'it',
+        'this',
+        'that',
+        'them',
+      ],
 
-    this.getActions = [
-      'get',
-      'grab',
-      'take',
-      'pick',
-      'retrieve',
-      'gather',
-      'yield',
-      'catch',
-      'bring',
-      'reach',
-      'seize',
-      'collect',
-      'capture',
-      'hold',
-      'obtain',
-      'attain',
-      'acquire',
-      'snatch',
-      'secure',
-      'snag',
-      'reap',
-      'pull',
-      'carry',
-    ]
+      cheese: [
+        'cheese',
+        'gouda',
+      ],
 
-    this.putActions = [
-      'put',
-      'set',
-      'stick',
-      'embed',
-      'deposit',
-      'lay',
-      'insert',
-      'install',
-      'plant',
-      'push',
-      'rest',
-      'situate',
-      'plunk',
-      'place',
-      'add',
-      'cover',
-      'slide',
-      'deliver',
-      'yield',
-    ]
+      ham: [
+        'ham',
+        'bacon',
+        'meat',
+      ],
 
-    this.grillActions = [
-      'fry',
-      'melt',
-      'cook',
-      'bake',
-      'sear',
-      'burn',
-      'heat',
-      'grill',
-      'roast',
-      'toast',
-      'broil',
-    ]
+      bread: [
+        'bread',
+        'toast',
+      ],
 
-    this.dropActions = [
-      'drop',
-      'dump',
-      'chuck',
-      'throw',
-      'discard',
-      'release',
-      'let go',
-      'let fall',
-      'eject',
-      'shoot',
-      'undo',
-      'go back',
-      'give up',
-      'toss',
-      'free',
-      'empty',
-      'clear',
-      'dismiss',
-      'dispense',
-      'discharge',
-      'loose',
-      'purge',
-    ]
+      sandwich: [
+        'sandwich',
+        'sub',
+        'blt',
+        'club',
+        'hero',
+        'thing',
+      ],
 
-    this.removeActions = [
-      'remove',
-      'delete',
-      'detach',
-      'extract',
-      'pull off',
-      'take off',
-      'take out',
-      'get rid of',
-      'pull off',
-      'withdraw',
-      'expel',
-      'erase',
-    ]
+      get: [
+        'get',
+        'grab',
+        'take',
+        'pick',
+        'retrieve',
+        'gather',
+        'yield',
+        'catch',
+        'bring',
+        'reach',
+        'seize',
+        'collect',
+        'capture',
+        'hold',
+        'obtain',
+        'attain',
+        'acquire',
+        'snatch',
+        'secure',
+        'snag',
+        'reap',
+        'pull',
+        'carry',
+      ],
 
-    this.finishActions = [
-      'finish',
-      'done',
-      'wrap',
-      'wind',
-      'over',
-      'exit',
-      'eat',
-      'bag',
-      'yield',
-      'settle',
-      'success',
-      'achieve',
-      'conclude',
-      'the end',
-      'finalize',
-      'terminate',
-    ]
+      put: [
+        'put',
+        'set',
+        'stick',
+        'embed',
+        'deposit',
+        'lay',
+        'insert',
+        'install',
+        'plant',
+        'push',
+        'rest',
+        'situate',
+        'plunk',
+        'place',
+        'add',
+        'cover',
+        'slide',
+        'deliver',
+        'yield',
+      ],
+
+      grill: [
+        'fry',
+        'melt',
+        'cook',
+        'bake',
+        'sear',
+        'burn',
+        'heat',
+        'grill',
+        'roast',
+        'toast',
+        'broil',
+      ],
+
+      drop: [
+        'drop',
+        'dump',
+        'chuck',
+        'throw',
+        'discard',
+        'release',
+        'let go',
+        'let fall',
+        'eject',
+        'shoot',
+        'undo',
+        'go back',
+        'give up',
+        'toss',
+        'free',
+        'empty',
+        'clear',
+        'dismiss',
+        'dispense',
+        'discharge',
+        'loose',
+        'purge',
+      ],
+
+      remove: [
+        'remove',
+        'delete',
+        'detach',
+        'extract',
+        'pull off',
+        'take off',
+        'take out',
+        'get rid of',
+        'pull off',
+        'withdraw',
+        'expel',
+        'erase',
+      ],
+
+      finish: [
+        'finish',
+        'done',
+        'wrap',
+        'wind',
+        'over',
+        'exit',
+        'eat',
+        'bag',
+        'yield',
+        'settle',
+        'success',
+        'achieve',
+        'conclude',
+        'the end',
+        'finalize',
+        'terminate',
+      ],
+    }
   }
 
   contains(actions, input) {
@@ -177,21 +179,21 @@ class Parser {
       input = input.toLowerCase()
       let object = this.processObjects(input, resolve, reject)
 
-      if ( this.contains(this.getActions, input) ) {
-        if ( this.contains(this.removeActions, input) ) {
+      if ( this.contains(this.vocab.get, input) ) {
+        if ( this.contains(this.vocab.remove, input) ) {
           this.processRemove(object, sandwich, resolve, reject)
         } else {
           this.processGet(object, resolve, reject)
         }
-      } else if ( this.contains(this.putActions, input) ) {
+      } else if ( this.contains(this.vocab.put, input) ) {
         this.processPut(object, resolve, reject)
-      } else if ( this.contains(this.grillActions, input) ) {
+      } else if ( this.contains(this.vocab.grill, input) ) {
         this.processGrill(object, resolve, reject)
-      } else if ( this.contains(this.dropActions, input) ) {
+      } else if ( this.contains(this.vocab.drop, input) ) {
         this.processDrop(object, resolve, reject)
-      } else if ( this.contains(this.removeActions, input) ) {
+      } else if ( this.contains(this.vocab.remove, input) ) {
         this.processRemove(object, sandwich, resolve, reject)
-      } else if ( this.contains(this.finishActions, input) ) {
+      } else if ( this.contains(this.vocab.finish, input) ) {
         this.processFinish(object, resolve, reject)
       } else {
         reject({
@@ -205,17 +207,17 @@ class Parser {
   }
 
   processObjects(input, resolve, reject) {
-    let hasPronoun = this.contains(this.pronouns, input)
+    let hasPronoun = this.contains(this.vocab.pronouns, input)
 
     let objects = []
     input.split(' ').map((token) => {
-      if ( this.ham_objects.some((object) => levenshtein(object, token) <= 1) ) {
+      if ( this.vocab.ham.some((object) => levenshtein(object, token) <= 1) ) {
         objects.push('ham')
-      } else if ( this.cheese_objects.some((object) => levenshtein(object, token) <= 1) ) {
+      } else if ( this.vocab.cheese.some((object) => levenshtein(object, token) <= 1) ) {
         objects.push('cheese')
-      } else if ( this.bread_objects.some((object) => levenshtein(object, token) <= 1) ) {
+      } else if ( this.vocab.bread.some((object) => levenshtein(object, token) <= 1) ) {
         objects.push('bread')
-      } else if ( this.sandwich_objects.some((object) => levenshtein(object, token) <= 1) ) {
+      } else if ( this.vocab.sandwich.some((object) => levenshtein(object, token) <= 1) ) {
         objects.push('sandwich')
       }
       return token
