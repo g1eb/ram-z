@@ -17,9 +17,19 @@ class Parser {
     })
   }
 
+  checkSandwich(sandwich) {
+    return ( ( sandwich.length >= 4 )
+          && ( sandwich[0] === 'bread' )
+          && ( sandwich[sandwich.length-1] === 'bread' )
+          && ( sandwich.indexOf('ham') >= 1 )
+          && ( sandwich.indexOf('cheese') >= 1 ) )
+  }
+
   process(input, sandwich) {
     return new Promise((resolve, reject) => {
       input = input.toLowerCase()
+      this.isComplete = this.checkSandwich(sandwich)
+
       let object = this.processObjects(input, resolve, reject)
 
       if ( this.contains(vocab.get, input) ) {

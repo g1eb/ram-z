@@ -119,14 +119,6 @@ class App extends React.Component {
     })
   }
 
-  checkSandwich() {
-    return ( ( this.state.sandwich.length >= 4 )
-          && ( this.state.sandwich[0] === 'bread' )
-          && ( this.state.sandwich[this.state.sandwich.length-1] === 'bread' )
-          && ( this.state.sandwich.indexOf('ham') >= 1 )
-          && ( this.state.sandwich.indexOf('cheese') >= 1 ) )
-  }
-
   updateSandwich(action, object) {
     if ( action === 'put' ) {
       if ( object === 'sandwich' ) {
@@ -137,7 +129,6 @@ class App extends React.Component {
       } else {
         const sandwich = this.state.sandwich.concat(object)
         this.setState({sandwich})
-        this.parser.isComplete = this.checkSandwich()
       }
     }
   }
