@@ -458,7 +458,7 @@ class Parser {
           return `i don't think that's possible`
         }
       } else {
-        return `i'm sorry.. i don't think I have that yet`
+        return `i'm sorry.. i don't think i have that yet`
       }
     }
 
@@ -466,7 +466,7 @@ class Parser {
       if ( !!this.holdingObject && this.holdingObject !== object ) {
         return `i'm holding something else in my hands now`
       } else {
-        return `i'm sorry.. i don't think I have that yet`
+        return `i'm sorry.. i don't think i have that yet`
       }
     }
 
@@ -492,7 +492,7 @@ class Parser {
 
     if ( !action ) {
       const responses = [
-        `ehh, i didn't get it`,
+        `ehh, i don't get it`,
         `sorry, did not catch that`,
         `i'm sorry.. i don't understand`,
       ]
@@ -507,7 +507,7 @@ class Parser {
           if ( this.holdingObject === object ) {
             return `what do you want me to do with it?`
           } else {
-            return `what should I do with that?`
+            return `what should i do with that?`
           }
         } else {
           if ( object === 'sandwich' && !this.isComplete ) {
@@ -525,41 +525,41 @@ class Parser {
       if ( action === 'put' ) {
         if ( !!this.holdingObject ) {
           if ( this.holdingObject !== object ) {
-            return `what should I do with that?`
+            return `what should i do with that?`
           } else {
             return `is there anything else i can do instead?`
           }
         } else {
-          return `maybe I should go get that first?`
+          return `maybe i should go get that first?`
         }
       }
 
       if ( action === 'drop' ) {
         if ( !!this.holdingObject && this.holdingObject !== object ) {
-          return `what should I do with that?`
+          return `what should i do with that?`
         } else {
-          return `maybe I should go get that first?`
+          return `maybe i should go get that first?`
         }
       }
 
       if ( action === 'finish' ) {
         if ( !!this.holdingObject && this.holdingObject !== 'sandwich' ) {
-          return `what should I do with what I'm already holding?`
+          return `what should i do with what i'm already holding?`
         }
         if ( !this.isComplete || !this.isGrilled ) {
           return `isn't there something else i still need to do?`
         }
         if ( !this.isFinished ) {
-          return `what should I do next?`
+          return `what should i do next?`
         }
       }
 
       if ( !action ) {
         if ( !!object && this.holdingObject !== object ) {
-          return `what should I do with that?`
+          return `what should i do with that?`
         } else {
           if ( this.isComplete ) {
-            return `what should I do next?`
+            return `what should i do next?`
           } else {
             return `what ingredient would you like me to use?`
           }
@@ -573,7 +573,7 @@ class Parser {
           if ( this.holdingObject === object ) {
             return `what do you want me to do with the ${this.holdingObject}?`
           } else {
-            return `what should I do with the ${this.holdingObject}?`
+            return `what should i do with the ${this.holdingObject}?`
           }
         } else {
           if ( object === 'sandwich' && !this.isComplete ) {
@@ -591,34 +591,34 @@ class Parser {
       if ( action === 'put' ) {
         if ( !!this.holdingObject ) {
           if ( this.holdingObject !== object ) {
-            return `what should I do with the ${this.holdingObject}?`
+            return `what should i do with the ${this.holdingObject}?`
           } else {
             return `is there anything else i can do instead?`
           }
         } else {
           if ( !!object ) {
-            return `maybe I should go get the ${object} first?`
+            return `maybe i should go get the ${object} first?`
           } else {
-            return `maybe I should go get that first?`
+            return `maybe i should go get that first?`
           }
         }
       }
 
       if ( action === 'drop' ) {
         if ( !!this.holdingObject && this.holdingObject !== object ) {
-          return `what should I do with the ${this.holdingObject}?`
+          return `what should i do with the ${this.holdingObject}?`
         } else {
           if ( !!object ) {
-            return `maybe I should go get the ${object} first?`
+            return `maybe i should go get the ${object} first?`
           } else {
-            return `maybe I should go get that first?`
+            return `maybe i should go get that first?`
           }
         }
       }
 
       if ( action === 'finish' ) {
         if ( !!this.holdingObject && this.holdingObject !== 'sandwich' ) {
-          return `what should I do with the ${this.holdingObject}?`
+          return `what should i do with the ${this.holdingObject}?`
         }
         if ( !this.isComplete || !this.isGrilled ) {
           return `isn't there something else i still need to do?`
@@ -630,10 +630,10 @@ class Parser {
 
       if ( !action ) {
         if ( !!object && this.holdingObject !== object ) {
-          return `what should I do with that?`
+          return `what should i do with that?`
         } else {
           if ( this.isComplete ) {
-            return `what should I do next?`
+            return `what should i do next?`
           } else {
             return `what ingredient would you like me to use?`
           }
