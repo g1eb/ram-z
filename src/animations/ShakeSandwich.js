@@ -10,17 +10,17 @@ class ShakeSandwich {
       .add('action-shake-sandwich')
       .to('.sandwich', 0.2, {
         rotation: '-=5',
-        transformOrigin: '0% 50%',
+        transformOrigin: '50% 25%',
         ease: Back.easeOut,
       }, 'action-shake-sandwich')
       .to('.sandwich', 0.3, {
         rotation: '+=10',
-        transformOrigin: '0% 50%',
+        transformOrigin: '50% 25%',
         ease: Back.easeOut,
       }, 'action-shake-sandwich+=0.2')
       .to('.sandwich', 0.25, {
         rotation: '-=10',
-        transformOrigin: '0% 50%',
+        transformOrigin: '50% 25%',
         ease: Back.easeOut,
       }, 'action-shake-sandwich+=0.5')
   }
