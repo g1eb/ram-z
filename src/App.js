@@ -141,7 +141,7 @@ class App extends React.Component {
         this.updateSandwich(res.action, res.object)
       }).then(() => {
         this.say(res.question).then(() => {
-          if ( res.action === 'finish' ) {
+          if ( ['finish', 'take-finish'].indexOf(res.action) >= 0) {
             this.finish()
           } else {
             this.isProcessing = false;
