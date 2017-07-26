@@ -25,7 +25,7 @@ class App extends React.Component {
     this.state = {
       intro: true,
       input: false,
-      processing: false,
+      isThinking: false,
       messages: [],
       sandwich: [],
       grilled: false,
@@ -113,7 +113,7 @@ class App extends React.Component {
         text,
       })
       this.setState({
-        processing: author === 'user',
+        isThinking: !this.isProcessing && author === 'user',
         messages,
       }, resolve)
     })
@@ -188,7 +188,7 @@ class App extends React.Component {
   }
 
   renderBubble() {
-    if ( this.state.processing ) {
+    if ( this.state.isThinking ) {
       return <Bubble text={this.state.messages[this.state.messages.length-1].text} />
     }
   }
@@ -197,7 +197,7 @@ class App extends React.Component {
     if ( this.state.input ) {
       return (
         <Chat
-          processing={this.state.processing}
+          isThinking={this.state.isThinking}
           messages={this.state.messages}
           onNewMessage={this.process.bind(this)} />
       )
