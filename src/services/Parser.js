@@ -422,6 +422,9 @@ class Parser {
       if ( action === 'drop' || action === 'remove' ) {
         return `i threw away the ${object}, what's next?`
       }
+      if ( action === 'remove' ) {
+        return `i removed the ${object}, what's next?`
+      }
       if ( action === 'finish' ) {
         return `i hope i don't get fired over this one`
       }
@@ -464,6 +467,14 @@ class Parser {
         return `i'm holding something else in my hands now`
       } else {
         return `i'm sorry.. i don't think I have that yet`
+      }
+    }
+
+    if ( action === 'remove' ) {
+      if ( !!this.holdingObject && this.holdingObject !== object ) {
+        return `i'm holding something else in my hands now`
+      } else {
+        return `i don't think that's possible`
       }
     }
 
