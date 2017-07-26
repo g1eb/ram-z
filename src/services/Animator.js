@@ -574,7 +574,7 @@ class Animator {
           tl.add(new MoveLeft().timeline.play())
           tl.add(new MoveSandwichLeft(100).timeline.play(), '-=0.5')
           tl.add(new Blink().timeline.play(), '-=0.5')
-          tl.add(new ResetPosition().timeline.play())
+          tl.add(new ResetPosition().timeline.play(), '-=0.5')
         } else {
           tl.add(new ResetPosition().timeline.play())
           tl.add(new Blink().timeline.play(), '-=0.25')
@@ -624,7 +624,7 @@ class Animator {
         tl.add(new MoveUp().timeline.play())
         tl.add(new LookUp().timeline.play(), '-=0.25')
         tl.add(new RestLeftHand().timeline.play(), '-=0.5')
-        tl.add(new ResetPosition().timeline.play())
+        tl.add(new ResetPosition().timeline.timeScale(2).play(), '-=0.5')
       }
       if ( object === 'ham' ) {
         tl.add(new MoveDown().timeline.play())
@@ -646,7 +646,7 @@ class Animator {
         tl.add(new MoveUp().timeline.play())
         tl.add(new LookUp().timeline.play(), '-=0.25')
         tl.add(new RestLeftHand().timeline.play(), '-=0.5')
-        tl.add(new ResetPosition().timeline.play())
+        tl.add(new ResetPosition().timeline.timeScale(2).play(), '-=0.5')
       }
       if ( object === 'bread' ) {
         tl.add(new MoveDown().timeline.play())
@@ -668,7 +668,7 @@ class Animator {
         tl.add(new LookUp().timeline.play(), '-=0.25')
         tl.add(new Blink().timeline.play(), '-=0.25')
         tl.add(new RestRightHand().timeline.play(), '-=0.5')
-        tl.add(new ResetPosition().timeline.play())
+        tl.add(new ResetPosition().timeline.timeScale(2).play(), '-=0.5')
       }
       if ( object === 'sandwich' ) {
         if ( this.isGrilling ) {
@@ -691,6 +691,7 @@ class Animator {
           tl.add(new RestLeftHand().timeline.play(), '-=0.5')
           tl.add(new RestRightHand().timeline.play(), '-=0.5')
           tl.add(new ResetEyePosition().timeline.play(), '-=0.5')
+          tl.add(new ResetPosition().timeline.timeScale(2).play(), '-=0.5')
           this.isGrilling = false
         } else {
           tl.add(new MoveRight().timeline.play())
@@ -733,7 +734,7 @@ class Animator {
           tl.add(new MoveLeft().timeline.play())
           tl.add(new MoveLeft().timeline.play())
           tl.add(new Blink().timeline.play(), '-=0.5')
-          tl.add(new ResetPosition().timeline.play())
+          tl.add(new ResetPosition().timeline.timeScale(2).play(), '-=0.5')
           this.isGrilling = true
         }
       }
@@ -753,9 +754,9 @@ class Animator {
         tl.add(new ResetHead().timeline.play())
         tl.add(new Blink().timeline.play())
         tl.add(new ResetEyePosition().timeline.play(), '-=0.25')
-        tl.add(new ResetPosition().timeline.play())
         tl.add(new RestLeftHand().timeline.play(), '-=0.5')
         tl.add(new RestRightHand().timeline.play(), '-=0.5')
+        tl.add(new ResetPosition().timeline.timeScale(2).play(), '-=0.5')
       }
       if ( object === 'ham' ) {
         tl.add(new Blink().timeline.play())
@@ -770,9 +771,9 @@ class Animator {
         tl.add(new ResetHead().timeline.play())
         tl.add(new Blink().timeline.play())
         tl.add(new ResetEyePosition().timeline.play(), '-=0.25')
-        tl.add(new ResetPosition().timeline.play())
         tl.add(new RestLeftHand().timeline.play(), '-=0.5')
         tl.add(new RestRightHand().timeline.play(), '-=0.5')
+        tl.add(new ResetPosition().timeline.timeScale(2).play(), '-=0.5')
       }
       if ( object === 'bread' ) {
         tl.add(new Blink().timeline.play())
@@ -787,9 +788,9 @@ class Animator {
         tl.add(new ResetHead().timeline.play())
         tl.add(new Blink().timeline.play())
         tl.add(new ResetEyePosition().timeline.play(), '-=0.25')
-        tl.add(new ResetPosition().timeline.play())
         tl.add(new RestRightHand().timeline.play(), '-=0.5')
         tl.add(new RestRightHand().timeline.play(), '-=0.5')
+        tl.add(new ResetPosition().timeline.timeScale(2).play(), '-=0.5')
       }
       if ( object === 'sandwich' ) {
         tl.add(new Blink().timeline.play())
@@ -805,9 +806,9 @@ class Animator {
         tl.add(new ResetHead().timeline.play())
         tl.add(new Blink().timeline.play())
         tl.add(new ResetEyePosition().timeline.play(), '-=0.25')
-        tl.add(new ResetPosition().timeline.play())
         tl.add(new RestLeftHand().timeline.play(), '-=0.5')
         tl.add(new RestRightHand().timeline.play(), '-=0.5')
+        tl.add(new ResetPosition().timeline.timeScale(2).play(), '-=0.5')
       }
     }
 
