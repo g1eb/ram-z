@@ -172,7 +172,7 @@ class Parser {
     })
   }
 
-  process(input) {
+  process(input, sandwich) {
     return new Promise((resolve, reject) => {
       input = input.toLowerCase()
       let object = this.processObjects(input, resolve, reject)
@@ -186,7 +186,7 @@ class Parser {
       } else if ( this.contains(this.dropActions, input) ) {
         this.processDrop(object, resolve, reject)
       } else if ( this.contains(this.removeActions, input) ) {
-        this.processRemove(object, resolve, reject)
+        this.processRemove(object, sandwich, resolve, reject)
       } else if ( this.contains(this.finishActions, input) ) {
         this.processFinish(object, resolve, reject)
       } else {
@@ -327,7 +327,7 @@ class Parser {
     }
   }
 
-  processRemove(object, resolve, reject) {
+  processRemove(object, sandwich, resolve, reject) {
     if ( !!object && this.holdingObject === object ) {
       resolve({
         action: 'drop',
@@ -338,7 +338,7 @@ class Parser {
       this.holdingObject = ''
     }
     if ( ( !this.holdingObject && !object )
-      || ( !this.holdingObject && !!object && object === 'last slice' ) ) {
+      || ( !this.holdingObject && !!object && object === sandwich[sandwich.length-1] ) ) {
       resolve({
         action: 'remove',
         object: object,
