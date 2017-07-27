@@ -74,3 +74,17 @@
   line-height: 1;
   margin-top: 1em;
 }
+
+.outro .share {
+  margin: 1em 0;
+}
+.outro .share p {
+  font-size: 1em;
+  line-height: 1;
+  margin-top: 1em;
+}
+#root .outro .share svg {
+  width: 3.5em;
+  height: 3.5em;
+  margin-top: 0.5em;
+}

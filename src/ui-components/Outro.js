@@ -3,6 +3,11 @@ import {TimelineMax, Back, Linear, Power2} from 'gsap'
 
 import '../styles/outro.css'
 import logo from '../images/logo.png'
+import FacebookIcon from './FacebookIcon'
+import TwitterIcon from './TwitterIcon'
+import GooglePlusIcon from './GooglePlusIcon'
+import LinkedinIcon from './LinkedinIcon'
+import CopyIcon from './CopyIcon'
 
 class Outro extends React.Component {
 
@@ -55,6 +60,16 @@ class Outro extends React.Component {
       alpha: 0,
       ease: Power2.easeOut,
     })
+    tl.from('.outro .share', 1, {
+      alpha: 0,
+      ease: Power2.easeOut,
+    }, '-=0.5')
+    tl.staggerFrom('.outro .share svg', 1.5, {
+      alpha: 0,
+      scale: 0,
+      transformOrigin: '50% 50%',
+      ease: Back.easeOut,
+    }, 0.25, '-=0.5')
   }
 
   renderScore() {
@@ -85,6 +100,19 @@ class Outro extends React.Component {
     )
   }
 
+  renderSharing() {
+    return (
+      <div className="share">
+        <p>Please share this game with others (for science)</p>
+        <FacebookIcon />
+        <TwitterIcon />
+        <GooglePlusIcon />
+        <LinkedinIcon />
+        <CopyIcon />
+      </div>
+    )
+  }
+
   render() {
     return (
       <div className="outro">
@@ -93,6 +121,7 @@ class Outro extends React.Component {
         {this.renderScore()}
         {this.renderStars()}
         {this.renderText()}
+        {this.renderSharing()}
         <img src={logo} alt="Leiden University"/>
       </div>
     )
