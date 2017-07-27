@@ -6,6 +6,14 @@ import logo from '../images/logo.png'
 
 class Outro extends React.Component {
 
+  constructor(props) {
+    super(props)
+
+    this.state = {
+      stars: 0,
+    }
+  }
+
   componentDidMount() {
     let tl = new TimelineMax({
       delay: 1,
@@ -31,7 +39,18 @@ class Outro extends React.Component {
       innerText: `+=${this.props.score}`,
       roundProps: 'innerText',
       ease: Linear.easeNone,
-    }, '-=0.5')
+    }, '-=1')
+    tl.from('.outro .stars', 1, {
+      alpha: 0,
+      scale: 0,
+      transformOrigin: '50% 50%',
+      ease: Back.easeOut,
+    })
+    tl.add(() => {
+      this.setState({
+        stars: this.props.score/10,
+      })
+    }, '-=1')
   }
 
   renderScore() {
@@ -43,16 +62,25 @@ class Outro extends React.Component {
     )
   }
 
+  renderStars() {
+    return (
+      <div className="stars">
+        <div className="wrapper">
+          <div className="complete" style={{width: `${this.state.stars}%`}}>★★★★★</div>
+          <div className="incomplete">★★★★★</div>
+        </div>
+      </div>
+    )
+  }
+
   render() {
     return (
       <div className="outro">
-        <div className="text">
-          <p>Thank you {this.props.player}!</p>
-          <p>Your score:</p>
-          {this.renderScore()}
-          <p>Congratulations! </p>
-          <img src={logo} alt="Leiden University"/>
-        </div>
+        <p>Congratulations!</p>
+        <p>Your score:</p>
+        {this.renderScore()}
+        {this.renderStars()}
+        <img src={logo} alt="Leiden University"/>
       </div>
     )
   }
