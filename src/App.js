@@ -5,12 +5,13 @@ import Animator from './services/Animator'
 import Parser from './services/Parser'
 
 // Components
+import Intro from './ui-components/Intro'
+import Outro from './ui-components/Outro'
 import Kitchen from './kitchen-components/Kitchen'
 import Table from './table-components/Table'
 import Bubble from './ui-components/Bubble'
 import Chef from './chef-components/Chef'
 import Chat from './ui-components/Chat'
-import Intro from './ui-components/Intro'
 import Tooltip from './ui-components/Tooltip'
 import Warning from './ui-components/Warning'
 
@@ -25,6 +26,7 @@ class App extends React.Component {
     this.state = {
       intro: true,
       input: false,
+      outro: false,
       isThinking: false,
       messages: [],
       sandwich: [],
@@ -32,6 +34,7 @@ class App extends React.Component {
       tooltip: undefined,
     }
 
+    this.score = 0
     this.player = ''
     this.isProcessing = false
 
@@ -179,6 +182,12 @@ class App extends React.Component {
     }
   }
 
+  renderOutro() {
+    if ( this.state.outro ) {
+      return <Outro player={this.player} score={this.score} />
+    }
+  }
+
   renderChef() {
     if ( !this.state.intro ) {
       return (
@@ -231,8 +240,9 @@ class App extends React.Component {
           <Kitchen />
           { this.renderChef() }
         </svg>
-        { this.renderChat() }
         { this.renderIntro() }
+        { this.renderOutro() }
+        { this.renderChat() }
         { this.renderBubble() }
         { this.renderTooltip() }
         <Warning />
