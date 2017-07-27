@@ -76,7 +76,7 @@ class Outro extends React.Component {
     return (
       <div className="score">
         <span ref={(s) => {this.score = s}}>0</span>
-        <span>pt.</span>
+        <span>pts</span>
       </div>
     )
   }

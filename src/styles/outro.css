@@ -13,14 +13,11 @@
   margin: 0;
   font-size: 2em;
 }
+
 .outro p {
   font-size: 1em;
   line-height: 1;
   margin-top: 1em;
-}
-.outro img {
-  height: 3em;
-  margin: 0;
 }
 
 .outro .score {
@@ -87,4 +84,12 @@
   width: 3.5em;
   height: 3.5em;
   margin-top: 0.5em;
+}
+
+.outro img {
+  height: 3em;
+  margin: 0;
+  position: absolute;
+  bottom: 1em;
+  right: 1em;
 }
