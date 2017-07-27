@@ -51,6 +51,10 @@ class Outro extends React.Component {
         stars: this.props.score/10,
       })
     }, '-=1')
+    tl.from('.outro .text', 1, {
+      alpha: 0,
+      ease: Power2.easeOut,
+    })
   }
 
   renderScore() {
@@ -73,6 +77,14 @@ class Outro extends React.Component {
     )
   }
 
+  renderText() {
+    return (
+      <div className="text">
+        <p>Thank you {this.props.player}! I could not have done it without you :)</p>
+      </div>
+    )
+  }
+
   render() {
     return (
       <div className="outro">
@@ -80,6 +92,7 @@ class Outro extends React.Component {
         <p>Your score:</p>
         {this.renderScore()}
         {this.renderStars()}
+        {this.renderText()}
         <img src={logo} alt="Leiden University"/>
       </div>
     )
