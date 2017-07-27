@@ -1,5 +1,5 @@
 import React from 'react'
-import {TimelineMax, Back, Power2} from 'gsap'
+import {TimelineMax, Back, Linear, Power2} from 'gsap'
 
 import '../styles/outro.css'
 import logo from '../images/logo.png'
@@ -21,6 +21,20 @@ class Outro extends React.Component {
       transformOrigin: '50% 50%',
       ease: Power2.easeOut,
     })
+    tl.to(this.score, 1, {
+      innerText: `+=${this.props.score}`,
+      roundProps: 'innerText',
+      ease: Linear.easeNone,
+    }, '-=0.5')
+  }
+
+  renderScore() {
+    return (
+      <div className="score">
+        <span ref={(s) => {this.score = s}}>0</span>
+        <span>pt.</span>
+      </div>
+    )
   }
 
   render() {
@@ -28,6 +42,9 @@ class Outro extends React.Component {
       <div className="outro">
         <div className="text">
           <p>Thank you {this.props.player}!</p>
+          <p>Your score:</p>
+          {this.renderScore()}
+          <p>Congratulations! </p>
           <img src={logo} alt="Leiden University"/>
         </div>
       </div>
@@ -37,6 +54,7 @@ class Outro extends React.Component {
 
 Outro.defaultProps = {
   player: '',
+  score: 0,
 }
 
 export default Outro
