@@ -1,0 +1,39 @@
+import React from 'react'
+import {TimelineMax, Back, Power2} from 'gsap'
+
+import '../styles/outro.css'
+import logo from '../images/logo.png'
+
+class Outro extends React.Component {
+
+  componentDidMount() {
+    let tl = new TimelineMax({})
+    tl.from('.outro', 1, {
+      alpha: 0,
+      y: 1500,
+      ease: Back.easeOut,
+    })
+    tl.to('.outro', 1, {
+      width: 80%,
+      transformOrigin: '50% 50%',
+      ease: Power2.easeOut(),
+    })
+  }
+
+  render() {
+    return (
+      <div className="outro">
+        <div className="text">
+          <p>Thank you {this.props.player}!</p>
+          <img src={logo} alt="Leiden University"/>
+        </div>
+      </div>
+    )
+  }
+}
+
+Outro.defaultProps = {
+  player: '',
+}
+
+export default Outro
