@@ -153,10 +153,11 @@
 
   "responses": [
     "all right",
+    "sure, hold on",
     "okay.. hold on",
-    "of course, 1 sec",
     "aha, i got this..",
-    "sure, just a second"
+    "sure, just a second",
+    "of course, just a second"
   ],
 
   "ack_responses": [
@@ -167,20 +168,10 @@
     "ready when you are"
   ],
 
-  "questions": [
-    "is there something else i can do?",
-    "what should i do next?",
-    "what should i do now?",
-    "what's the next step?",
-    "what's next?"
-  ],
-
-  "responses": [
-    "all right",
-    "okay.. hold on",
-    "aha, i got this..",
-    "sure, just a second",
-    "of course, just a second"
+  "err_responses": [
+    "ehh, i don't get it",
+    "sorry, did not catch that",
+    "i'm sorry.. i don't understand"
   ],
 
   "questions": [

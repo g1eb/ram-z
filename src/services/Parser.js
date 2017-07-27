@@ -279,7 +279,7 @@ class Parser {
         }
       }
       if ( action === 'drop' ) {
-        return `i threw away the ${object}, what's next?`
+        return `i threw the ${object} away, what's next?`
       }
       if ( action === 'remove' ) {
         return `i removed the ${object}, what's next?`
@@ -347,12 +347,7 @@ class Parser {
     }
 
     if ( !action ) {
-      const responses = [
-        `ehh, i don't get it`,
-        `sorry, did not catch that`,
-        `i'm sorry.. i don't understand`,
-      ]
-      return responses[Math.floor(Math.random() * responses.length)]
+      return vocab.err_responses[Math.floor(Math.random() * vocab.err_responses.length)]
     }
   }
 
