@@ -62,6 +62,8 @@ import MoveCheeseRight from '../animations/MoveCheeseRight'
 import MoveCheeseDiagonally from '../animations/MoveCheeseDiagonally'
 import RotateCheese from '../animations/RotateCheese'
 import ResetCheesePosition from '../animations/ResetCheesePosition'
+import MoveTopCheeseSlice from '../animations/MoveTopCheeseSlice'
+import ResetTopCheeseSlice from '../animations/ResetTopCheeseSlice'
 
 // Ham movements
 import HoverHam from '../animations/HoverHam'
@@ -72,6 +74,8 @@ import MoveHamRight from '../animations/MoveHamRight'
 import MoveHamDiagonally from '../animations/MoveHamDiagonally'
 import RotateHam from '../animations/RotateHam'
 import ResetHamPosition from '../animations/ResetHamPosition'
+import MoveTopHamSlice from '../animations/MoveTopHamSlice'
+import ResetTopHamSlice from '../animations/ResetTopHamSlice'
 
 // Bread movements
 import HoverBread from '../animations/HoverBread'
@@ -82,6 +86,8 @@ import MoveBreadRight from '../animations/MoveBreadRight'
 import MoveBreadDiagonally from '../animations/MoveBreadDiagonally'
 import RotateBread from '../animations/RotateBread'
 import ResetBreadPosition from '../animations/ResetBreadPosition'
+import MoveTopBreadSlice from '../animations/MoveTopBreadSlice'
+import ResetTopBreadSlice from '../animations/ResetTopBreadSlice'
 
 // Sandwich
 import HoverSandwich from '../animations/HoverSandwich'
@@ -830,6 +836,67 @@ class Animator {
         tl.add(new RestRightHand().timeline.play(), '-=0.5')
         tl.add(new ResetPosition().timeline.timeScale(2).play(), '-=0.5')
       }
+    }
+
+    if ( action === 'remove' ) {
+      tl.add(new ResetPosition().timeline.play())
+      tl.add(new Blink().timeline.play(), '-=0.25')
+      tl.add(new MoveDown().timeline.play(), '-=0.25')
+      tl.add(new LookDown().timeline.play(), '-=0.25')
+      if ( !!Math.floor(Math.random() * 2) ) {
+        tl.add(new PullDownLeftHand().timeline.play())
+        tl.add(new GrowLeftHand().timeline.play())
+        tl.add(new GrowLeftHand().timeline.play())
+        tl.add(new FiddleLeftHand().timeline.play())
+        tl.add(callback, '-=0.5')
+        tl.add(new StretchLeftHand().timeline.timeScale(1.5).play(), '-=0.5')
+        if ( object === 'cheese' ) {
+          tl.add(new MoveTopCheeseSlice(-1500, -250, 180).timeline.timeScale(1.5).play(), '-=0.6')
+          tl.add(new ResetTopCheeseSlice().timeline.play())
+        }
+        if ( object === 'ham' ) {
+          tl.add(new MoveTopHamSlice(-1500, -250, 180).timeline.timeScale(1.5).play(), '-=0.6')
+          tl.add(new ResetTopHamSlice().timeline.play())
+        }
+        if ( object === 'bread' ) {
+          tl.add(new MoveTopBreadSlice(-1500, -250, 180).timeline.timeScale(1.5).play(), '-=0.6')
+          tl.add(new ResetTopBreadSlice().timeline.play())
+        }
+        tl.add(new LookLeft().timeline.play(), '-=0.75')
+        tl.add(new Blink().timeline.play())
+        tl.add(new ShrinkLeftHand().timeline.timeScale(1.5).play(), '-=0.5')
+        tl.add(new ShrinkLeftHand().timeline.timeScale(1.5).play(), '-=0.5')
+        tl.add(new RestLeftHand().timeline.timeScale(1.5).play())
+      } else {
+        tl.add(new PullDownRightHand().timeline.play())
+        tl.add(new GrowRightHand().timeline.play())
+        tl.add(new GrowRightHand().timeline.play())
+        tl.add(new FiddleRightHand().timeline.play())
+        tl.add(callback, '-=0.5')
+        tl.add(new StretchRightHand().timeline.timeScale(1.5).play(), '-=0.5')
+        if ( object === 'cheese' ) {
+          tl.add(new MoveTopCheeseSlice(600, -250, -180).timeline.timeScale(1.5).play(), '-=0.6')
+          tl.add(new ResetTopCheeseSlice().timeline.play())
+        }
+        if ( object === 'ham' ) {
+          tl.add(new MoveTopHamSlice(600, -250, -180).timeline.timeScale(1.5).play(), '-=0.6')
+          tl.add(new ResetTopHamSlice().timeline.play())
+        }
+        if ( object === 'bread' ) {
+          tl.add(new MoveTopBreadSlice(600, -250, -180).timeline.timeScale(1.5).play(), '-=0.6')
+          tl.add(new ResetTopBreadSlice().timeline.play())
+        }
+        tl.add(new LookRight().timeline.play(), '-=0.75')
+        tl.add(new Blink().timeline.play())
+        tl.add(new ShrinkRightHand().timeline.timeScale(1.5).play(), '-=0.5')
+        tl.add(new ShrinkRightHand().timeline.timeScale(1.5).play(), '-=0.5')
+        tl.add(new RestRightHand().timeline.timeScale(1.5).play())
+      }
+      tl.add(new MoveUp().timeline.play())
+      tl.add(new LookUp().timeline.play(), '-=0.5')
+      tl.add(new Blink().timeline.play())
+      tl.add(new ResetEyePosition().timeline.play(), '-=0.25')
+      tl.add(new ResetPosition().timeline.timeScale(2).play(), '-=0.5')
     }
 
     if ( action === 'take-finish' ) {
