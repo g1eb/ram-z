@@ -133,6 +133,9 @@ class App extends React.Component {
         const sandwich = this.state.sandwich.concat(object)
         this.setState({sandwich})
       }
+    } else if ( action === 'remove' ) {
+      const sandwich = this.state.sandwich.slice(0, -1)
+      this.setState({sandwich})
     } else if ( action.indexOf('finish') >= 0 ) {
       this.finish()
     }
