@@ -21,6 +21,12 @@ class Outro extends React.Component {
       transformOrigin: '50% 50%',
       ease: Power2.easeOut,
     })
+    tl.from('.outro .score', 1, {
+      alpha: 0,
+      scale: 0,
+      transformOrigin: '50% 50%',
+      ease: Back.easeOut,
+    }, '-=1')
     tl.to(this.score, 1, {
       innerText: `+=${this.props.score}`,
       roundProps: 'innerText',
