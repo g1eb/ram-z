@@ -7,16 +7,19 @@ import logo from '../images/logo.png'
 class Outro extends React.Component {
 
   componentDidMount() {
-    let tl = new TimelineMax({})
-    tl.from('.outro', 1, {
+    let tl = new TimelineMax({
+      delay: 1,
+    })
+    tl.from('.outro', 2, {
       alpha: 0,
-      y: 1500,
+      y: 1080,
       ease: Back.easeOut,
     })
     tl.to('.outro', 1, {
-      width: 80%,
+      left: '10vh',
+      right: '10vh',
       transformOrigin: '50% 50%',
-      ease: Power2.easeOut(),
+      ease: Power2.easeOut,
     })
   }
 
