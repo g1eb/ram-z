@@ -2,7 +2,7 @@ import {TimelineMax} from 'gsap'
 
 class ResetHamPosition {
 
-  constructor(distance = 50) {
+  constructor() {
     this.timeline = new TimelineMax({
       paused: true,
     })

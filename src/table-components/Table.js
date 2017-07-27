@@ -16,8 +16,11 @@ import Ham from './Ham'
 import Bread from './Bread'
 import Sandwich from './Sandwich'
 import BreadSlice from './BreadSlice'
+import TopBreadSlice from './TopBreadSlice'
 import CheeseSlice from './CheeseSlice'
+import TopCheeseSlice from './TopCheeseSlice'
 import HamSlice from './HamSlice'
+import TopHamSlice from './TopHamSlice'
 
 class Table extends React.Component {
 
@@ -58,8 +61,11 @@ class Table extends React.Component {
           stack={this.props.sandwich}
           grilled={this.props.grilled} />
         <BreadSlice />
+        <TopBreadSlice />
         <CheeseSlice />
+        <TopCheeseSlice />
         <HamSlice />
+        <TopHamSlice />
         <GrillTop timeline={this.timeline}
           showTooltip={this.props.showTooltip}
           hideTooltip={this.props.hideTooltip} />

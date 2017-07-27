@@ -25,7 +25,7 @@ class App extends React.Component {
     this.state = {
       intro: true,
       input: false,
-      processing: false,
+      isThinking: false,
       messages: [],
       sandwich: [],
       grilled: false,
@@ -33,7 +33,7 @@ class App extends React.Component {
     }
 
     this.player = ''
-    this.responding = false;
+    this.isProcessing = false
 
     this.condition = Math.floor(Math.random() * 3) + 1
     this.parser = new Parser(this.condition)
@@ -55,20 +55,9 @@ class App extends React.Component {
     })
   }
 
-  finish() {
-    this.say(`thanks ${this.player} :)`).then(() => {
-      this.say(`byee`)
-      this.setState({
-        outro: true,
-        input: false,
-      })
-    })
-  }
-
-  introduce(player) {
-    this.player = player
+  introduce() {
     window.setTimeout(() => {
-      this.say(`hii ${player}!`)
+      this.say(`hii ${this.player}!`)
     }, 1000)
     window.setTimeout(() => {
       this.animator.play('wave')
@@ -83,14 +72,30 @@ class App extends React.Component {
       this.say('and i think i\'ve got all the ingredients here somewhere')
     }, 7000)
     window.setTimeout(() => {
-      this.say('you can move your mouse over the table to see what we have')
+      this.say('move your mouse over the table to see what we\'ve got')
     }, 9000)
     window.setTimeout(() => {
-      this.say('if you could give me the instructions to make a sandwich i\'m sure we can work it out!')
+      this.say('if you could give me the instructions - i\'m sure we can work it out!')
     }, 12000)
     window.setTimeout(() => {
       this.say('uhm, where should i start?')
+      this.isProcessing = false
     }, 15000)
+  }
+
+  finish() {
+    window.setTimeout(() => {
+      this.say(`thanks ${this.player}! :)`)
+    }, 500)
+    window.setTimeout(() => {
+      this.say(`byeee`)
+    }, 2000)
+    window.setTimeout(() => {
+      this.setState({
+        outro: true,
+        input: false,
+      })
+    }, 5000)
   }
 
   say(text) {
@@ -111,18 +116,10 @@ class App extends React.Component {
         text,
       })
       this.setState({
-        processing: author === 'user',
+        isThinking: !this.isProcessing && author === 'user',
         messages,
       }, resolve)
     })
-  }
-
-  checkSandwich() {
-    return ( ( this.state.sandwich.length >= 4 )
-          && ( this.state.sandwich[0] === 'bread' )
-          && ( this.state.sandwich[this.state.sandwich.length-1] === 'bread' )
-          && ( this.state.sandwich.indexOf('ham') >= 1 )
-          && ( this.state.sandwich.indexOf('cheese') >= 1 ) )
   }
 
   updateSandwich(action, object) {
@@ -135,24 +132,24 @@ class App extends React.Component {
       } else {
         const sandwich = this.state.sandwich.concat(object)
         this.setState({sandwich})
-        this.parser.isComplete = this.checkSandwich()
       }
+    } else if ( action === 'remove' ) {
+      const sandwich = this.state.sandwich.slice(0, -1)
+      this.setState({sandwich})
+    } else if ( action.indexOf('finish') >= 0 ) {
+      this.finish()
     }
   }
 
   respond(res) {
-    this.responding = true;
+    this.isProcessing = true
     this.animator.play('processing', res.object).then(() => {
       this.say(res.message)
       this.animator.play(res.action, res.object, () => {
         this.updateSandwich(res.action, res.object)
       }).then(() => {
         this.say(res.question).then(() => {
-          if ( res.action === 'finish' ) {
-            this.finish()
-          } else {
-            this.responding = false;
-          }
+          this.isProcessing = false
         })
       })
     })
@@ -161,15 +158,17 @@ class App extends React.Component {
   process(text) {
     this.addMessage('user', text).then(() => {
       if ( !!this.player ) {
-        if ( !this.responding ) {
-          this.parser.process(text).then((res) => {
+        if ( !this.isProcessing ) {
+          this.parser.process(text, this.state.sandwich).then((res) => {
             this.respond(res)
           }, (err) => {
             this.respond(err)
           })
         }
       } else {
-        this.introduce(text)
+        this.isProcessing = true
+        this.player = text
+        this.introduce()
       }
     })
   }
@@ -195,7 +194,7 @@ class App extends React.Component {
   }
 
   renderBubble() {
-    if ( this.state.processing ) {
+    if ( this.state.isThinking ) {
       return <Bubble text={this.state.messages[this.state.messages.length-1].text} />
     }
   }
@@ -204,7 +203,7 @@ class App extends React.Component {
     if ( this.state.input ) {
       return (
         <Chat
-          processing={this.state.processing}
+          isThinking={this.state.isThinking}
           messages={this.state.messages}
           onNewMessage={this.process.bind(this)} />
       )

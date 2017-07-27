@@ -1,169 +1,14 @@
 import levenshtein from 'js-levenshtein'
+import vocab from './vocab.json'
 
 class Parser {
 
   constructor(condition) {
-
     this.condition = condition
-
     this.holdingObject = ''
-    this.isFinished = false
-    this.isGrilled = false
     this.isComplete = false
-
-    this.pronouns  = [
-      'it',
-      'this',
-      'that',
-      'them',
-    ]
-
-    this.cheese_objects = [
-      'cheese',
-      'gouda',
-    ]
-    this.ham_objects = [
-      'ham',
-      'bacon',
-      'meat',
-    ]
-    this.bread_objects = [
-      'bread',
-      'toast',
-    ]
-    this.bread_objects = [
-      'bread',
-      'toast',
-    ]
-    this.sandwich_objects = [
-      'sandwich',
-      'sub',
-      'blt',
-      'club',
-      'hero',
-      'thing',
-    ]
-
-    this.getActions = [
-      'get',
-      'grab',
-      'take',
-      'pick',
-      'retrieve',
-      'gather',
-      'yield',
-      'catch',
-      'bring',
-      'reach',
-      'seize',
-      'collect',
-      'capture',
-      'hold',
-      'obtain',
-      'attain',
-      'acquire',
-      'snatch',
-      'secure',
-      'snag',
-      'reap',
-      'pull',
-      'carry',
-    ]
-
-    this.putActions = [
-      'put',
-      'set',
-      'stick',
-      'embed',
-      'deposit',
-      'lay',
-      'insert',
-      'install',
-      'plant',
-      'push',
-      'rest',
-      'situate',
-      'plunk',
-      'place',
-      'add',
-      'cover',
-      'slide',
-      'deliver',
-      'yield',
-    ]
-
-    this.grillActions = [
-      'fry',
-      'melt',
-      'cook',
-      'bake',
-      'sear',
-      'burn',
-      'heat',
-      'grill',
-      'roast',
-      'toast',
-      'broil',
-    ]
-
-    this.dropActions = [
-      'drop',
-      'dump',
-      'chuck',
-      'throw',
-      'discard',
-      'release',
-      'let go',
-      'let fall',
-      'eject',
-      'shoot',
-      'undo',
-      'go back',
-      'give up',
-      'toss',
-      'free',
-      'empty',
-      'clear',
-      'dismiss',
-      'dispense',
-      'discharge',
-      'loose',
-      'purge',
-    ]
-
-    this.removeActions = [
-      'remove',
-      'delete',
-      'detach',
-      'extract',
-      'pull off',
-      'take off',
-      'take out',
-      'get rid of',
-      'pull off',
-      'withdraw',
-      'expel',
-      'erase',
-    ]
-
-    this.finishActions = [
-      'finish',
-      'done',
-      'wrap',
-      'wind',
-      'over',
-      'exit',
-      'eat',
-      'bag',
-      'yield',
-      'settle',
-      'success',
-      'achieve',
-      'conclude',
-      'the end',
-      'finalize',
-      'terminate',
-    ]
+    this.isGrilled = false
+    this.isFinished = false
   }
 
   contains(actions, input) {
@@ -172,21 +17,37 @@ class Parser {
     })
   }
 
-  process(input) {
+  checkSandwich(sandwich) {
+    return ( ( sandwich.length >= 4 )
+          && ( sandwich[0] === 'bread' )
+          && ( sandwich[sandwich.length-1] === 'bread' )
+          && ( sandwich.indexOf('ham') >= 1 )
+          && ( sandwich.indexOf('cheese') >= 1 ) )
+  }
+
+  process(input, sandwich) {
     return new Promise((resolve, reject) => {
       input = input.toLowerCase()
-      let object = this.checkObjects(input, resolve, reject)
+      this.isComplete = this.checkSandwich(sandwich)
 
-      if ( this.contains(this.getActions, input) ) {
-        this.checkGetActions(object, resolve, reject)
-      } else if ( this.contains(this.putActions, input) ) {
-        this.checkPutActions(object, resolve, reject)
-      } else if ( this.contains(this.grillActions, input) ) {
-        this.checkGrillActions(object, resolve, reject)
-      } else if ( this.contains(this.dropActions, input) ) {
-        this.checkDropActions(object, resolve, reject)
-      } else if ( this.contains(this.finishActions, input) ) {
-        this.checkFinishActions(object, resolve, reject)
+      let object = this.processObjects(input, resolve, reject)
+
+      if ( this.contains(vocab.get, input) ) {
+        if ( this.contains(vocab.remove, input) ) {
+          this.processRemove(object, sandwich, resolve, reject)
+        } else {
+          this.processGet(object, resolve, reject)
+        }
+      } else if ( this.contains(vocab.put, input) ) {
+        this.processPut(object, resolve, reject)
+      } else if ( this.contains(vocab.grill, input) ) {
+        this.processGrill(object, resolve, reject)
+      } else if ( this.contains(vocab.drop, input) ) {
+        this.processDrop(object, resolve, reject)
+      } else if ( this.contains(vocab.remove, input) ) {
+        this.processRemove(object, sandwich, resolve, reject)
+      } else if ( this.contains(vocab.finish, input) ) {
+        this.processFinish(object, resolve, reject)
       } else {
         reject({
           action: !!this.holdingObject ? 'shake head' : 'confused',
@@ -198,18 +59,18 @@ class Parser {
     })
   }
 
-  checkObjects(input, resolve, reject) {
-    let hasPronoun = this.contains(this.pronouns, input)
+  processObjects(input, resolve, reject) {
+    let hasPronoun = this.contains(vocab.pronouns, input)
 
     let objects = []
     input.split(' ').map((token) => {
-      if ( this.ham_objects.some((object) => levenshtein(object, token) <= 1) ) {
+      if ( vocab.ham.some((object) => levenshtein(object, token) <= 1) ) {
         objects.push('ham')
-      } else if ( this.cheese_objects.some((object) => levenshtein(object, token) <= 1) ) {
+      } else if ( vocab.cheese.some((object) => levenshtein(object, token) <= 1) ) {
         objects.push('cheese')
-      } else if ( this.bread_objects.some((object) => levenshtein(object, token) <= 1) ) {
+      } else if ( vocab.bread.some((object) => levenshtein(object, token) <= 1) ) {
         objects.push('bread')
-      } else if ( this.sandwich_objects.some((object) => levenshtein(object, token) <= 1) ) {
+      } else if ( vocab.sandwich.some((object) => levenshtein(object, token) <= 1) ) {
         objects.push('sandwich')
       }
       return token
@@ -236,7 +97,7 @@ class Parser {
     }
   }
 
-  checkGetActions(object, resolve, reject) {
+  processGet(object, resolve, reject) {
     if ( !!object && !this.holdingObject ) {
       if ( ( object === 'sandwich' && !this.isComplete )
         || ( this.isGrilled && object !== 'sandwich' ) ) {
@@ -268,7 +129,7 @@ class Parser {
     }
   }
 
-  checkPutActions(object, resolve, reject) {
+  processPut(object, resolve, reject) {
     if ( !!object && this.holdingObject === object ) {
       resolve({
         action: 'put',
@@ -287,7 +148,7 @@ class Parser {
     }
   }
 
-  checkGrillActions(object, resolve, reject) {
+  processGrill(object, resolve, reject) {
     if ( !!object && this.holdingObject === object && object === 'sandwich' ) {
       resolve({
         action: 'put',
@@ -306,7 +167,7 @@ class Parser {
     }
   }
 
-  checkDropActions(object, resolve, reject) {
+  processDrop(object, resolve, reject) {
     if ( !!object && this.holdingObject === object ) {
       resolve({
         action: 'drop',
@@ -325,15 +186,53 @@ class Parser {
     }
   }
 
-  checkFinishActions(object, resolve, reject) {
-    if ( this.isFinished && this.isComplete && this.isGrilled
-      && ( !this.holdingObject || this.holdingObject === 'sandwich' ) ) {
+  processRemove(object, sandwich, resolve, reject) {
+    if ( !!this.holdingObject && this.holdingObject === object ) {
       resolve({
-        action: 'finish',
+        action: 'drop',
         object: object,
-        message: this.getResolveMessage('finish', object),
-        question: this.getResolveQuestion('finish', object),
+        message: this.getResolveMessage('drop', object),
+        question: this.getResolveQuestion('drop', object),
       })
+      this.holdingObject = ''
+    }
+    const topSlice = sandwich[sandwich.length-1]
+    if ( ( !this.holdingObject && !object )
+      || ( !this.holdingObject && !!object && object === topSlice )
+      || ( !this.holdingObject && !!object && object === 'sandwich' ) ) {
+      resolve({
+        action: 'remove',
+        object: topSlice,
+        message: this.getResolveMessage('remove', topSlice),
+        question: this.getResolveQuestion('remove', topSlice),
+      })
+    } else {
+      reject({
+        action: !!this.holdingObject ? 'shake head' : 'confused',
+        object: this.holdingObject,
+        message: this.getRejectMessage('remove', object),
+        question: this.getRejectQuestion('remove', object),
+      })
+    }
+  }
+
+  processFinish(object, resolve, reject) {
+    if ( this.isFinished && this.isComplete && this.isGrilled ) {
+      if ( !!this.holdingObject && this.holdingObject === 'sandwich' ) {
+        resolve({
+          action: 'finish',
+          object: 'sandwich',
+          message: this.getResolveMessage('finish', 'sandwich'),
+          question: this.getResolveQuestion('finish', 'sandwich'),
+        })
+      } else {
+        resolve({
+          action: 'take-finish',
+          object: 'sandwich',
+          message: this.getResolveMessage('finish', 'sandwich'),
+          question: this.getResolveQuestion('finish', 'sandwich'),
+        })
+      }
     } else {
       reject({
         action: !!this.holdingObject ? 'shake head' : 'confused',
@@ -348,26 +247,19 @@ class Parser {
     if ( action === 'finish' ) {
       return 'that looks delicious!'
     }
-    const responses = [
-      'okay.. hold on',
-      'yess.. on my way',
-      'aha, i got this..',
-      'sure, just a second',
-    ]
-    return responses[Math.floor(Math.random() * responses.length)]
+    return vocab.responses[Math.floor(Math.random() * vocab.responses.length)]
   }
 
   getResolveQuestion(action, object) {
+    if ( this.condition === 1 ) {
+      if ( action !== 'finish' ) {
+        return vocab.ack_responses[Math.floor(Math.random() * vocab.ack_responses.length)]
+      }
+    }
+
     if ( this.condition === 2 ) {
-      if ( action === 'finish' ) {
-        return `i hope i don't get fired over this one`
-      } else {
-        const questions = [
-          `what should i do next?`,
-          `what should i do now?`,
-          `what's next?`,
-        ]
-        return questions[Math.floor(Math.random() * questions.length)]
+      if ( action !== 'finish' ) {
+        return vocab.questions[Math.floor(Math.random() * vocab.questions.length)]
       }
     }
 
@@ -386,11 +278,11 @@ class Parser {
           return `i'm done with the ${object}, what should i do next?`
         }
       }
-      if ( action === 'drop' || action === 'remove' ) {
-        return `i threw away the ${object}, what's next?`
+      if ( action === 'drop' ) {
+        return `i threw the ${object} away, what's next?`
       }
-      if ( action === 'finish' ) {
-        return `i hope i don't get fired over this one`
+      if ( action === 'remove' ) {
+        return `i removed the ${object}, what's next?`
       }
     }
   }
@@ -422,7 +314,7 @@ class Parser {
           return `i don't think that's possible`
         }
       } else {
-        return `i'm sorry.. i don't think I have that yet`
+        return `i'm sorry.. i don't think i have that yet`
       }
     }
 
@@ -430,7 +322,15 @@ class Parser {
       if ( !!this.holdingObject && this.holdingObject !== object ) {
         return `i'm holding something else in my hands now`
       } else {
-        return `i'm sorry.. i don't think I have that yet`
+        return `i'm sorry.. i don't think i have that yet`
+      }
+    }
+
+    if ( action === 'remove' ) {
+      if ( !!this.holdingObject && this.holdingObject !== object ) {
+        return `i'm holding something else in my hands now`
+      } else {
+        return `i don't think that's possible`
       }
     }
 
@@ -447,80 +347,13 @@ class Parser {
     }
 
     if ( !action ) {
-      const responses = [
-        `ehh, i didn't get it`,
-        `sorry, did not catch that`,
-        `i'm sorry.. i don't understand`,
-      ]
-      return responses[Math.floor(Math.random() * responses.length)]
+      return vocab.err_responses[Math.floor(Math.random() * vocab.err_responses.length)]
     }
   }
 
   getRejectQuestion(action, object) {
     if ( this.condition === 2 ) {
-      if ( action === 'get' ) {
-        if ( !!this.holdingObject ) {
-          if ( this.holdingObject === object ) {
-            return `what do you want me to do with it?`
-          } else {
-            return `what should I do with that?`
-          }
-        } else {
-          if ( object === 'sandwich' && !this.isComplete ) {
-            return `isn't there something else i still need to do?`
-          } else {
-            if ( this.isGrilled ) {
-              return `is there anything else i can do instead?`
-            } else {
-              return `would you like me to use something else instead?`
-            }
-          }
-        }
-      }
-
-      if ( action === 'put' ) {
-        if ( !!this.holdingObject ) {
-          if ( this.holdingObject !== object ) {
-            return `what should I do with that?`
-          } else {
-            return `is there anything else i can do instead?`
-          }
-        } else {
-          return `maybe I should go get that first?`
-        }
-      }
-
-      if ( action === 'drop' ) {
-        if ( !!this.holdingObject && this.holdingObject !== object ) {
-          return `what should I do with that?`
-        } else {
-          return `maybe I should go get that first?`
-        }
-      }
-
-      if ( action === 'finish' ) {
-        if ( !!this.holdingObject && this.holdingObject !== 'sandwich' ) {
-          return `what should I do with what I'm already holding?`
-        }
-        if ( !this.isComplete || !this.isGrilled ) {
-          return `isn't there something else i still need to do?`
-        }
-        if ( !this.isFinished ) {
-          return `what should I do next?`
-        }
-      }
-
-      if ( !action ) {
-        if ( !!object && this.holdingObject !== object ) {
-          return `what should I do with that?`
-        } else {
-          if ( this.isComplete ) {
-            return `what should I do next?`
-          } else {
-            return `what ingredient would you like me to use?`
-          }
-        }
-      }
+      return vocab.questions[Math.floor(Math.random() * vocab.questions.length)]
     }
 
     if ( this.condition === 3 ) {
@@ -529,7 +362,7 @@ class Parser {
           if ( this.holdingObject === object ) {
             return `what do you want me to do with the ${this.holdingObject}?`
           } else {
-            return `what should I do with the ${this.holdingObject}?`
+            return `what should i do with the ${this.holdingObject}?`
           }
         } else {
           if ( object === 'sandwich' && !this.isComplete ) {
@@ -547,34 +380,46 @@ class Parser {
       if ( action === 'put' ) {
         if ( !!this.holdingObject ) {
           if ( this.holdingObject !== object ) {
-            return `what should I do with the ${this.holdingObject}?`
+            return `what should i do with the ${this.holdingObject}?`
           } else {
             return `is there anything else i can do instead?`
           }
         } else {
           if ( !!object ) {
-            return `maybe I should go get the ${object} first?`
+            return `maybe i should go get the ${object} first?`
           } else {
-            return `maybe I should go get that first?`
+            return `maybe i should go get that first?`
           }
         }
       }
 
       if ( action === 'drop' ) {
         if ( !!this.holdingObject && this.holdingObject !== object ) {
-          return `what should I do with the ${this.holdingObject}?`
+          return `what should i do with the ${this.holdingObject}?`
         } else {
           if ( !!object ) {
-            return `maybe I should go get the ${object} first?`
+            return `maybe i should go get the ${object} first?`
           } else {
-            return `maybe I should go get that first?`
+            return `maybe i should go get that first?`
+          }
+        }
+      }
+
+      if ( action === 'remove' ) {
+        if ( !!this.holdingObject && this.holdingObject !== object ) {
+          return `what should i do with that?`
+        } else {
+          if ( !!object ) {
+            return `are you sure the ${object} is on my sandwich?`
+          } else {
+            return `is there anything else i can do instead?`
           }
         }
       }
 
       if ( action === 'finish' ) {
         if ( !!this.holdingObject && this.holdingObject !== 'sandwich' ) {
-          return `what should I do with the ${this.holdingObject}?`
+          return `what should i do with the ${this.holdingObject}?`
         }
         if ( !this.isComplete || !this.isGrilled ) {
           return `isn't there something else i still need to do?`
@@ -586,10 +431,10 @@ class Parser {
 
       if ( !action ) {
         if ( !!object && this.holdingObject !== object ) {
-          return `what should I do with that?`
+          return `what should i do with that?`
         } else {
           if ( this.isComplete ) {
-            return `what should I do next?`
+            return `what should i do next?`
           } else {
             return `what ingredient would you like me to use?`
           }

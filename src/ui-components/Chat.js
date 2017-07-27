@@ -18,7 +18,7 @@ class Chat extends React.Component {
   }
 
   renderIndicator() {
-    if ( this.props.processing ) {
+    if ( this.props.isThinking ) {
       return <Indicator />
     }
   }
@@ -36,7 +36,7 @@ class Chat extends React.Component {
 
 Chat.defaultProps = {
   onNewMessage: undefined,
-  processing: false,
+  isThinking: false,
   messages: [],
 }
 

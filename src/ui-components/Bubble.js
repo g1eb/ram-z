@@ -1,5 +1,5 @@
 import React from 'react'
-import {TimelineMax, Back, SteppedEase} from 'gsap'
+import {TimelineMax, Elastic, SteppedEase} from 'gsap'
 
 import '../styles/bubble.css'
 
@@ -7,15 +7,24 @@ class Bubble extends React.Component {
 
   componentDidMount() {
     let tl = new TimelineMax()
-    tl.from('.bubble', 0.5, {
+    tl.add('enter-bubble')
+    tl.staggerFromTo('.bubble-sm, .bubble-md, .bubble-lg', 0.6, {
       alpha: 0,
       y: 100,
-      ease: Back.easeOut,
-    })
-    tl.staggerFrom('.bubble span', 0.5, {
+      scale: 0,
+      transformOrigin: '50% 50%',
+      ease: Elastic.easeOut.config(1.5, 1),
+    }, {
+      alpha: 1,
+      y: 0,
+      scale: 1,
+      transformOrigin: '50% 50%',
+      ease: Elastic.easeOut.config(2.5, 1),
+    }, 0.2, 'enter-bubble')
+    tl.staggerFrom('.bubble .text span', 0.5, {
       autoAlpha: 0,
-      ease: SteppedEase.config(0.025),
-    }, 0.025, '-=0.75')
+      ease: SteppedEase.config(0.015),
+    }, 0.015, 'enter-bubble-=0.5')
   }
 
   renderText() {
@@ -29,8 +38,12 @@ class Bubble extends React.Component {
   render() {
     return (
       <div className='bubble'>
-        <div className='text'>
-          {this.renderText()}
+        <div className='bubble-sm'></div>
+        <div className='bubble-md'></div>
+        <div className='bubble-lg'>
+          <div className='text'>
+            {this.renderText()}
+          </div>
         </div>
       </div>
     )

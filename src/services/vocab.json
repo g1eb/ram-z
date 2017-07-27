@@ -1,0 +1,185 @@
+{
+  "pronouns": [
+    "it",
+    "this",
+    "that",
+    "them"
+  ],
+
+  "cheese": [
+    "cheese",
+    "gouda"
+  ],
+
+  "ham": [
+    "ham",
+    "bacon",
+    "meat"
+  ],
+
+  "bread": [
+    "bread",
+    "toast"
+  ],
+
+  "sandwich": [
+    "sandwich",
+    "sub",
+    "blt",
+    "club",
+    "hero",
+    "thing"
+  ],
+
+  "get": [
+    "get",
+    "grab",
+    "take",
+    "pick",
+    "retrieve",
+    "gather",
+    "yield",
+    "catch",
+    "bring",
+    "reach",
+    "seize",
+    "collect",
+    "capture",
+    "obtain",
+    "attain",
+    "acquire",
+    "snatch",
+    "secure",
+    "snag",
+    "reap",
+    "pull",
+    "carry"
+  ],
+
+  "put": [
+    "put",
+    "set",
+    "stick",
+    "embed",
+    "deposit",
+    "lay",
+    "insert",
+    "install",
+    "plant",
+    "push",
+    "rest",
+    "situate",
+    "plunk",
+    "place",
+    "add",
+    "cover",
+    "slide",
+    "deliver",
+    "yield"
+  ],
+
+  "grill": [
+    "fry",
+    "melt",
+    "cook",
+    "bake",
+    "sear",
+    "burn",
+    "heat",
+    "grill",
+    "roast",
+    "toast",
+    "broil"
+  ],
+
+  "drop": [
+    "drop",
+    "dump",
+    "chuck",
+    "throw",
+    "discard",
+    "release",
+    "let go",
+    "let fall",
+    "eject",
+    "shoot",
+    "undo",
+    "go back",
+    "give up",
+    "toss",
+    "free",
+    "empty",
+    "clear",
+    "dismiss",
+    "dispense",
+    "discharge",
+    "loose",
+    "purge"
+  ],
+
+  "remove": [
+    "remove",
+    "delete",
+    "detach",
+    "extract",
+    "pull off",
+    "take off",
+    "take out",
+    "get rid of",
+    "pull off",
+    "withdraw",
+    "expel",
+    "erase"
+  ],
+
+  "finish": [
+    "finish",
+    "done",
+    "wrap",
+    "wind",
+    "over",
+    "exit",
+    "eat",
+    "bag",
+    "yield",
+    "settle",
+    "success",
+    "achieve",
+    "conclude",
+    "the end",
+    "finalize",
+    "terminate"
+  ],
+
+  "responses": [
+    "all right",
+    "sure, hold on",
+    "okay.. hold on",
+    "aha, i got this..",
+    "sure, just a second",
+    "of course, just a second"
+  ],
+
+  "ack_responses": [
+    "done",
+    "ready",
+    "all set",
+    "you're on",
+    "ready when you are"
+  ],
+
+  "err_responses": [
+    "ehh, i don't get it",
+    "sorry, did not catch that",
+    "i'm sorry.. i don't understand"
+  ],
+
+  "questions": [
+    "anything else i can do?",
+    "what should i do next?",
+    "what should i do now?",
+    "what's the next step?",
+    "what's next?"
+  ]
+
+}
