@@ -19,7 +19,8 @@
 
   "bread": [
     "bread",
-    "toast"
+    "loaf",
+    "bun"
   ],
 
   "sandwich": [
@@ -28,6 +29,8 @@
     "blt",
     "club",
     "hero",
+    "melt",
+    "toast",
     "thing"
   ],
 
@@ -143,6 +146,7 @@
     "eat",
     "bag",
     "yield",
+    "serve",
     "settle",
     "success",
     "achieve",
