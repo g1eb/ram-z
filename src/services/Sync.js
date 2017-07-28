@@ -13,6 +13,17 @@ class Sync {
     }
     firebase.initializeApp(config)
   }
+
+  init(condition) {
+    this.key = firebase.database().ref().child('trials').push().key
+    let trials = {}
+    trials[`/trials/${this.key}`] = {
+      condition,
+      created_at: new Date(),
+      updated_at: new Date(),
+    }
+    firebase.database().ref().update(trials)
+  }
 }
 
 export default Sync

@@ -45,6 +45,7 @@ class App extends React.Component {
     this.animator = new Animator()
 
     this.sync = new Sync()
+    this.sync.init(this.condition)
   }
 
   greet() {
