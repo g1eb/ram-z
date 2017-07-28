@@ -3,6 +3,7 @@ import React from 'react'
 // Services
 import Animator from './services/Animator'
 import Parser from './services/Parser'
+import Sync from './services/Sync'
 
 // Components
 import Intro from './ui-components/Intro'
@@ -42,6 +43,8 @@ class App extends React.Component {
     this.parser = new Parser(this.condition)
 
     this.animator = new Animator()
+
+    this.sync = new Sync()
   }
 
   greet() {
