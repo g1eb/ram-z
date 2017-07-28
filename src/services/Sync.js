@@ -2,7 +2,7 @@ import firebase from 'firebase'
 
 class Sync {
 
-  constructor(condition) {
+  constructor(condition, created_at) {
     const config = {
       apiKey: 'AIzaSyCERC0XHgoeSGa1Enw_qdYes61VuH9t8jw',
       authDomain: 'ram-z-b9264.firebaseapp.com',
@@ -17,7 +17,7 @@ class Sync {
     let trials = {}
     trials[`/trials/${this.key}`] = {
       condition,
-      created_at: new Date(),
+      created_at,
       updated_at: new Date(),
     }
     firebase.database().ref().update(trials)

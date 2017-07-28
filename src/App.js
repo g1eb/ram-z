@@ -43,11 +43,17 @@ class App extends React.Component {
 
     this.condition = Math.floor(Math.random() * 3) + 1
     this.parser = new Parser(this.condition)
-    this.sync = new Sync(this.condition)
     this.animator = new Animator()
 
-    new Fingerprint2({excludeAdBlock: true}).get((result, components) => {
-      this.sync.setDevice(result, components[0]['value'])
+    this.created_at = new Date()
+  }
+
+  init() {
+    this.setState({intro: false}, () => {
+      this.sync = new Sync(this.condition, this.created_at)
+      new Fingerprint2({excludeAdBlock: true}).get((result, components) => {
+        this.sync.setDevice(result, components[0]['value'])
+      })
     })
   }
 
@@ -212,7 +218,7 @@ class App extends React.Component {
 
   renderIntro() {
     if ( this.state.intro ) {
-      return <Intro onSubmit={() => this.setState({intro: false})} />
+      return <Intro onSubmit={this.init.bind(this)} />
     }
   }
 
