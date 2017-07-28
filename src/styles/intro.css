@@ -6,6 +6,7 @@
   width: 35vw;
   min-width: 300px;
   user-select: none;
+  cursor: default;
 }
 
 .intro .text {
@@ -27,6 +28,7 @@
 .intro .text img {
   height: 3em;
   margin: 0;
+  pointer-events: none;
 }
 
 .intro .button {
