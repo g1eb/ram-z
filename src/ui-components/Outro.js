@@ -78,7 +78,7 @@ class Outro extends React.Component {
       alpha: 0,
       ease: Power2.easeOut,
     }, '-=0.5')
-    tl.staggerFrom('.outro .share svg', 1.5, {
+    tl.staggerFrom('.outro .share svg', 1.75, {
       alpha: 0,
       scale: 0,
       transformOrigin: '50% 50%',

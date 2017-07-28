@@ -33,7 +33,7 @@ class CopyIcon extends React.Component {
     tl.to('.copy-icon-label', 0.5, {
       alpha: 0,
       ease: Power2.easeOut,
-    }, '-=0.5')
+    }, '-=0.25')
   }
 
   handleOnMouseEnter() {
