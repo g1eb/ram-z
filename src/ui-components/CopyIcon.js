@@ -38,7 +38,7 @@ class CopyIcon extends React.Component {
 
   handleOnMouseEnter(event) {
     TweenMax.to(event.target.firstChild, 0.5, {
-        fill: '#ff4500',
+        fill: '#ffdab9',
       ease: Power2.easeOut,
     })
   }
