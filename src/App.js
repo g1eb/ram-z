@@ -66,24 +66,30 @@ class App extends React.Component {
       this.animator.play('wave')
     }, 2000)
     window.setTimeout(() => {
-      this.say('can you help me out?')
+      this.say('can you please help me out?')
     }, 3000)
     window.setTimeout(() => {
-      this.say('i want to make a grilled ham and cheese sandwich..')
+      this.say('my chef asked me to make a grilled ham and cheese sandwich')
     }, 5000)
     window.setTimeout(() => {
-      this.say('and i think i\'ve got all the ingredients here somewhere')
-    }, 7000)
-    window.setTimeout(() => {
-      this.say('move your mouse over the table to see what we\'ve got')
+      this.say('i\'m still very new to this ')
     }, 9000)
     window.setTimeout(() => {
-      this.say('if you could give me the instructions - i\'m sure we can work it out!')
+      this.say('but if you could give me some instructions..')
     }, 12000)
+    window.setTimeout(() => {
+      this.say('i\'m sure we can work it out!')
+    }, 14000)
+    window.setTimeout(() => {
+      this.say('i think i\'ve got all the ingredients here somewhere')
+    }, 17000)
+    window.setTimeout(() => {
+      this.say('(move your mouse over the table to see what we\'ve got)')
+    }, 20000)
     window.setTimeout(() => {
       this.say('uhm, where should i start?')
       this.isProcessing = false
-    }, 15000)
+    }, 25000)
   }
 
   finish() {
