@@ -5,12 +5,13 @@ import Animator from './services/Animator'
 import Parser from './services/Parser'
 
 // Components
+import Intro from './ui-components/Intro'
+import Outro from './ui-components/Outro'
 import Kitchen from './kitchen-components/Kitchen'
 import Table from './table-components/Table'
 import Bubble from './ui-components/Bubble'
 import Chef from './chef-components/Chef'
 import Chat from './ui-components/Chat'
-import Intro from './ui-components/Intro'
 import Tooltip from './ui-components/Tooltip'
 import Warning from './ui-components/Warning'
 
@@ -25,6 +26,7 @@ class App extends React.Component {
     this.state = {
       intro: true,
       input: false,
+      outro: false,
       isThinking: false,
       messages: [],
       sandwich: [],
@@ -32,6 +34,7 @@ class App extends React.Component {
       tooltip: undefined,
     }
 
+    this.score = 0
     this.player = ''
     this.isProcessing = false
 
@@ -63,27 +66,41 @@ class App extends React.Component {
       this.animator.play('wave')
     }, 2000)
     window.setTimeout(() => {
-      this.say('can you help me out?')
+      this.say('can you please help me out?')
     }, 3000)
     window.setTimeout(() => {
-      this.say('i want to make a grilled ham and cheese sandwich..')
+      this.animator.play('blink')
+      this.say('my chef asked me to make a grilled ham and cheese sandwich')
     }, 5000)
     window.setTimeout(() => {
-      this.say('and i think i\'ve got all the ingredients here somewhere')
-    }, 7000)
-    window.setTimeout(() => {
-      this.say('move your mouse over the table to see what we\'ve got')
+      this.animator.play('shake head')
+      this.say('i\'m still very new to this ')
     }, 9000)
     window.setTimeout(() => {
-      this.say('if you could give me the instructions - i\'m sure we can work it out!')
+      this.say('but if you could give me some instructions..')
     }, 12000)
     window.setTimeout(() => {
+      this.say('i\'m sure we can work it out!')
+    }, 14000)
+    window.setTimeout(() => {
+      this.animator.play('shift eyes')
+      this.say('i think i\'ve got all the ingredients here somewhere')
+    }, 17000)
+    window.setTimeout(() => {
+      this.animator.play('blink')
+      this.say('(move your mouse over the table to see what we\'ve got)')
+    }, 20000)
+    window.setTimeout(() => {
+      this.animator.play('scratch head')
       this.say('uhm, where should i start?')
       this.isProcessing = false
-    }, 15000)
+    }, 25000)
   }
 
   finish() {
+    const msgs = this.state.messages.filter((msg) => msg.author === 'user')
+    this.score = Math.min(Math.max(0, ((1/(msgs.length/13))*1000)), 1000)
+
     window.setTimeout(() => {
       this.say(`thanks ${this.player}! :)`)
     }, 500)
@@ -179,6 +196,12 @@ class App extends React.Component {
     }
   }
 
+  renderOutro() {
+    if ( this.state.outro ) {
+      return <Outro player={this.player} score={this.score} />
+    }
+  }
+
   renderChef() {
     if ( !this.state.intro ) {
       return (
@@ -231,8 +254,9 @@ class App extends React.Component {
           <Kitchen />
           { this.renderChef() }
         </svg>
-        { this.renderChat() }
         { this.renderIntro() }
+        { this.renderOutro() }
+        { this.renderChat() }
         { this.renderBubble() }
         { this.renderTooltip() }
         <Warning />

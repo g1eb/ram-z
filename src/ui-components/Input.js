@@ -8,18 +8,24 @@ class Input extends React.Component {
     this.input.focus()
   }
 
+  trim(s) {
+    return String(s).replace(/^\s+|\s+$/g, '')
+  }
+
   handleOnKeyDown(event) {
     if ( event.keyCode === 13 ) {
-      if ( !!event.target.value ) {
-        this.props.onSubmit(event.target.value)
+      const input = this.trim(event.target.value)
+      if ( !!input ) {
+        this.props.onSubmit(input)
         event.target.value = ''
       }
     }
   }
 
   handleOnClick() {
-    if ( !!this.input.value ) {
-      this.props.onSubmit(this.input.value)
+    const input = this.trim(this.input.value)
+    if ( !!input ) {
+      this.props.onSubmit(input)
       this.input.value = ''
       this.input.focus()
     }
