@@ -2,6 +2,10 @@ import React from 'react'
 
 import '../styles/input.css'
 
+String.prototype.trim = function() {
+  return String(this).replace(/^\s+|\s+$/g, '')
+}
+
 class Input extends React.Component {
 
   componentDidMount() {
@@ -10,7 +14,7 @@ class Input extends React.Component {
 
   handleOnKeyDown(event) {
     if ( event.keyCode === 13 ) {
-      if ( !!event.target.value ) {
+      if ( !!event.target.value.trim() ) {
         this.props.onSubmit(event.target.value)
         event.target.value = ''
       }
@@ -18,7 +22,7 @@ class Input extends React.Component {
   }
 
   handleOnClick() {
-    if ( !!this.input.value ) {
+    if ( !!this.input.value.trim() ) {
       this.props.onSubmit(this.input.value)
       this.input.value = ''
       this.input.focus()
