@@ -20,10 +20,8 @@ class Outro extends React.Component {
   }
 
   componentDidMount() {
-    let tl = new TimelineMax({
-      delay: 1,
-    })
-    tl.from('.outro', 2, {
+    let tl = new TimelineMax()
+    tl.from('.outro', 1, {
       alpha: 0,
       y: 1080,
       ease: Back.easeOut,
