@@ -101,7 +101,7 @@ class Outro extends React.Component {
   renderSharing() {
     return (
       <div className="share">
-        <p>Please share this game with others (for science)</p>
+        <p>Please consider sharing this game with others</p>
         <FacebookIcon />
         <TwitterIcon />
         <GooglePlusIcon />
