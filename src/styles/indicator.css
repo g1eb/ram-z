@@ -1,7 +1,7 @@
 .chat .indicator {
   position: absolute;
   right: 10px;
-  bottom: 12vh;
+  top: 84%;
   color: #999999;
   text-align: right;
   font-style: italic;
