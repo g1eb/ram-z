@@ -4,6 +4,7 @@ import React from 'react'
 import Animator from './services/Animator'
 import Parser from './services/Parser'
 import Sync from './services/Sync'
+import vocab from './services/vocab.json'
 
 // Components
 import Intro from './ui-components/Intro'
@@ -64,7 +65,8 @@ class App extends React.Component {
 
   introduce() {
     window.setTimeout(() => {
-      this.say(`hii ${this.player}!`)
+      let greeting = vocab.greetings[Math.floor(Math.random() * vocab.greetings.length)]
+      this.say(`${greeting} ${this.player}!`)
     }, 1000)
     window.setTimeout(() => {
       this.animator.play('wave')
