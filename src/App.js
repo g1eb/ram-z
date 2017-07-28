@@ -39,6 +39,7 @@ class App extends React.Component {
 
     this.score = 0
     this.player = ''
+    this.queue = []
     this.isProcessing = false
 
     this.condition = Math.floor(Math.random() * 3) + 1
@@ -194,25 +195,34 @@ class App extends React.Component {
       }).then(() => {
         this.say(res.question).then(() => {
           this.isProcessing = false
+          if ( !!this.queue.length ) {
+            this.process(this.queue.shift())
+          }
         })
       })
     })
   }
 
   process(text) {
-    this.addMessage('user', text).then(() => {
-      if ( !!this.player ) {
-        if ( !this.isProcessing ) {
-          this.parser.process(text, this.state.sandwich).then((res) => {
-            this.respond(res)
-          }, (err) => {
-            this.respond(err)
-          })
-        }
+    if ( !!this.player ) {
+      if ( !this.isProcessing ) {
+        this.parser.process(text, this.state.sandwich).then((res) => {
+          this.respond(res)
+        }, (err) => {
+          this.respond(err)
+        })
       } else {
-        this.isProcessing = true
-        this.updatePlayer(text)
+        this.queue.push(text)
       }
+    } else {
+      this.isProcessing = true
+      this.updatePlayer(text)
+    }
+   }
+
+  handleOnNewMessage(text) {
+    this.addMessage('user', text).then(() => {
+      this.process(text)
     })
   }
 
@@ -254,7 +264,7 @@ class App extends React.Component {
         <Chat
           isThinking={this.state.isThinking}
           messages={this.state.messages}
-          onNewMessage={this.process.bind(this)} />
+          onNewMessage={this.handleOnNewMessage.bind(this)} />
       )
     }
   }
