@@ -143,6 +143,12 @@ class App extends React.Component {
     })
   }
 
+  updatePlayer(player) {
+    this.player = player
+    this.sync.setPlayer(player)
+    this.introduce()
+  }
+
   updateSandwich(action, object) {
     if ( action === 'put' ) {
       if ( object === 'sandwich' ) {
@@ -188,8 +194,7 @@ class App extends React.Component {
         }
       } else {
         this.isProcessing = true
-        this.player = text
-        this.introduce()
+        this.updatePlayer(text)
       }
     })
   }

@@ -24,6 +24,10 @@ class Sync {
     }
     firebase.database().ref().update(trials)
   }
+
+  setPlayer(player) {
+    firebase.database().ref().child('trials').child(this.key).update({player})
+  }
 }
 
 export default Sync
