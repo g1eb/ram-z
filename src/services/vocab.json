@@ -19,7 +19,8 @@
 
   "bread": [
     "bread",
-    "toast"
+    "loaf",
+    "bun"
   ],
 
   "sandwich": [
@@ -29,6 +30,7 @@
     "club",
     "hero",
     "melt",
+    "toast",
     "thing"
   ],
 
