@@ -1,4 +1,5 @@
 import React from 'react'
+import Fingerprint2 from 'fingerprintjs2'
 
 // Services
 import Animator from './services/Animator'
@@ -42,11 +43,12 @@ class App extends React.Component {
 
     this.condition = Math.floor(Math.random() * 3) + 1
     this.parser = new Parser(this.condition)
-
     this.animator = new Animator()
 
     this.sync = new Sync()
-    this.sync.init(this.condition)
+    new Fingerprint2({excludeAdBlock: true}).get((hash, components) => {
+      this.sync.init(this.condition, hash, components[0]['value'])
+    })
   }
 
   greet() {

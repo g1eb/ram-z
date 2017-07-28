@@ -14,11 +14,13 @@ class Sync {
     firebase.initializeApp(config)
   }
 
-  init(condition) {
+  init(condition, deviceID, userAgent) {
     this.key = firebase.database().ref().child('trials').push().key
     let trials = {}
     trials[`/trials/${this.key}`] = {
       condition,
+      deviceID,
+      userAgent,
       created_at: new Date(),
       updated_at: new Date(),
     }
