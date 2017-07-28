@@ -28,6 +28,7 @@
     "blt",
     "club",
     "hero",
+    "melt",
     "thing"
   ],
 
@@ -143,6 +144,7 @@
     "eat",
     "bag",
     "yield",
+    "serve",
     "settle",
     "success",
     "achieve",
