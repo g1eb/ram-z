@@ -108,6 +108,7 @@ class App extends React.Component {
   finish() {
     const msgs = this.state.messages.filter((msg) => msg.author === 'user')
     this.score = Math.min(Math.max(0, ((1/(msgs.length/13))*1000)), 1000)
+    this.sync.setScore(this.score)
 
     window.setTimeout(() => {
       this.say(`thanks ${this.player}! :)`)
@@ -144,6 +145,7 @@ class App extends React.Component {
         isThinking: !this.isProcessing && author === 'user',
         messages,
       }, resolve)
+      this.sync.addMessage(author, text)
     })
   }
 

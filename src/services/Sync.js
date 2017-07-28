@@ -33,7 +33,28 @@ class Sync {
   }
 
   setPlayer(player) {
-    firebase.database().ref().child('trials').child(this.key).update({player})
+    let ref = firebase.database().ref().child('trials').child(this.key)
+    ref.update({
+      player,
+      updated_at: new Date(),
+    })
+  }
+
+  setScore(score) {
+    let ref = firebase.database().ref().child('trials').child(this.key)
+    ref.update({
+      score,
+      updated_at: new Date(),
+    })
+  }
+
+  addMessage(author, text) {
+    let ref = firebase.database().ref().child('trials').child(this.key).child('messages')
+    ref.push({
+      created_at: + new Date(),
+      author,
+      text,
+    })
   }
 }
 
