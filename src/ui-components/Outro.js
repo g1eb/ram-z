@@ -8,6 +8,8 @@ import FacebookIcon from './FacebookIcon'
 import TwitterIcon from './TwitterIcon'
 import GooglePlusIcon from './GooglePlusIcon'
 import LinkedinIcon from './LinkedinIcon'
+import RedditIcon from './RedditIcon'
+import WhatsappIcon from './WhatsappIcon'
 import CopyIcon from './CopyIcon'
 
 const {
@@ -15,6 +17,8 @@ const {
   GooglePlusShareButton,
   LinkedinShareButton,
   TwitterShareButton,
+  WhatsappShareButton,
+  RedditShareButton,
 } = ShareButtons
 
 class Outro extends React.Component {
@@ -134,6 +138,19 @@ class Outro extends React.Component {
           windowHeight={600}>
           <LinkedinIcon />
         </LinkedinShareButton>
+        <RedditShareButton
+          url={this.url}
+          title={this.title}
+          windowWidth={660}
+          windowHeight={460}>
+          <RedditIcon />
+        </RedditShareButton>
+        <WhatsappShareButton
+          url={this.url}
+          title={this.title}
+          separator=' '>
+          <WhatsappIcon />
+        </WhatsappShareButton>
         <CopyIcon />
       </div>
     )
