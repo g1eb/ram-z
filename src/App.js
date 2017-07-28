@@ -3,6 +3,7 @@ import React from 'react'
 // Services
 import Animator from './services/Animator'
 import Parser from './services/Parser'
+import Sync from './services/Sync'
 
 // Components
 import Intro from './ui-components/Intro'
@@ -42,6 +43,9 @@ class App extends React.Component {
     this.parser = new Parser(this.condition)
 
     this.animator = new Animator()
+
+    this.sync = new Sync()
+    this.sync.init(this.condition)
   }
 
   greet() {
@@ -139,6 +143,12 @@ class App extends React.Component {
     })
   }
 
+  updatePlayer(player) {
+    this.player = player
+    this.sync.setPlayer(player)
+    this.introduce()
+  }
+
   updateSandwich(action, object) {
     if ( action === 'put' ) {
       if ( object === 'sandwich' ) {
@@ -184,8 +194,7 @@ class App extends React.Component {
         }
       } else {
         this.isProcessing = true
-        this.player = text
-        this.introduce()
+        this.updatePlayer(text)
       }
     })
   }
