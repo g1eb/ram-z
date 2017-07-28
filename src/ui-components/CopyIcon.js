@@ -1,7 +1,16 @@
 import React from 'react'
+import Clipboard from 'clipboard'
 import {TweenMax, Power2} from 'gsap'
 
 class CopyIcon extends React.Component {
+
+  componentDidMount() {
+    new Clipboard('.copy-icon', {
+      text: () => {
+        return 'https://ram-z.co'
+      }
+    })
+  }
 
   handleOnMouseEnter(event) {
     TweenMax.to(event.target.firstChild, 0.5, {
