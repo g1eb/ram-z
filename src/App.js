@@ -43,11 +43,11 @@ class App extends React.Component {
 
     this.condition = Math.floor(Math.random() * 3) + 1
     this.parser = new Parser(this.condition)
+    this.sync = new Sync(this.condition)
     this.animator = new Animator()
 
-    this.sync = new Sync()
-    new Fingerprint2({excludeAdBlock: true}).get((hash, components) => {
-      this.sync.init(this.condition, hash, components[0]['value'])
+    new Fingerprint2({excludeAdBlock: true}).get((result, components) => {
+      this.sync.setDevice(result, components[0]['value'])
     })
   }
 

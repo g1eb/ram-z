@@ -2,7 +2,7 @@ import firebase from 'firebase'
 
 class Sync {
 
-  constructor() {
+  constructor(condition) {
     const config = {
       apiKey: 'AIzaSyCERC0XHgoeSGa1Enw_qdYes61VuH9t8jw',
       authDomain: 'ram-z-b9264.firebaseapp.com',
@@ -12,19 +12,24 @@ class Sync {
       messagingSenderId: '115702496264',
     }
     firebase.initializeApp(config)
-  }
 
-  init(condition, deviceID, userAgent) {
     this.key = firebase.database().ref().child('trials').push().key
     let trials = {}
     trials[`/trials/${this.key}`] = {
       condition,
-      deviceID,
-      userAgent,
       created_at: new Date(),
       updated_at: new Date(),
     }
     firebase.database().ref().update(trials)
+  }
+
+  setDevice(device, user_agent) {
+    let ref = firebase.database().ref().child('trials').child(this.key)
+    ref.update({
+      device,
+      user_agent,
+      updated_at: new Date(),
+    })
   }
 
   setPlayer(player) {
