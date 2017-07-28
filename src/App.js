@@ -161,14 +161,19 @@ class App extends React.Component {
         this.parser.isGrilled = true
         this.setState({grilled: true}, () => {
           this.animator.grillOff()
+          this.sync.updateSandwich(this.state.sandwich, this.state.grilled)
         })
       } else {
         const sandwich = this.state.sandwich.concat(object)
-        this.setState({sandwich})
+        this.setState({sandwich}, () => {
+          this.sync.updateSandwich(sandwich, this.state.grilled)
+        })
       }
     } else if ( action === 'remove' ) {
       const sandwich = this.state.sandwich.slice(0, -1)
-      this.setState({sandwich})
+      this.setState({sandwich}, () => {
+        this.sync.updateSandwich(sandwich, this.state.grilled)
+      })
     } else if ( action.indexOf('finish') >= 0 ) {
       this.finish()
     }

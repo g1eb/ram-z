@@ -56,6 +56,15 @@ class Sync {
       text,
     })
   }
+
+  updateSandwich(sandwich, grilled) {
+    let ref = firebase.database().ref().child('trials').child(this.key)
+    ref.update({
+      sandwich,
+      grilled,
+      updated_at: new Date(),
+    })
+  }
 }
 
 export default Sync
