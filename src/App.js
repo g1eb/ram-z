@@ -72,6 +72,7 @@ class App extends React.Component {
       this.say('my chef asked me to make a grilled ham and cheese sandwich')
     }, 5000)
     window.setTimeout(() => {
+      this.animator.play('shake head')
       this.say('i\'m still very new to this ')
     }, 9000)
     window.setTimeout(() => {
@@ -81,12 +82,14 @@ class App extends React.Component {
       this.say('i\'m sure we can work it out!')
     }, 14000)
     window.setTimeout(() => {
+      this.animator.play('shift eyes')
       this.say('i think i\'ve got all the ingredients here somewhere')
     }, 17000)
     window.setTimeout(() => {
       this.say('(move your mouse over the table to see what we\'ve got)')
     }, 20000)
     window.setTimeout(() => {
+      this.animator.play('scratch head')
       this.say('uhm, where should i start?')
       this.isProcessing = false
     }, 25000)
