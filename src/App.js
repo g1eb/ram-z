@@ -80,7 +80,7 @@ class App extends React.Component {
     }, 5000)
     window.setTimeout(() => {
       this.animator.play('shake head')
-      this.say('i\'m still very new to this ')
+      this.say('and i\'m still new to this ')
     }, 9000)
     window.setTimeout(() => {
       this.say('but if you could give me some instructions..')
