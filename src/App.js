@@ -1,8 +1,11 @@
 import React from 'react'
+import Fingerprint2 from 'fingerprintjs2'
 
 // Services
 import Animator from './services/Animator'
 import Parser from './services/Parser'
+import Sync from './services/Sync'
+import vocab from './services/vocab.json'
 
 // Components
 import Intro from './ui-components/Intro'
@@ -40,8 +43,12 @@ class App extends React.Component {
 
     this.condition = Math.floor(Math.random() * 3) + 1
     this.parser = new Parser(this.condition)
-
+    this.sync = new Sync(this.condition)
     this.animator = new Animator()
+
+    new Fingerprint2({excludeAdBlock: true}).get((result, components) => {
+      this.sync.setDevice(result, components[0]['value'])
+    })
   }
 
   greet() {
@@ -60,7 +67,8 @@ class App extends React.Component {
 
   introduce() {
     window.setTimeout(() => {
-      this.say(`hii ${this.player}!`)
+      let greeting = vocab.greetings[Math.floor(Math.random() * vocab.greetings.length)]
+      this.say(`${greeting} ${this.player}!`)
     }, 1000)
     window.setTimeout(() => {
       this.animator.play('wave')
@@ -74,7 +82,7 @@ class App extends React.Component {
     }, 5000)
     window.setTimeout(() => {
       this.animator.play('shake head')
-      this.say('i\'m still very new to this ')
+      this.say('and i\'m still new to this ')
     }, 9000)
     window.setTimeout(() => {
       this.say('but if you could give me some instructions..')
@@ -100,6 +108,7 @@ class App extends React.Component {
   finish() {
     const msgs = this.state.messages.filter((msg) => msg.author === 'user')
     this.score = Math.min(Math.max(0, ((1/(msgs.length/13))*1000)), 1000)
+    this.sync.setScore(this.score)
 
     window.setTimeout(() => {
       this.say(`thanks ${this.player}! :)`)
@@ -136,7 +145,14 @@ class App extends React.Component {
         isThinking: !this.isProcessing && author === 'user',
         messages,
       }, resolve)
+      this.sync.addMessage(author, text)
     })
+  }
+
+  updatePlayer(player) {
+    this.player = player
+    this.sync.setPlayer(player)
+    this.introduce()
   }
 
   updateSandwich(action, object) {
@@ -145,14 +161,19 @@ class App extends React.Component {
         this.parser.isGrilled = true
         this.setState({grilled: true}, () => {
           this.animator.grillOff()
+          this.sync.updateSandwich(this.state.sandwich, this.state.grilled)
         })
       } else {
         const sandwich = this.state.sandwich.concat(object)
-        this.setState({sandwich})
+        this.setState({sandwich}, () => {
+          this.sync.updateSandwich(sandwich, this.state.grilled)
+        })
       }
     } else if ( action === 'remove' ) {
       const sandwich = this.state.sandwich.slice(0, -1)
-      this.setState({sandwich})
+      this.setState({sandwich}, () => {
+        this.sync.updateSandwich(sandwich, this.state.grilled)
+      })
     } else if ( action.indexOf('finish') >= 0 ) {
       this.finish()
     }
@@ -184,8 +205,7 @@ class App extends React.Component {
         }
       } else {
         this.isProcessing = true
-        this.player = text
-        this.introduce()
+        this.updatePlayer(text)
       }
     })
   }
