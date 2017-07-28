@@ -189,6 +189,37 @@
     "what should i do now?",
     "what's the next step?",
     "what's next?"
-  ]
+  ],
+
+  "tooltips": {
+    "sandwich": {
+      "title": "Sandwich",
+      "description": "Mmmmm, looks delicious!"
+    },
+    "cheese": {
+      "title": "Cheese (Gouda)",
+      "description": "This is an essential ingredient of any grilled cheese sandwich"
+    },
+    "cheese-slices": {
+      "title": "Cheese slices",
+      "description": "Looks like the cheese is already sliced, awesome!"
+    },
+    "ham": {
+      "title": "Ham",
+      "description": "Put ham on your sandwich to make it a ham and cheese sandwich"
+    },
+    "ham-slices": {
+      "title": "Ham slices",
+      "description": "Take as many slices of ham as you like"
+    },
+    "bread": {
+      "title": "Bread",
+      "description": "Slices of bread form the outer layers of a sandwich"
+    },
+    "grill": {
+      "title": "Grill",
+      "description": "Universal tool that can roast, toast and grill you sandwich golden brown"
+    }
+  }
 
 }

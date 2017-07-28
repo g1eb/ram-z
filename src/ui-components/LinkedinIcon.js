@@ -3,20 +3,16 @@ import {TweenMax, Power2} from 'gsap'
 
 class LinkedinIcon extends React.Component {
 
-  handleOnMouseEnter(event) {
-    TweenMax.to(event.target.firstChild, 0.5, {
-      attr: {
-        fill: '#0077B5',
-      },
+  handleOnMouseEnter() {
+    TweenMax.to('.linkedin-icon g', 0.5, {
+      fill: '#0077B5',
       ease: Power2.easeOut,
     })
   }
 
-  handleOnMouseLeave(event) {
-    TweenMax.to(event.target.firstChild, 0.5, {
-      attr: {
-        fill: '#555555',
-      },
+  handleOnMouseLeave() {
+    TweenMax.to('.linkedin-icon g', 0.5, {
+      fill: '#555555',
       ease: Power2.easeOut,
     })
   }

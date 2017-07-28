@@ -1,4 +1,5 @@
 import React from 'react'
+import {ShareButtons} from 'react-share'
 import {TimelineMax, Back, Linear, Power2} from 'gsap'
 
 import '../styles/outro.css'
@@ -7,12 +8,27 @@ import FacebookIcon from './FacebookIcon'
 import TwitterIcon from './TwitterIcon'
 import GooglePlusIcon from './GooglePlusIcon'
 import LinkedinIcon from './LinkedinIcon'
+import RedditIcon from './RedditIcon'
+import WhatsappIcon from './WhatsappIcon'
 import CopyIcon from './CopyIcon'
+
+const {
+  FacebookShareButton,
+  GooglePlusShareButton,
+  LinkedinShareButton,
+  TwitterShareButton,
+  WhatsappShareButton,
+  RedditShareButton,
+} = ShareButtons
 
 class Outro extends React.Component {
 
   constructor(props) {
     super(props)
+
+    this.url = 'https://ram-z.co'
+    this.title = 'RAM-z - chef of the robot cuisine'
+    this.description = 'Teach a robot chef how to make a grilled ham and cheese sandwich'
 
     this.state = {
       stars: 0,
@@ -62,7 +78,7 @@ class Outro extends React.Component {
       alpha: 0,
       ease: Power2.easeOut,
     }, '-=0.5')
-    tl.staggerFrom('.outro .share svg', 1.5, {
+    tl.staggerFrom('.outro .share svg', 1.75, {
       alpha: 0,
       scale: 0,
       transformOrigin: '50% 50%',
@@ -102,10 +118,39 @@ class Outro extends React.Component {
     return (
       <div className="share">
         <p>Please consider sharing this game with others</p>
-        <FacebookIcon />
-        <TwitterIcon />
-        <GooglePlusIcon />
-        <LinkedinIcon />
+        <FacebookShareButton
+          url={this.url}
+          title={this.title}
+          description={this.description}
+          picture={'https://ram-z.co/banner.png'}>
+          <FacebookIcon />
+        </FacebookShareButton>
+        <TwitterShareButton url={this.url} title={this.title}>
+          <TwitterIcon />
+        </TwitterShareButton>
+        <GooglePlusShareButton url={this.url}>
+          <GooglePlusIcon />
+        </GooglePlusShareButton>
+        <LinkedinShareButton
+          url={this.url}
+          title={this.title}
+          windowWidth={750}
+          windowHeight={600}>
+          <LinkedinIcon />
+        </LinkedinShareButton>
+        <RedditShareButton
+          url={this.url}
+          title={this.title}
+          windowWidth={660}
+          windowHeight={460}>
+          <RedditIcon />
+        </RedditShareButton>
+        <WhatsappShareButton
+          url={this.url}
+          title={this.title}
+          separator=' '>
+          <WhatsappIcon />
+        </WhatsappShareButton>
         <CopyIcon />
       </div>
     )

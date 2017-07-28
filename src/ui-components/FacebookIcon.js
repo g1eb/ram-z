@@ -3,20 +3,16 @@ import {TweenMax, Power2} from 'gsap'
 
 class FacebookIcon extends React.Component {
 
-  handleOnMouseEnter(event) {
-    TweenMax.to(event.target.firstChild, 0.5, {
-      attr: {
-        fill: '#3b5998',
-      },
+  handleOnMouseEnter() {
+    TweenMax.to('.facebook-icon g', 0.5, {
+      fill: '#3b5998',
       ease: Power2.easeOut,
     })
   }
 
-  handleOnMouseLeave(event) {
-    TweenMax.to(event.target.firstChild, 0.5, {
-      attr: {
-        fill: '#555555',
-      },
+  handleOnMouseLeave() {
+    TweenMax.to('.facebook-icon g', 0.5, {
+      fill: '#555555',
       ease: Power2.easeOut,
     })
   }

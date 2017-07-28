@@ -81,6 +81,9 @@
   line-height: 1;
   margin-top: 1em;
 }
+.outro .share div {
+  display: inline-block;
+}
 #root .outro .share svg {
   width: 3.5em;
   height: 3.5em;
