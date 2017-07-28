@@ -151,6 +151,14 @@
     "terminate"
   ],
 
+  "greetings": [
+    "hi",
+    "hii",
+    "hey",
+    "heya",
+    "hello"
+  ],
+
   "responses": [
     "all right",
     "sure, hold on",
