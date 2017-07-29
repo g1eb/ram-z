@@ -333,10 +333,10 @@ class Parser {
 
     if ( action === 'put' ) {
       if ( !!this.holdingObject ) {
-        if ( this.holdingObject !== object ) {
+        if ( !!object && this.holdingObject !== object ) {
           return `i'm holding something else in my hands now`
         } else {
-          return `i don't think that's possible`
+          return `i don't understand`
         }
       } else {
         return `i'm sorry.. i don't think i have that yet`
@@ -359,7 +359,7 @@ class Parser {
       if ( !!this.holdingObject && this.holdingObject !== object ) {
         return `i'm holding something else in my hands now`
       } else {
-        return `i'm sorry.. i don't think i have that yet`
+        return `i'm sorry.. i don't think i have that`
       }
     }
 
@@ -485,7 +485,7 @@ class Parser {
           if ( this.isComplete ) {
             return `what should i do next?`
           } else {
-            return `what ingredient would you like me to use?`
+            return `what would you like me to do?`
           }
         }
       }
