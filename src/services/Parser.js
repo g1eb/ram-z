@@ -185,8 +185,8 @@ class Parser {
         reject({
           action: !!this.holdingObject ? 'shake head' : 'confused',
           object: this.holdingObject,
-          message: this.getRejectMessage('put', object),
-          question: this.getRejectQuestion('put', object),
+          message: this.getRejectMessage('grill', object),
+          question: this.getRejectQuestion('grill', object),
         })
       }
     }
@@ -343,6 +343,18 @@ class Parser {
       }
     }
 
+    if ( action === 'grill' ) {
+      if ( !!object && object === 'sandwich' && this.isComplete && this.isGrilled ) {
+        return `this sandwich looks already grilled`
+      } else if ( !!object && object === 'sandwich' && !this.isComplete ) {
+        return `that does not look like a finished sandwich yet`
+      } else if ( !!object && object !== 'sandwich' && !this.isComplete ) {
+        return `i can only grill the sandwich`
+      } else {
+        return `i don't think that's possible`
+      }
+    }
+
     if ( action === 'drop' ) {
       if ( !!this.holdingObject && this.holdingObject !== object ) {
         return `i'm holding something else in my hands now`
@@ -415,6 +427,18 @@ class Parser {
           } else {
             return `maybe i should go get that first?`
           }
+        }
+      }
+
+      if ( action === 'grill' ) {
+        if ( !!object && object === 'sandwich' && this.isComplete && this.isGrilled ) {
+          return `is there anything else i can do?`
+        } else if ( !!object && object === 'sandwich' && !this.isComplete ) {
+          return `is there anything else i should add to it?`
+        } else if ( !!object && object !== 'sandwich' && !this.isComplete ) {
+          return `isn't there something else i still need to do?`
+        } else {
+          return `what would you like me to do instead?`
         }
       }
 
