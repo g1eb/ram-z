@@ -114,7 +114,7 @@ class App extends React.Component {
 
   finish() {
     const msgs = this.state.messages.filter((msg) => msg.author === 'user')
-    this.score = Math.min(Math.max(0, ((1/(msgs.length/13))*1000)), 1000)
+    this.score = Math.min(Math.max(0, ((1/(msgs.length/12))*1000)), 1000)
     window.setTimeout(() => {
       this.say(`thanks ${this.player}! :)`)
     }, 500)
@@ -163,9 +163,8 @@ class App extends React.Component {
   }
 
   updateSandwich(action, object) {
-    if ( action === 'put' ) {
+    if ( action.indexOf('put') >= 0 ) {
       if ( object === 'sandwich' ) {
-        this.parser.isGrilled = true
         this.setState({grilled: true}, () => {
           this.animator.grillOff()
           this.sync.updateSandwich(this.state.sandwich, this.state.grilled)

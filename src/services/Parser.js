@@ -13,6 +13,14 @@ class Parser {
 
   contains(actions, input) {
     return actions.some((token) => {
+      return !!input.split(' ').reduce((sum, t) => {
+        return sum + (levenshtein(t, token) <= 1)
+      }, 0)
+    })
+  }
+
+  containsExact(actions, input) {
+    return actions.some((token) => {
       return (new RegExp('\\b'+token+'\\b')).test(input)
     })
   }
@@ -33,7 +41,7 @@ class Parser {
       let object = this.processObjects(input, resolve, reject)
 
       if ( this.contains(vocab.get, input) ) {
-        if ( this.contains(vocab.remove, input) ) {
+        if ( this.containsExact(vocab.remove, input) ) {
           this.processRemove(object, sandwich, resolve, reject)
         } else {
           this.processGet(object, resolve, reject)
@@ -60,7 +68,7 @@ class Parser {
   }
 
   processObjects(input, resolve, reject) {
-    let hasPronoun = this.contains(vocab.pronouns, input)
+    let hasPronoun = this.containsExact(vocab.pronouns, input)
 
     let objects = []
     input.split(' ').map((token) => {
@@ -137,6 +145,9 @@ class Parser {
         message: this.getResolveMessage('put', object),
         question: this.getResolveQuestion('put', object),
       })
+      if ( object === 'sandwich' ) {
+        this.isGrilled = true
+      }
       this.holdingObject = ''
     } else {
       reject({
@@ -149,7 +160,7 @@ class Parser {
   }
 
   processGrill(object, resolve, reject) {
-    if ( !!object && this.holdingObject === object && object === 'sandwich' ) {
+    if ( !!object && object === 'sandwich' && this.isComplete && !this.isGrilled && this.holdingObject === object ) {
       resolve({
         action: 'put',
         object: object,
@@ -157,13 +168,27 @@ class Parser {
         question: this.getResolveQuestion('put', object),
       })
       this.holdingObject = ''
-    } else {
-      reject({
-        action: !!this.holdingObject ? 'shake head' : 'confused',
-        object: this.holdingObject,
-        message: this.getRejectMessage('put', object),
-        question: this.getRejectQuestion('put', object),
+      this.isGrilled = true
+    } else if ( !!object && object === 'sandwich' && this.isComplete && !this.isGrilled && !this.holdingObject ) {
+      resolve({
+        action: 'get-put',
+        object: object,
+        message: this.getResolveMessage('put', object),
+        question: this.getResolveQuestion('put', object),
       })
+      this.holdingObject = ''
+      this.isGrilled = true
+    } else {
+      if ( this.isComplete && this.isGrilled && !this.holdingObject ) {
+        this.processGet('sandwich', resolve, reject)
+      } else {
+        reject({
+          action: !!this.holdingObject ? 'shake head' : 'confused',
+          object: this.holdingObject,
+          message: this.getRejectMessage('put', object),
+          question: this.getRejectQuestion('put', object),
+        })
+      }
     }
   }
 
@@ -197,9 +222,9 @@ class Parser {
       this.holdingObject = ''
     }
     const topSlice = sandwich[sandwich.length-1]
-    if ( ( !this.holdingObject && !object )
-      || ( !this.holdingObject && !!object && object === topSlice )
-      || ( !this.holdingObject && !!object && object === 'sandwich' ) ) {
+    if ( ( !this.holdingObject && !object && !this.isGrilled )
+      || ( !this.holdingObject && !!object && object === topSlice && !this.isGrilled )
+      || ( !this.holdingObject && !!object && object === 'sandwich' && !this.isGrilled ) ) {
       resolve({
         action: 'remove',
         object: topSlice,
@@ -227,7 +252,7 @@ class Parser {
         })
       } else {
         resolve({
-          action: 'take-finish',
+          action: 'get-finish',
           object: 'sandwich',
           message: this.getResolveMessage('finish', 'sandwich'),
           question: this.getResolveQuestion('finish', 'sandwich'),
