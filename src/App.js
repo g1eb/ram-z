@@ -163,7 +163,7 @@ class App extends React.Component {
   }
 
   updateSandwich(action, object) {
-    if ( action === 'put' ) {
+    if ( action.indexOf('put') >= 0 ) {
       if ( object === 'sandwich' ) {
         this.setState({grilled: true}, () => {
           this.animator.grillOff()

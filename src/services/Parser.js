@@ -160,7 +160,7 @@ class Parser {
   }
 
   processGrill(object, resolve, reject) {
-    if ( !!object && this.holdingObject === object && object === 'sandwich' ) {
+    if ( !!object && object === 'sandwich' && this.isComplete && !this.isGrilled && this.holdingObject === object ) {
       resolve({
         action: 'put',
         object: object,
@@ -169,13 +169,26 @@ class Parser {
       })
       this.holdingObject = ''
       this.isGrilled = true
-    } else {
-      reject({
-        action: !!this.holdingObject ? 'shake head' : 'confused',
-        object: this.holdingObject,
-        message: this.getRejectMessage('put', object),
-        question: this.getRejectQuestion('put', object),
+    } else if ( !!object && object === 'sandwich' && this.isComplete && !this.isGrilled && !this.holdingObject ) {
+      resolve({
+        action: 'get-put',
+        object: object,
+        message: this.getResolveMessage('put', object),
+        question: this.getResolveQuestion('put', object),
       })
+      this.holdingObject = ''
+      this.isGrilled = true
+    } else {
+      if ( this.isComplete && this.isGrilled && !this.holdingObject ) {
+        this.processGet('sandwich', resolve, reject)
+      } else {
+        reject({
+          action: !!this.holdingObject ? 'shake head' : 'confused',
+          object: this.holdingObject,
+          message: this.getRejectMessage('put', object),
+          question: this.getRejectQuestion('put', object),
+        })
+      }
     }
   }
 
