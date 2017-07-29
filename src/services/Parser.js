@@ -199,9 +199,9 @@ class Parser {
       this.holdingObject = ''
     }
     const topSlice = sandwich[sandwich.length-1]
-    if ( ( !this.holdingObject && !object )
-      || ( !this.holdingObject && !!object && object === topSlice )
-      || ( !this.holdingObject && !!object && object === 'sandwich' ) ) {
+    if ( ( !this.holdingObject && !object && !this.isGrilled )
+      || ( !this.holdingObject && !!object && object === topSlice && !this.isGrilled )
+      || ( !this.holdingObject && !!object && object === 'sandwich' && !this.isGrilled ) ) {
       resolve({
         action: 'remove',
         object: topSlice,
