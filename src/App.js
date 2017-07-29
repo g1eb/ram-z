@@ -165,7 +165,6 @@ class App extends React.Component {
   updateSandwich(action, object) {
     if ( action === 'put' ) {
       if ( object === 'sandwich' ) {
-        this.parser.isGrilled = true
         this.setState({grilled: true}, () => {
           this.animator.grillOff()
           this.sync.updateSandwich(this.state.sandwich, this.state.grilled)

@@ -139,6 +139,9 @@ class Parser {
         message: this.getResolveMessage('put', object),
         question: this.getResolveQuestion('put', object),
       })
+      if ( object === 'sandwich' ) {
+        this.isGrilled = true
+      }
       this.holdingObject = ''
     } else {
       reject({
@@ -159,6 +162,7 @@ class Parser {
         question: this.getResolveQuestion('put', object),
       })
       this.holdingObject = ''
+      this.isGrilled = true
     } else {
       reject({
         action: !!this.holdingObject ? 'shake head' : 'confused',
