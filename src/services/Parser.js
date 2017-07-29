@@ -41,7 +41,7 @@ class Parser {
       let object = this.processObjects(input, resolve, reject)
 
       if ( this.contains(vocab.get, input) ) {
-        if ( this.contains(vocab.remove, input) ) {
+        if ( this.containsExact(vocab.remove, input) ) {
           this.processRemove(object, sandwich, resolve, reject)
         } else {
           this.processGet(object, resolve, reject)
@@ -68,7 +68,7 @@ class Parser {
   }
 
   processObjects(input, resolve, reject) {
-    let hasPronoun = this.contains(vocab.pronouns, input)
+    let hasPronoun = this.containsExact(vocab.pronouns, input)
 
     let objects = []
     input.split(' ').map((token) => {
