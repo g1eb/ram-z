@@ -185,8 +185,8 @@ class Parser {
         reject({
           action: !!this.holdingObject ? 'shake head' : 'confused',
           object: this.holdingObject,
-          message: this.getRejectMessage('put', object),
-          question: this.getRejectQuestion('put', object),
+          message: this.getRejectMessage('grill', object),
+          question: this.getRejectQuestion('grill', object),
         })
       }
     }
@@ -333,13 +333,25 @@ class Parser {
 
     if ( action === 'put' ) {
       if ( !!this.holdingObject ) {
-        if ( this.holdingObject !== object ) {
+        if ( !!object && this.holdingObject !== object ) {
           return `i'm holding something else in my hands now`
         } else {
-          return `i don't think that's possible`
+          return `i don't understand`
         }
       } else {
         return `i'm sorry.. i don't think i have that yet`
+      }
+    }
+
+    if ( action === 'grill' ) {
+      if ( !!object && object === 'sandwich' && this.isComplete && this.isGrilled ) {
+        return `this sandwich looks already grilled`
+      } else if ( !!object && object === 'sandwich' && !this.isComplete ) {
+        return `that does not look like a finished sandwich yet`
+      } else if ( !!object && object !== 'sandwich' && !this.isComplete ) {
+        return `i can only grill the sandwich`
+      } else {
+        return `i don't think that's possible`
       }
     }
 
@@ -347,7 +359,7 @@ class Parser {
       if ( !!this.holdingObject && this.holdingObject !== object ) {
         return `i'm holding something else in my hands now`
       } else {
-        return `i'm sorry.. i don't think i have that yet`
+        return `i'm sorry.. i don't think i have that`
       }
     }
 
@@ -418,6 +430,18 @@ class Parser {
         }
       }
 
+      if ( action === 'grill' ) {
+        if ( !!object && object === 'sandwich' && this.isComplete && this.isGrilled ) {
+          return `is there anything else i can do?`
+        } else if ( !!object && object === 'sandwich' && !this.isComplete ) {
+          return `is there anything else i should add to it?`
+        } else if ( !!object && object !== 'sandwich' && !this.isComplete ) {
+          return `isn't there something else i still need to do?`
+        } else {
+          return `what would you like me to do instead?`
+        }
+      }
+
       if ( action === 'drop' ) {
         if ( !!this.holdingObject && this.holdingObject !== object ) {
           return `what should i do with the ${this.holdingObject}?`
@@ -461,7 +485,7 @@ class Parser {
           if ( this.isComplete ) {
             return `what should i do next?`
           } else {
-            return `what ingredient would you like me to use?`
+            return `what would you like me to do?`
           }
         }
       }

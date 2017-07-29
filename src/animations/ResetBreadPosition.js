@@ -12,6 +12,8 @@ class ResetBreadPosition {
         alpha: 0,
         x: 1639,
         y: 984,
+        rotation: 0,
+        transformOrigin: '50% 50%',
       })
   }
 

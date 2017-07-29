@@ -12,6 +12,8 @@ class ResetCheesePosition {
         alpha: 0,
         x: 1051,
         y: 963,
+        rotation: 0,
+        transformOrigin: '50% 50%',
       })
   }
 

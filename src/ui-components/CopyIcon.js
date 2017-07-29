@@ -34,11 +34,11 @@ class CopyIcon extends React.Component {
       transformOrigin: '50% 50%',
       ease: Power2.easeOut,
     })
-    tl.to('.copy-icon-label', 0.25, {
+    tl.to('.copy-icon-label', 0.5, {
       alpha: 1,
       ease: Power2.easeOut,
     }, '-=0.5')
-    tl.to('.copy-icon-feedback', 0.5, {
+    tl.to('.copy-icon-feedback', 0.25, {
       alpha: 0,
       ease: Power2.easeOut,
     }, '-=0.25')
