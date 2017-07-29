@@ -26,12 +26,8 @@
 
   "sandwich": [
     "sandwich",
-    "sub",
-    "blt",
-    "club",
-    "hero",
-    "melt",
-    "toast"
+    "toast",
+    "melt"
   ],
 
   "get": [
@@ -145,11 +141,18 @@
   ],
 
   "responses": [
+    "yes",
     "all right",
+    "absolutely",
+    "no problem",
+    "sure thing",
+    "right away",
+    "with pleasure",
     "sure, hold on",
     "okay.. hold on",
     "aha, i got this..",
     "sure, just a second",
+    "your wish is my command",
     "of course, just a second"
   ],
 
@@ -168,10 +171,14 @@
   ],
 
   "questions": [
+    "what's the next step?",
     "anything else i can do?",
     "what should i do next?",
     "what should i do now?",
-    "what's the next step?",
+    "what should i do?",
+    "what can i do next?",
+    "what can i do now?",
+    "what can i do?",
     "what's next?"
   ],
 
