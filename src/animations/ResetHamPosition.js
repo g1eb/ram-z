@@ -12,6 +12,8 @@ class ResetHamPosition {
         alpha: 0,
         x: 952.648237,
         y: 1005.493151,
+        rotation: 0,
+        transformOrigin: '50% 50%',
       })
   }
 
