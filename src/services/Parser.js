@@ -19,6 +19,12 @@ class Parser {
     })
   }
 
+  containsExact(actions, input) {
+    return actions.some((token) => {
+      return (new RegExp('\\b'+token+'\\b')).test(input)
+    })
+  }
+
   checkSandwich(sandwich) {
     return ( ( sandwich.length >= 4 )
           && ( sandwich[0] === 'bread' )
