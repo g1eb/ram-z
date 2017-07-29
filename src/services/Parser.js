@@ -233,7 +233,7 @@ class Parser {
         })
       } else {
         resolve({
-          action: 'take-finish',
+          action: 'get-finish',
           object: 'sandwich',
           message: this.getResolveMessage('finish', 'sandwich'),
           question: this.getResolveQuestion('finish', 'sandwich'),
