@@ -13,7 +13,9 @@ class Parser {
 
   contains(actions, input) {
     return actions.some((token) => {
-      return (new RegExp('\\b'+token+'\\b')).test(input)
+      return !!input.split(' ').reduce((sum, t) => {
+        return sum + (levenshtein(t, token) <= 1)
+      }, 0)
     })
   }
 
