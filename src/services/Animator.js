@@ -854,6 +854,7 @@ class Animator {
         tl.add(new MoveSandwichRight(135).timeline.timeScale(2).play(), 'raise-arm-up+=0.1')
         tl.add(new RotateSandwich(-180).timeline.timeScale(2).play(), 'raise-arm-up+=0.1')
         tl.add(new ResetSandwichPosition().timeline.play())
+        tl.add(callback)
         tl.add(new LookRight().timeline.play(), '-=0.5')
         tl.add(new Blink().timeline.play())
         tl.add(new ResetHead().timeline.play())

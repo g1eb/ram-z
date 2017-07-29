@@ -180,6 +180,13 @@ class App extends React.Component {
       this.setState({sandwich}, () => {
         this.sync.updateSandwich(sandwich, this.state.grilled)
       })
+    } else if ( action === 'drop' && object === 'sandwich' ) {
+      this.setState({
+        sandwich: [],
+        grilled: false,
+      }, () => {
+        this.sync.updateSandwich([], false)
+      })
     } else if ( action.indexOf('finish') >= 0 ) {
       this.finish()
     }
