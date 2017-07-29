@@ -9,7 +9,6 @@ class ResetSandwichPosition {
     this.timeline
       .add('action-reset-sandwich-position')
       .set('.sandwich', {
-        alpha: 0,
         x: 1336,
         y: 927,
         rotation: 0,
