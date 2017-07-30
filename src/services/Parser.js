@@ -87,7 +87,7 @@ class Parser {
     if ( objects.length === 0 && hasPronoun ) {
       if ( !!this.holdingObject ) {
         return this.holdingObject
-      } else if ( this.isGrilled ) {
+      } else if ( this.isComplete || this.isGrilled ) {
         return 'sandwich'
       }
     } else if ( objects.length === 1 ) {
