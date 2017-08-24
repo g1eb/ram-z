@@ -30,12 +30,21 @@ class Intro extends React.Component {
       })
   }
 
-  handleOnClick() {
+  handleOnSubmit() {
     TweenMax.to('.intro', 1, {
       alpha: 0,
       x: 500,
       ease: Back.easeOut,
       onComplete: this.props.onSubmit
+    })
+  }
+
+  handleOnClick() {
+    TweenMax.to('.intro', 1, {
+      alpha: 0,
+      x: 500,
+      ease: Back.easeOut,
+      onComplete: this.props.onClick
     })
   }
 
@@ -47,9 +56,9 @@ class Intro extends React.Component {
           <p>RAM-z needs your help..</p>
           <p>Teach a robot chef how to make a grilled ham and cheese sandwich and maybe his boss will let him keep his job.</p>
           <p>Keep in mind that he's still a rookie, you might need to go slow and repeat things from time to time - be nice! :)</p>
-          <img src={logo} alt="Leiden University"/>
+          <img src={logo} alt="Leiden University" onClick={this.handleOnClick.bind(this)}/>
         </div>
-        <div className="button" onClick={this.handleOnClick.bind(this)}>
+        <div className="button" onClick={this.handleOnSubmit.bind(this)}>
           start
         </div>
       </div>

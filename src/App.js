@@ -33,6 +33,7 @@ class App extends React.Component {
       sandwich: [],
       grilled: false,
       tooltip: undefined,
+      presentation: false,
       slide: 0,
     }
 
@@ -53,12 +54,21 @@ class App extends React.Component {
   }
 
   handleKeyDown(event) {
-    if ( event.keyCode === 37 ) { // arrow left
-      this.setState({slide: --this.state.slide})
+    if ( this.state.presentation ) {
+      if ( event.keyCode === 37 ) { // arrow left
+        this.setState({slide: --this.state.slide})
+      }
+      if ( event.keyCode === 39 ) { // arrow right
+        this.setState({slide: ++this.state.slide})
+      }
     }
-    if ( event.keyCode === 39 ) { // arrow right
-      this.setState({slide: ++this.state.slide})
-    }
+  }
+
+  startPresentation () {
+    this.setState({
+      presentation: true,
+      intro: false,
+    })
   }
 
   init() {
@@ -230,7 +240,7 @@ class App extends React.Component {
 
   renderIntro() {
     if ( this.state.intro ) {
-      return <Intro onSubmit={this.init.bind(this)} />
+      return <Intro onClick={this.startPresentation.bind(this)} onSubmit={this.init.bind(this)} />
     }
   }
 
@@ -241,7 +251,7 @@ class App extends React.Component {
   }
 
   renderChef() {
-    if ( !this.state.intro ) {
+    if ( !this.state.intro && !this.state.presentation ) {
       return (
         <Chef onEnter={this.greet.bind(this)}>
           <Table
