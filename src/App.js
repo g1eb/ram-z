@@ -1,10 +1,8 @@
 import React from 'react'
-import Fingerprint2 from 'fingerprintjs2'
 
 // Services
 import Animator from './services/Animator'
 import Parser from './services/Parser'
-import Sync from './services/Sync'
 import vocab from './services/vocab.json'
 
 // Components
@@ -50,12 +48,7 @@ class App extends React.Component {
   }
 
   init() {
-    this.setState({intro: false}, () => {
-      this.sync = new Sync(this.condition, this.created_at)
-      new Fingerprint2({excludeAdBlock: true}).get((result, components) => {
-        this.sync.setDevice(result, components[0]['value'])
-      })
-    })
+    this.setState({intro: false})
   }
 
   greet() {
@@ -119,9 +112,7 @@ class App extends React.Component {
       this.say(`thanks ${this.player}! :)`)
     }, 500)
     window.setTimeout(() => {
-      this.say(`byeee`).then(() => {
-        this.sync.setScore(this.score)
-      })
+      this.say(`byeee`)
     }, 2000)
     window.setTimeout(() => {
       this.setState({
@@ -152,13 +143,11 @@ class App extends React.Component {
         isThinking: !this.isProcessing && author === 'user',
         messages,
       }, resolve)
-      this.sync.addMessage(author, text)
     })
   }
 
   updatePlayer(player) {
     this.player = player
-    this.sync.setPlayer(player)
     this.introduce()
   }
 
@@ -167,25 +156,18 @@ class App extends React.Component {
       if ( object === 'sandwich' ) {
         this.setState({grilled: true}, () => {
           this.animator.grillOff()
-          this.sync.updateSandwich(this.state.sandwich, this.state.grilled)
         })
       } else {
         const sandwich = this.state.sandwich.concat(object)
-        this.setState({sandwich}, () => {
-          this.sync.updateSandwich(sandwich, this.state.grilled)
-        })
+        this.setState({sandwich})
       }
     } else if ( action === 'remove' ) {
       const sandwich = this.state.sandwich.slice(0, -1)
-      this.setState({sandwich}, () => {
-        this.sync.updateSandwich(sandwich, this.state.grilled)
-      })
+      this.setState({sandwich})
     } else if ( action === 'drop' && object === 'sandwich' ) {
       this.setState({
         sandwich: [],
         grilled: false,
-      }, () => {
-        this.sync.updateSandwich([], false)
       })
     } else if ( action.indexOf('finish') >= 0 ) {
       this.finish()
