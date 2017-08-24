@@ -8,6 +8,7 @@ import vocab from './services/vocab.json'
 // Components
 import Intro from './ui-components/Intro'
 import Outro from './ui-components/Outro'
+import Slide from './ui-components/Slide'
 import Kitchen from './kitchen-components/Kitchen'
 import Table from './table-components/Table'
 import Bubble from './ui-components/Bubble'
@@ -249,6 +250,12 @@ class App extends React.Component {
     }
   }
 
+  renderSlide() {
+    if ( this.state.presentation ) {
+      return <Slide slide={this.state.slide} />
+    }
+  }
+
   renderChef() {
     if ( !this.state.intro && !this.state.presentation ) {
       return (
@@ -303,6 +310,7 @@ class App extends React.Component {
         </svg>
         { this.renderIntro() }
         { this.renderOutro() }
+        { this.renderSlide() }
         { this.renderChat() }
         { this.renderBubble() }
         { this.renderTooltip() }
