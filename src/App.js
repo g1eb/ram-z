@@ -14,7 +14,6 @@ import Bubble from './ui-components/Bubble'
 import Chef from './chef-components/Chef'
 import Chat from './ui-components/Chat'
 import Tooltip from './ui-components/Tooltip'
-import Warning from './ui-components/Warning'
 
 // Styles
 import './styles/app.css'
@@ -307,7 +306,6 @@ class App extends React.Component {
         { this.renderChat() }
         { this.renderBubble() }
         { this.renderTooltip() }
-        <Warning />
       </div>
     )
   }
