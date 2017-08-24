@@ -33,6 +33,7 @@ class App extends React.Component {
       sandwich: [],
       grilled: false,
       tooltip: undefined,
+      slide: 0,
     }
 
     this.score = 0
@@ -45,6 +46,19 @@ class App extends React.Component {
     this.animator = new Animator()
 
     this.created_at = new Date()
+  }
+
+  componentWillMount() {
+    document.addEventListener('keydown', this.handleKeyDown.bind(this))
+  }
+
+  handleKeyDown(event) {
+    if ( event.keyCode === 37 ) { // arrow left
+      this.setState({slide: --this.state.slide})
+    }
+    if ( event.keyCode === 39 ) { // arrow right
+      this.setState({slide: ++this.state.slide})
+    }
   }
 
   init() {
