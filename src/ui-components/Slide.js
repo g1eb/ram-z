@@ -89,7 +89,7 @@ class Slide extends React.Component {
     return (
       <div className="content">
         <p>{title}</p>
-        <img src={image} style={style} />
+        <img src={image} style={style} alt="" />
       </div>
     )
   }
@@ -98,7 +98,7 @@ class Slide extends React.Component {
     return (
       <div className="content">
         <p>Conversational user interfaces</p>
-        <img src={chatbot} />
+        <img src={chatbot} alt="" />
       </div>
     )
   }
@@ -112,7 +112,7 @@ class Slide extends React.Component {
         <p>423 unique trials (103 dropped out)</p>
         <p>186 finished trials (134 unfinied)</p>
         <br/>
-        <img src={participants} />
+        <img src={participants} alt="" />
       </div>
     )
   }
@@ -198,7 +198,7 @@ class Slide extends React.Component {
     return (
       <div className="slide">
         { this.renderSlide() }
-        <img src={logo} className="logo" />
+        <img src={logo} className="logo" alt="" />
       </div>
     )
   }
