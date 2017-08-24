@@ -20,51 +20,64 @@ class Slide extends React.Component {
       transformOrigin: '50% 50%',
       ease: Power2.easeOut,
     })
-    tl.staggerFrom('.slide .text p', 1, {
+    tl.staggerFrom('.slide .content p', 1, {
       alpha: 0,
       ease: Power2.easeOut,
     }, 0.15)
   }
 
-  renderIntroSlide() {
+  renderTitle() {
     return (
-      <div className="slide">
-        <div className="text">
-          <p>Effects of asking questions in conversational user interfaces</p>
-          <br/>
-          <br/>
-          <br/>
-          <br/>
-          <br/>
-          <br/>
-          <br/>
-          <br/>
-          <br/>
-          <br/>
-          <br/>
-          <br/>
-          <br/>
-          <p>August 2017</p>
-          <p>Gleb Satyukov</p>
-          <p>Media Technology</p>
-          <p>Leiden University</p>
-          <br/>
-          <br/>
-          <p>Thesis advisors: Bas Haring and Fenna Poletiek</p>
-        </div>
+      <div className="content">
+        <p>Effects of asking questions in conversational user interfaces</p>
+        <br/>
+        <br/>
+        <br/>
+        <br/>
+        <br/>
+        <br/>
+        <br/>
+        <br/>
+        <br/>
+        <br/>
+        <br/>
+        <br/>
+        <br/>
+        <p>August 2017</p>
+        <p>Gleb Satyukov</p>
+        <p>Media Technology</p>
+        <p>Leiden University</p>
+        <br/>
+        <br/>
+        <p>Thesis advisors: Bas Haring and Fenna Poletiek</p>
+      </div>
+    )
+  }
+
+  renderIntro() {
+    return (
+      <div className="content">
+        <p>Introduction</p>
       </div>
     )
   }
 
   renderSlide() {
     switch ( this.props.slide ) {
+      case 1:
+        return this.renderIntro()
       default:
-        return this.renderIntroSlide()
+        return this.renderTitle()
     }
   }
 
   render() {
-    return this.renderSlide()
+    return (
+      <div className="slide">
+        { this.renderSlide() }
+        <img src={logo} className="logo" />
+      </div>
+    )
   }
 }
 

@@ -11,20 +11,25 @@
   color: #111;
 }
 
-.slide .text {
+.slide .content {
   margin: 1em 0;
 }
-.slide .text p:first-child {
+.slide .content p:first-child {
   margin: 0;
   font-size: 1.5em;
 }
-.slide .text p {
+.slide .content p {
   font-size: 1em;
   line-height: 1;
   margin-top: 1em;
 }
 
-.slide img {
+.slide .content img {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.slide .logo {
   height: 3em;
   margin: 0;
   position: absolute;
