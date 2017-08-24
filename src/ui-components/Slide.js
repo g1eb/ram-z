@@ -1,6 +1,5 @@
 import React from 'react'
-import {ShareButtons} from 'react-share'
-import {TimelineMax, Back, Linear, Power2} from 'gsap'
+import {TimelineMax, Back, Power2} from 'gsap'
 
 import '../styles/slide.css'
 import logo from '../images/logo.png'
