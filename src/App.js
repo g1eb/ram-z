@@ -55,10 +55,14 @@ class App extends React.Component {
 
   handleKeyDown(event) {
     if ( this.state.presentation ) {
-      if ( event.keyCode === 37 ) { // arrow left
-        this.setState({slide: --this.state.slide})
+      if ( event.keyCode === 37 ) {
+        if ( !this.state.slide ) {
+          this.setState({slide: 30})
+        } else {
+          this.setState({slide: --this.state.slide})
+        }
       }
-      if ( event.keyCode === 39 ) { // arrow right
+      if ( event.keyCode === 39 || event.keyCode === 32 ) {
         this.setState({slide: ++this.state.slide})
       }
     }
