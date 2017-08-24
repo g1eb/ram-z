@@ -40,7 +40,7 @@ class App extends React.Component {
     this.queue = []
     this.isProcessing = false
 
-    this.condition = Math.floor(Math.random() * 3) + 1
+    this.condition = 3
     this.parser = new Parser(this.condition)
     this.animator = new Animator()
 
