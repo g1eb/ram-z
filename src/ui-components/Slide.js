@@ -26,35 +26,40 @@ class Slide extends React.Component {
     }, 0.15)
   }
 
-  renderSlide() {
-    if ( !this.props.slide ) {
-      return (
-        <div className="slide">
-          <div className="text">
-            <p>Effects of asking questions in conversational user interfaces</p>
-            <br/>
-            <br/>
-            <br/>
-            <br/>
-            <br/>
-            <br/>
-            <br/>
-            <br/>
-            <br/>
-            <br/>
-            <br/>
-            <br/>
-            <br/>
-            <p>August 2017</p>
-            <p>Gleb Satyukov</p>
-            <p>Media Technology</p>
-            <p>Leiden University</p>
-            <br/>
-            <br/>
-            <p>Thesis advisors: Bas Haring and Fenna Poletiek</p>
-          </div>
+  renderIntroSlide() {
+    return (
+      <div className="slide">
+        <div className="text">
+          <p>Effects of asking questions in conversational user interfaces</p>
+          <br/>
+          <br/>
+          <br/>
+          <br/>
+          <br/>
+          <br/>
+          <br/>
+          <br/>
+          <br/>
+          <br/>
+          <br/>
+          <br/>
+          <br/>
+          <p>August 2017</p>
+          <p>Gleb Satyukov</p>
+          <p>Media Technology</p>
+          <p>Leiden University</p>
+          <br/>
+          <br/>
+          <p>Thesis advisors: Bas Haring and Fenna Poletiek</p>
         </div>
-      )
+      </div>
+    )
+  }
+
+  renderSlide() {
+    switch ( this.props.slide ) {
+      default:
+        return this.renderIntroSlide()
     }
   }
 
