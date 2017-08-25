@@ -57,7 +57,7 @@ class App extends React.Component {
     if ( this.state.presentation ) {
       if ( event.keyCode === 37 ) {
         if ( !this.state.slide ) {
-          this.setState({slide: 30})
+          this.setState({slide: 31})
         } else {
           this.setState({slide: --this.state.slide})
         }
