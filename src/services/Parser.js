@@ -87,7 +87,7 @@ class Parser {
     if ( objects.length === 0 && hasPronoun ) {
       if ( !!this.holdingObject ) {
         return this.holdingObject
-      } else if ( this.isGrilled ) {
+      } else if ( this.isComplete || this.isGrilled ) {
         return 'sandwich'
       }
     } else if ( objects.length === 1 ) {
@@ -149,6 +149,15 @@ class Parser {
         this.isGrilled = true
       }
       this.holdingObject = ''
+    } else if ( !!object && object === 'sandwich' && this.isComplete && !this.isGrilled && !this.holdingObject ) {
+      resolve({
+        action: 'get-put',
+        object: object,
+        message: this.getResolveMessage('put', object),
+        question: this.getResolveQuestion('put', object),
+      })
+      this.holdingObject = ''
+      this.isGrilled = true
     } else {
       reject({
         action: !!this.holdingObject ? 'shake head' : 'confused',

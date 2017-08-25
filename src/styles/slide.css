@@ -1,0 +1,42 @@
+.slide {
+  position: absolute;
+  top: 0;
+  left: 50vh;
+  right: 50vh;
+  bottom: 0;
+  padding: 1em;
+  background: rgba(255, 255, 255, 0.9);
+  user-select: none;
+  cursor: default;
+  color: #111;
+}
+
+.slide .content {
+  margin: 1em 0;
+}
+.slide .content p:first-child {
+  margin: 0;
+  font-size: 1.5em;
+}
+.slide .content p {
+  font-size: 1em;
+  line-height: 1;
+  margin-top: 1em;
+}
+
+.slide .content img {
+  max-width: 100%;
+  max-height: 100%;
+  margin: 2em auto;
+  display: block;
+  overflow: auto;
+}
+
+.slide .logo {
+  height: 3em;
+  margin: 0;
+  position: absolute;
+  bottom: 1em;
+  right: 1em;
+  pointer-events: none;
+}

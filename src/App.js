@@ -10,6 +10,7 @@ import vocab from './services/vocab.json'
 // Components
 import Intro from './ui-components/Intro'
 import Outro from './ui-components/Outro'
+import Slide from './ui-components/Slide'
 import Kitchen from './kitchen-components/Kitchen'
 import Table from './table-components/Table'
 import Bubble from './ui-components/Bubble'
@@ -35,6 +36,8 @@ class App extends React.Component {
       sandwich: [],
       grilled: false,
       tooltip: undefined,
+      presentation: false,
+      slide: 0,
     }
 
     this.score = 0
@@ -47,6 +50,32 @@ class App extends React.Component {
     this.animator = new Animator()
 
     this.created_at = new Date()
+  }
+
+  componentWillMount() {
+    document.addEventListener('keydown', this.handleKeyDown.bind(this))
+  }
+
+  handleKeyDown(event) {
+    if ( this.state.presentation ) {
+      if ( event.keyCode === 37 ) {
+        if ( !this.state.slide ) {
+          this.setState({slide: 31})
+        } else {
+          this.setState({slide: --this.state.slide})
+        }
+      }
+      if ( event.keyCode === 39 || event.keyCode === 32 ) {
+        this.setState({slide: ++this.state.slide})
+      }
+    }
+  }
+
+  startPresentation () {
+    this.setState({
+      presentation: true,
+      intro: false,
+    })
   }
 
   init() {
@@ -234,7 +263,7 @@ class App extends React.Component {
 
   renderIntro() {
     if ( this.state.intro ) {
-      return <Intro onSubmit={this.init.bind(this)} />
+      return <Intro onClick={this.startPresentation.bind(this)} onSubmit={this.init.bind(this)} />
     }
   }
 
@@ -244,8 +273,14 @@ class App extends React.Component {
     }
   }
 
+  renderSlide() {
+    if ( this.state.presentation ) {
+      return <Slide slide={this.state.slide} />
+    }
+  }
+
   renderChef() {
-    if ( !this.state.intro ) {
+    if ( !this.state.intro && !this.state.presentation ) {
       return (
         <Chef onEnter={this.greet.bind(this)}>
           <Table
@@ -298,6 +333,7 @@ class App extends React.Component {
         </svg>
         { this.renderIntro() }
         { this.renderOutro() }
+        { this.renderSlide() }
         { this.renderChat() }
         { this.renderBubble() }
         { this.renderTooltip() }
