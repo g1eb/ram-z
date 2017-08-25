@@ -18,6 +18,7 @@ import tay from '../images/tay.jpg'
 import ga2 from '../images/google_assistant.png'
 import showmenu from '../images/showthemenu.png'
 import poncho from '../images/poncho.jpeg'
+import klm from '../images/klm.mp4'
 import eliza from '../images/eliza.png'
 import rubber_ducking from '../images/rubber_ducking.jpg'
 import rubberduckstore from '../images/rubberduckstore.jpg'
@@ -150,44 +151,46 @@ class Slide extends React.Component {
       case 15:
         return this.renderImage('Poncho', poncho, {width: '35%'})
       case 16:
-        return this.renderChatbot()
+        return this.renderImage('KLM emoji bot', klm, {width: '35%'})
       case 17:
-        return this.renderImage('Eliza', eliza)
+        return this.renderChatbot()
       case 18:
-        return this.renderImage('Rubber duck debugging', rubber_ducking, {width: '45%'})
+        return this.renderImage('Eliza', eliza)
       case 19:
-        return this.renderImage('Rubber duck store', rubberduckstore)
+        return this.renderImage('Rubber duck debugging', rubber_ducking, {width: '45%'})
       case 20:
-        return this.renderImage('Peanut butter & jelly', pbj)
+        return this.renderImage('Rubber duck store', rubberduckstore)
       case 21:
-        return this.renderImage('Grilled ham and cheese', grilledcheese)
+        return this.renderImage('Peanut butter & jelly', pbj)
       case 22:
-        return this.renderImage('RAM-z', chef, {width: '45%'})
+        return this.renderImage('Grilled ham and cheese', grilledcheese)
       case 23:
-        return this.renderImage('Development', codepen, {width: '70%'})
+        return this.renderImage('RAM-z', chef, {width: '45%'})
       case 24:
         return this.renderImage('Development', screenshot_v1)
       case 25:
-        return this.renderImage('Development', screenshot_final)
+        return this.renderImage('Development', codepen, {width: '70%'})
       case 26:
-        return this.renderImage('Recruitment', flyer)
+        return this.renderImage('Development', screenshot_final)
       case 27:
-        return this.renderImage('Recruitment', unboxing, {width: '70%'})
+        return this.renderImage('Recruitment', flyer)
       case 28:
-        return this.renderImage('Recruitment', flyers1)
+        return this.renderImage('Recruitment', unboxing, {width: '70%'})
       case 29:
-        return this.renderImage('Recruitment', flyers2)
+        return this.renderImage('Recruitment', flyers1)
       case 30:
-        return this.renderChatbot()
+        return this.renderImage('Recruitment', flyers2)
       case 31:
-        return this.renderResults()
+        return this.renderChatbot()
       case 32:
-        return this.renderImage('Frequency distributions (number of messages)', hist_raw)
+        return this.renderResults()
       case 33:
-        return this.renderImage('Sample variance', sample_variance, {width: '70%'})
+        return this.renderImage('Frequency distributions (number of messages)', hist_raw)
       case 34:
         return this.renderImage('Frequency distributions (normalized data)', hist_norm)
       case 35:
+        return this.renderImage('Sample variance', sample_variance, {width: '70%'})
+      case 36:
         return this.renderChatbot()
       default:
         return this.renderTitle()
